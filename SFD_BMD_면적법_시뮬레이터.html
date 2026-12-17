@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>아주대 구조역학 · 재료역학 — SFD 면적 적분 → BMD 인터랙티브 시뮬레이터</title>
+<style>
+  :root {
+    --navy: #1F3A5F; --navy-dark: #142640; --orange: #D9622B; --blue: #2B6CB0;
+    --red: #C53030; --teal: #2C7A7B; --bg: #F4F7FA; --card: #FFFFFF; --border: #CBD5E0;
+  }
+  * { box-sizing: border-box; font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; }
+  body { margin: 0; background: var(--bg); color: #1A202C; }
+  header {
+    background: var(--navy-dark); color: white; padding: 14px 28px;
+    border-bottom: 4px solid var(--orange); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+  }
+  header h1 { margin: 0; font-size: 20px; }
+  header .sub { font-size: 13px; color: #CBD5E0; margin-top: 3px; }
+  .badge { background: var(--orange); color: white; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: bold; }
+  .container { max-width: 1280px; margin: 18px auto; padding: 0 18px; display: grid; grid-template-columns: 330px 1fr; gap: 18px; }
+  @media (max-width: 960px) { .container { grid-template-columns: 1fr; } }
+  .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+  .panel h2 { margin: 0 0 12px; font-size: 15.5px; color: var(--navy); border-bottom: 2px solid #EDF2F7; padding-bottom: 6px; }
+  .btn-group { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+  button.mode {
+    padding: 9px 8px; border: 1.5px solid var(--border); border-radius: 8px; background: white;
+    color: var(--navy); font-weight: bold; font-size: 12.5px; cursor: pointer; transition: 0.15s;
+  }
+  button.mode.active { background: var(--navy); color: white; border-color: var(--navy); }
+  .toggle-row { display: flex; gap: 8px; margin-bottom: 14px; }
+  .toggle-row button { flex: 1; padding: 8px; border-radius: 8px; border: 1.5px solid var(--orange); background: white; color: var(--orange); font-weight: bold; font-size: 12px; cursor: pointer; }
+  .toggle-row button.active { background: var(--orange); color: white; }
+  .slider-box { margin-bottom: 12px; }
+  .slider-box label { display: flex; justify-content: space-between; font-size: 13px; font-weight: bold; color: #2D3748; margin-bottom: 4px; }
+  .slider-box input[type=range] { width: 100%; accent-color: var(--orange); }
+  .formula-card { background: #FFF2CC; border: 1.5px solid var(--navy); border-radius: 8px; padding: 10px 12px; font-size: 12.5px; line-height: 1.55; margin-top: 10px; }
+  .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+  .metric { background: #F8FAFC; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; text-align: center; }
+  .metric .k { font-size: 11.5px; color: #4A5568; font-weight: bold; }
+  .metric .v { font-size: 15.5px; color: var(--navy); font-weight: bold; margin-top: 2px; }
+  .metric .v.orange { color: var(--orange); }
+  .metric .v.blue { color: var(--blue); }
+  .metric .v.red { color: var(--red); }
+  canvas { width: 100%; height: auto; display: block; border-radius: 8px; background: white; border: 1px solid #E2E8F0; }
+  .step-bar { display: flex; align-items: center; gap: 10px; margin-top: 10px; background: #EDF2F7; padding: 10px 14px; border-radius: 8px; }
+  .step-bar span { font-size: 13px; font-weight: bold; color: var(--navy); white-space: nowrap; }
+  .step-bar input { flex: 1; accent-color: var(--blue); }
+  .readout { margin-top: 10px; padding: 10px 14px; border-radius: 8px; background: #EBF4FF; border: 1.2px solid var(--blue); font-size: 13px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>아주대학교 구조역학 · 재료역학 — SFD 면적 적분 → BMD 시뮬레이터</h1>
+    <div class="sub">MecMovies Ch.07 도해법(면적법) 한국어 수업 시연판  |  전단력을 적분하면 모멘트(ΔM = ∫V dx), 모멘트를 미분하면 전단력(dM/dx = V)</div>
+  </div>
+  <span class="badge">2학년 재료역학 ↔ 3학년 구조역학 연계</span>
+</header>
+
+<div class="container">
+  <div class="panel">
+    <h2>1. 보 유형 선택</h2>
+    <div class="btn-group">
+      <button class="mode active" onclick="setMode('point', this)">단순보 집중하중</button>
+      <button class="mode" onclick="setMode('udl', this)">단순보 등분포하중</button>
+      <button class="mode" onclick="setMode('cantilever', this)">캔틸레버 복합하중</button>
+      <button class="mode" onclick="setMode('overhang', this)">돌출보(내민보)</button>
+    </div>
+
+    <h2>2. BMD 작도 방향 (핵심 비교!)</h2>
+    <div class="toggle-row">
+      <button id="btnTension" class="active" onclick="setSign(true)">3학년 구조역학<br>(인장측: +M 아래)</button>
+      <button id="btnUS" onclick="setSign(false)">2학년 재료역학<br>(Philpot: +M 위)</button>
+    </div>
+
+    <h2>3. 하중 · 치수 조절</h2>
+    <div class="slider-box">
+      <label><span>지간 길이 L</span><span id="lblL">8.0 m</span></label>
+      <input id="slL" type="range" min="4" max="12" step="1" value="8" oninput="draw()">
+    </div>
+    <div class="slider-box" id="boxP">
+      <label><span>집중하중 P</span><span id="lblP">40 kN</span></label>
+      <input id="slP" type="range" min="10" max="100" step="5" value="40" oninput="draw()">
+    </div>
+    <div class="slider-box" id="boxA">
+      <label><span>하중 위치 a / L</span><span id="lblA">3.0 m</span></label>
+      <input id="slA" type="range" min="0.15" max="0.85" step="0.05" value="0.375" oninput="draw()">
+    </div>
+    <div class="slider-box" id="boxW">
+      <label><span>등분포하중 w</span><span id="lblW">10 kN/m</span></label>
+      <input id="slW" type="range" min="0" max="30" step="2" value="10" oninput="draw()">
+    </div>
+
+    <div class="formula-card">
+      <b>면적법(Graphical Method) 3대 원리</b><br>
+      ① <b>dV/dx = −w</b> (하중도 면적 = −ΔV)<br>
+      ② <b>dM/dx = V</b> (전단력 = 모멘트도 기울기!)<br>
+      ③ <b>ΔM = ∫ V dx</b> (SFD 파란 양면적 → +M 증가, 빨간 음면적 → −M 감소)<br>
+      ※ 아래 <b>적분 진행 슬라이더(x)</b>를 좌→우로 밀면서 SFD 면적이 BMD로 쌓이는 과정을 시연하세요!
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="metrics">
+      <div class="metric"><div class="k">좌측 반력 R_A</div><div class="v blue" id="mRA">-</div></div>
+      <div class="metric"><div class="k">우측 반력 R_B / M_A</div><div class="v blue" id="mRB">-</div></div>
+      <div class="metric"><div class="k">최대 전단 |V|_max</div><div class="v red" id="mVmax">-</div></div>
+      <div class="metric"><div class="k">최대 모멘트 M_ext</div><div class="v orange" id="mMmax">-</div></div>
+    </div>
+
+    <canvas id="cv" width="900" height="570"></canvas>
+
+    <div class="step-bar">
+      <span>적분 단면 x 탐색 (0 → L):</span>
+      <input id="slX" type="range" min="0" max="1" step="0.005" value="1" oninput="draw()">
+      <span id="lblX" style="color:var(--orange); min-width:65px; text-align:right;">x = 8.0 m</span>
+    </div>
+
+    <div class="readout" id="readout"></div>
+  </div>
+</div>
+
+<script>
+let mode = 'point';
+let tensionDown = true;
+
+function setMode(m, btn) {
+  mode = m;
+  document.querySelectorAll('button.mode').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('boxP').style.display = (m === 'udl') ? 'none' : 'block';
+  document.getElementById('boxA').style.display = (m === 'point') ? 'block' : 'none';
+  document.getElementById('boxW').style.display = (m === 'point') ? 'none' : 'block';
+  if (m === 'cantilever') { document.getElementById('slL').value = 4; document.getElementById('slP').value = 15; document.getElementById('slW').value = 6; }
+  else if (m === 'udl') { document.getElementById('slL').value = 6; document.getElementById('slW').value = 10; }
+  else if (m === 'overhang') { document.getElementById('slL').value = 10; document.getElementById('slP').value = 20; document.getElementById('slW').value = 8; }
+  else { document.getElementById('slL').value = 8; document.getElementById('slP').value = 40; document.getElementById('slA').value = 0.375; }
+  document.getElementById('slX').value = 1;
+  draw();
+}
+
+function setSign(down) {
+  tensionDown = down;
+  document.getElementById('btnTension').classList.toggle('active', down);
+  document.getElementById('btnUS').classList.toggle('active', !down);
+  draw();
+}
+
+function compute() {
+  const L = +document.getElementById('slL').value;
+  const P = +document.getElementById('slP').value;
+  const a = +(L * (+document.getElementById('slA').value)).toFixed(2);
+  const w = +document.getElementById('slW').value;
+  const N = 400;
+  const xs = [], Vs = [], Ms = [];
+  let RA = 0, RB = 0, MA_react = 0, spanB = L;
+
+  if (mode === 'point') {
+    RB = P * a / L; RA = P - RB;
+    for (let i = 0; i <= N; i++) {
+      const x = L * i / N;
+      xs.push(x);
+      Vs.push(x < a ? RA : RA - P);
+      Ms.push(x <= a ? RA * x : RA * x - P * (x - a));
+    }
+  } else if (mode === 'udl') {
+    RA = w * L / 2; RB = RA;
+    for (let i = 0; i <= N; i++) {
+      const x = L * i / N;
+      xs.push(x);
+      Vs.push(RA - w * x);
+      Ms.push(RA * x - 0.5 * w * x * x);
+    }
+  } else if (mode === 'cantilever') {
+    RA = w * L + P;
+    MA_react = 0.5 * w * L * L + P * L; // CCW reaction -> M(0) = -MA_react
+    for (let i = 0; i <= N; i++) {
+      const x = L * i / N;
+      xs.push(x);
+      Vs.push(RA - w * x);
+      Ms.push(-MA_react + RA * x - 0.5 * w * x * x);
+    }
+  } else if (mode === 'overhang') {
+    // Support A at 0, Support B at 0.7*L, overhang tip at L with P downward + UDL w on full span
+    spanB = +(0.7 * L).toFixed(2);
+    RB = (0.5 * w * L * L + P * L) / spanB;
+    RA = w * L + P - RB;
+    for (let i = 0; i <= N; i++) {
+      const x = L * i / N;
+      xs.push(x);
+      const v = (x < spanB) ? (RA - w * x) : (RA + RB - w * x);
+      const m = (x <= spanB) ? (RA * x - 0.5 * w * x * x) : (RA * x + RB * (x - spanB) - 0.5 * w * x * x);
+      Vs.push(v); Ms.push(m);
+    }
+  }
+  return { L, P, a, w, spanB, RA, RB, MA_react, xs, Vs, Ms };
+}
+
+function draw() {
+  const d = compute();
+  document.getElementById('lblL').textContent = d.L.toFixed(1) + ' m';
+  document.getElementById('lblP').textContent = d.P + ' kN';
+  document.getElementById('lblA').textContent = d.a.toFixed(2) + ' m';
+  document.getElementById('lblW').textContent = d.w + ' kN/m';
+
+  const frac = +document.getElementById('slX').value;
+  const xCur = d.L * frac;
+  document.getElementById('lblX').textContent = 'x = ' + xCur.toFixed(2) + ' m';
+
+  const vmax = Math.max(...d.Vs.map(Math.abs), 1);
+  const mmax = Math.max(...d.Ms.map(Math.abs), 1);
+  let mExt = d.Ms.reduce((best, cur) => Math.abs(cur) > Math.abs(best) ? cur : best, 0);
+
+  document.getElementById('mRA').textContent = d.RA.toFixed(1) + ' kN';
+  document.getElementById('mRB').textContent = mode === 'cantilever' ? ('M_A = -' + d.MA_react.toFixed(1) + ' kN·m') : (d.RB.toFixed(1) + ' kN');
+  document.getElementById('mVmax').textContent = vmax.toFixed(1) + ' kN';
+  document.getElementById('mMmax').textContent = (mExt >= 0 ? '+' : '') + mExt.toFixed(1) + ' kN·m';
+
+  const cv = document.getElementById('cv');
+  const ctx = cv.getContext('2d');
+  ctx.clearRect(0, 0, cv.width, cv.height);
+
+  const x0 = 95, x1 = 845, W = x1 - x0;
+  const toX = x => x0 + (x / d.L) * W;
+
+  // --- 1. BEAM & LOADS (y = 95) ---
+  const yB = 100;
+  ctx.fillStyle = '#1F3A5F'; ctx.font = 'bold 14px Malgun Gothic';
+  ctx.fillText('하중도', 16, yB - 4); ctx.fillText('(FBD)', 18, yB + 14);
+
+  // Beam line
+  ctx.strokeStyle = '#1F3A5F'; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(x0, yB); ctx.lineTo(x1, yB); ctx.stroke();
+
+  // Supports
+  function drawPin(px) {
+    ctx.fillStyle = 'white'; ctx.strokeStyle = '#1F3A5F'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(px, yB+3); ctx.lineTo(px-11, yB+22); ctx.lineTo(px+11, yB+22); ctx.closePath(); ctx.fill(); ctx.stroke();
+  }
+  function drawFixed(px) {
+    ctx.strokeStyle = '#1F3A5F'; ctx.lineWidth = 4;
+    ctx.beginPath(); ctx.moveTo(px, yB-28); ctx.lineTo(px, yB+28); ctx.stroke();
+  }
+  if (mode === 'cantilever') drawFixed(x0);
+  else { drawPin(x0); drawPin(toX(d.spanB)); }
+
+  // UDL arrows
+  if (mode !== 'point' && d.w > 0) {
+    ctx.strokeStyle = '#D9622B'; ctx.fillStyle = '#D9622B'; ctx.lineWidth = 1.6;
+    ctx.beginPath(); ctx.moveTo(x0, yB-34); ctx.lineTo(x1, yB-34); ctx.stroke();
+    for (let k = 0; k <= 14; k++) {
+      const px = x0 + W * k / 14;
+      ctx.beginPath(); ctx.moveTo(px, yB-34); ctx.lineTo(px, yB-6); ctx.stroke();
+    }
+    ctx.font = 'bold 12.5px Malgun Gothic';
+    ctx.fillText('w = ' + d.w + ' kN/m', x0 + W/2 - 36, yB - 42);
+  }
+  // Point load arrow
+  if (mode !== 'udl') {
+    const px = mode === 'point' ? toX(d.a) : x1;
+    ctx.strokeStyle = '#C53030'; ctx.fillStyle = '#C53030'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(px, yB-62); ctx.lineTo(px, yB-6); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(px, yB-5); ctx.lineTo(px-6, yB-16); ctx.lineTo(px+6, yB-16); ctx.closePath(); ctx.fill();
+    ctx.font = 'bold 13px Malgun Gothic';
+    ctx.fillText('P=' + d.P + 'kN', px - 26, yB - 68);
+  }
+
+  // --- 2. SFD (y = 265) ---
+  const yV = 265, scaleV = 75 / vmax;
+  ctx.fillStyle = '#2B6CB0'; ctx.font = 'bold 14px Malgun Gothic';
+  ctx.fillText('전단력도', 12, yV - 4); ctx.fillText('SFD (kN)', 12, yV + 14);
+  ctx.strokeStyle = '#1F3A5F'; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.moveTo(x0, yV); ctx.lineTo(x1, yV); ctx.stroke();
+
+  const idxCur = Math.min(d.xs.length - 1, Math.round(frac * (d.xs.length - 1)));
+  // Shade SFD up to xCur (Blue for +V, Red for -V)
+  for (let i = 0; i < idxCur; i++) {
+    const xa = toX(d.xs[i]), xb = toX(d.xs[i+1]);
+    const va = d.Vs[i], vb = d.Vs[i+1];
+    ctx.fillStyle = (va + vb >= 0) ? 'rgba(43,108,176,0.28)' : 'rgba(197,48,48,0.25)';
+    ctx.beginPath(); ctx.moveTo(xa, yV); ctx.lineTo(xa, yV - va*scaleV); ctx.lineTo(xb, yV - vb*scaleV); ctx.lineTo(xb, yV); ctx.closePath(); ctx.fill();
+  }
+  // Full SFD outline (light dashed beyond xCur, bold up to xCur)
+  ctx.strokeStyle = '#A0AEC0'; ctx.lineWidth = 1.5; ctx.setLineDash([4,4]);
+  ctx.beginPath(); ctx.moveTo(x0, yV - d.Vs[0]*scaleV);
+  for (let i = 1; i < d.xs.length; i++) ctx.lineTo(toX(d.xs[i]), yV - d.Vs[i]*scaleV);
+  ctx.stroke(); ctx.setLineDash([]);
+
+  ctx.strokeStyle = '#1F3A5F'; ctx.lineWidth = 2.6;
+  ctx.beginPath(); ctx.moveTo(x0, yV); ctx.lineTo(x0, yV - d.Vs[0]*scaleV);
+  for (let i = 1; i <= idxCur; i++) ctx.lineTo(toX(d.xs[i]), yV - d.Vs[i]*scaleV);
+  ctx.stroke();
+
+  // --- 3. BMD (y = 455) ---
+  const yM = 455, scaleM = 80 / mmax;
+  const dir = tensionDown ? 1 : -1; // +M goes DOWN when tensionDown=true!
+  ctx.fillStyle = '#D9622B'; ctx.font = 'bold 14px Malgun Gothic';
+  ctx.fillText('휨모멘트도', 8, yM - 10);
+  ctx.fillText('BMD (kN·m)', 8, yM + 8);
+  ctx.font = '11px Malgun Gothic'; ctx.fillStyle = '#4A5568';
+  ctx.fillText(tensionDown ? '(+M 아래)' : '(+M 위)', 12, yM + 24);
+
+  ctx.strokeStyle = '#1F3A5F'; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.moveTo(x0, yM); ctx.lineTo(x1, yM); ctx.stroke();
+
+  // Shade BMD up to xCur
+  for (let i = 0; i < idxCur; i++) {
+    const xa = toX(d.xs[i]), xb = toX(d.xs[i+1]);
+    const ma = d.Ms[i], mb = d.Ms[i+1];
+    ctx.fillStyle = (ma + mb >= 0) ? 'rgba(44,122,123,0.26)' : 'rgba(217,98,43,0.26)';
+    ctx.beginPath(); ctx.moveTo(xa, yM); ctx.lineTo(xa, yM + dir*ma*scaleM); ctx.lineTo(xb, yM + dir*mb*scaleM); ctx.lineTo(xb, yM); ctx.closePath(); ctx.fill();
+  }
+  ctx.strokeStyle = '#CBD5E0'; ctx.lineWidth = 1.5; ctx.setLineDash([4,4]);
+  ctx.beginPath(); ctx.moveTo(x0, yM + dir*d.Ms[0]*scaleM);
+  for (let i = 1; i < d.xs.length; i++) ctx.lineTo(toX(d.xs[i]), yM + dir*d.Ms[i]*scaleM);
+  ctx.stroke(); ctx.setLineDash([]);
+
+  ctx.strokeStyle = '#2C7A7B'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(x0, yM); ctx.lineTo(x0, yM + dir*d.Ms[0]*scaleM);
+  for (let i = 1; i <= idxCur; i++) ctx.lineTo(toX(d.xs[i]), yM + dir*d.Ms[i]*scaleM);
+  ctx.stroke();
+
+  // Vertical cursor line at xCur
+  const cx = toX(xCur);
+  ctx.strokeStyle = '#D9622B'; ctx.lineWidth = 1.5; ctx.setLineDash([5,3]);
+  ctx.beginPath(); ctx.moveTo(cx, 55); ctx.lineTo(cx, 550); ctx.stroke(); ctx.setLineDash([]);
+
+  // Current dots
+  const vCur = d.Vs[idxCur], mCur = d.Ms[idxCur];
+  ctx.fillStyle = '#D9622B';
+  ctx.beginPath(); ctx.arc(cx, yV - vCur*scaleV, 5, 0, Math.PI*2); ctx.fill();
+  ctx.beginPath(); ctx.arc(cx, yM + dir*mCur*scaleM, 5, 0, Math.PI*2); ctx.fill();
+
+  // Cumulative SFD area from 0 to xCur
+  const area = mCur - d.Ms[0];
+  document.getElementById('readout').innerHTML =
+    `<b>현재 단면 x = ${xCur.toFixed(2)} m</b> &nbsp;|&nbsp; ` +
+    `전단력 <b>V(x) = ${vCur >= 0 ? '+' : ''}${vCur.toFixed(2)} kN</b> (= BMD 기울기 dM/dx) &nbsp;|&nbsp; ` +
+    `0→x 전단력도 누적 면적 <b>∫V dx = ${area >= 0 ? '+' : ''}${area.toFixed(2)} kN·m</b> &nbsp;⇒&nbsp; ` +
+    `휨모멘트 <b>M(x) = M(0) + ∫V dx = ${mCur >= 0 ? '+' : ''}${mCur.toFixed(2)} kN·m</b>`;
+}
+
+draw();
+</script>
+</body>
+</html>
