@@ -210,6 +210,19 @@ html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.9); }
   .data-table { font-size: 13.5px !important; }
 }
 
+
+/* === HUD SINGLE-LINE NO-WRAP FIX === */
+.hud-top { flex-wrap: nowrap !important; overflow: hidden; }
+.hud-brand { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hud-controls { flex: 0 0 auto; flex-wrap: nowrap !important; gap: 5px !important; max-width: none !important; }
+.hud-btn { white-space: nowrap; flex-shrink: 0; }
+@media (max-width: 1380px) {
+  .hud-brand > span:nth-of-type(1),
+  .hud-brand > span:nth-of-type(2) { display: none !important; }
+  .hud-btn { font-size: 12.5px !important; padding: 5px 10px !important; }
+  .hud-counter { font-size: 13.5px !important; }
+}
+
 </style>
 </head>
 <body>
