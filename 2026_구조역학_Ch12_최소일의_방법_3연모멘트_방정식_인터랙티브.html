@@ -143,7 +143,7 @@ html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.92); }
     <span>아주대학교 건설시스템공학과</span><span style="opacity:.35">|</span><span>Chapter 12. 최소일의 방법과 3연모멘트 방정식</span>
   </div>
   <div class="hud-controls">
-    <span class="hud-counter" id="hudCounter">01 / 10</span>
+    <span class="hud-counter" id="hudCounter">01 / 12</span>
     <button class="hud-btn" onclick="changeZoom(-0.08)">A-</button>
     <button class="hud-btn" onclick="changeZoom(0.08)">A+</button>
     <button class="hud-btn" id="sfxBtn" onclick="toggleSfx()">🔊 효과음</button>
@@ -330,6 +330,60 @@ html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.92); }
       <div class="grid-3"><div class="cell"><div class="cell-num">행렬 구조</div><h4>삼대각 행렬 (O(n))</h4></div><div class="cell"><div class="cell-num">계산량</div><h4>대수식 1줄 (초고속)</h4></div><div class="cell"><div class="cell-num">적용 대상</div><h4>모든 다경간 연속보</h4></div></div>
     </div>
     <div class="compare-divider" id="c12Div"><div class="compare-handle">⇄</div></div>
+  </div>
+</section>
+
+
+<section class="slide" data-title="구조기술사 필살기 — 최소일의 원리 확장 (1/2 없는 항 & 합성구조)">
+  <div class="s-eyebrow rv d1">PE MASTER STRATEGY · EXTENDED LEAST WORK PRINCIPLE</div>
+  <h2 class="s-title rv d2">구조기술사 필살기: 보·라멘·스프링·온도·침하·아치 통합 에너지법</h2>
+  <p class="s-sub rv d3">구조형식이나 특수하중이 바뀌어도 <strong>변형에너지 U에 항 하나만 추가</strong>하면 모든 부정정 문제가 동일한 ∂Π/∂X = 0 절차로 풀립니다!</p>
+  <div class="cell rv d4" style="flex:1;">
+    <table class="data-table" style="font-size:15.5px;">
+      <thead>
+        <tr><th>구조 / 특수하중 유형</th><th>추가되는 에너지 항 (U 또는 Π)</th><th>1/2 유무</th><th>핵심 주의사항 (실전 팁)</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>탄성 스프링 지지 보</strong></td><td><code>+ F_s² / (2k_s)</code></td><td>1/2 있음</td><td>스프링 힘 F_s를 부정정력으로 잡으면 캔틸레버로 단순화</td></tr>
+        <tr><td><strong>보–트러스 합성구조</strong></td><td><code>+ ∑ N²L / (2EA)</code></td><td>1/2 있음</td><td>연결점 전달력 R로 보와 트러스를 분리 · 대칭부재 ×2</td></tr>
+        <tr><td><strong>축방향 온도 / 제작오차</strong></td><td><code>+ N·αΔT·L</code> &nbsp;/&nbsp; <code>+ N·e</code></td><td><strong style="color:var(--red);">1/2 없음!</strong></td><td>초기변형에 부재력이 전체 크기로 일함 (인장+·상승+)</td></tr>
+        <tr><td><strong>단면 상·하 온도차</strong></td><td><code>+ ∫ M·(αΔT/h) dx</code></td><td><strong style="color:var(--red);">1/2 없음!</strong></td><td>ΔT = T_하 − T_상 (아랫면이 더 뜨거우면 + 곡률)</td></tr>
+        <tr><td><strong>지점침하 Δ / 지점회전 θ</strong></td><td><code>Π = U + R·Δ</code> &nbsp;/&nbsp; <code>Π = U − M_A·θ</code></td><td><strong style="color:var(--red);">1/2 없음!</strong></td><td><strong>변위가 생긴 지점의 반력/모멘트</strong>를 반드시 부정정력으로!</td></tr>
+        <tr><td><strong>곡선 반원 아치</strong></td><td><code>∫ M(θ)² · R dθ / (2EI)</code></td><td>1/2 있음</td><td>dx 대신 호 길이 <strong>ds = R dθ</strong> 적분 · 라디안 모드 필수</td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:12px;font-size:16px;color:var(--accent);font-weight:800;">💡 일반 계산기(Non-CAS) 필살기: 손계산할 때는 ∂U/∂X = ∫ M·(∂M/∂X) dx/EI = 0 으로 미분을 적분 안에 넣어 M² 전개를 피하세요!</p>
+  </div>
+</section>
+
+<section class="slide" data-title="장래 CAS 솔루션 — TI-Nspire CX II CAS & 추천 학습 링크">
+  <div class="s-eyebrow rv d1">FUTURE PRO SOLUTION · TI-NSPIRE CX II CAS & SYMPY</div>
+  <h2 class="s-title rv d2">장래 CAS 계산기 득템 시: TI-Nspire CX II CAS 활용법 & 추천 링크</h2>
+  <p class="s-sub rv d3">학부에서는 일반 공학용 계산기로 원리를 익히고, 장래 <strong>구조기술사</strong> 준비 시 CAS 계산기를 쓰면 3~4차 부정정 라멘·연속보도 3분 만에 풀립니다.</p>
+  <div class="grid-2 rv d4" style="flex:1;">
+    <div class="cell">
+      <div class="cell-num">TI-NSPIRE CX II CAS 핵심 워크플로</div>
+      <div class="sto-box" style="font-size:14.5px;line-height:1.75;margin-bottom:12px;">
+        1. 구간 모멘트 저장:  r*x → m1,  r*(x+l)-q*x-p*l → m2<br>
+        2. 전포텐셜 저장:    ∫(m1²)/(2e) + ∫(m2²)/(4e) + 0.04*vb → u<br>
+        3. 최소일 연립풀이:  solve(d(u,r)=0 and d(u,vb)=0, r, vb)<br>
+        4. 단면력 대입(|):   m2 | r=7p/9 and x=l<br>
+        5. 설정 권장:        doc→7→2 (Float 6 · Radian · Auto)
+      </div>
+      <p style="font-size:15.5px;color:var(--fg-muted);">※ CAS 계산기가 아직 없다면 <strong>무료 Python(SymPy)</strong>으로 동일한 명령(<code>integrate, diff, solve</code>)을 스마트폰·PC에서 그대로 검산할 수 있습니다!</p>
+    </div>
+    <div class="cell" style="display:flex;flex-direction:column;justify-content:space-between;">
+      <div>
+        <div class="cell-num">기술사 수험생 추천 TI-Nspire CAS 학습 링크</div>
+        <p style="margin-bottom:14px;">구조기술사 준비생들이 가장 많이 참고하는 공식 매뉴얼 및 실전 계산기 강의 링크입니다.</p>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          <a class="pill-btn primary" href="https://education.ti.com/eguide" target="_blank" rel="noopener">📘 Texas Instruments 공식 가이드북 포털 (education.ti.com/eguide)</a>
+          <a class="pill-btn" href="https://www.youtube.com/results?search_query=%EC%9B%90%EA%B5%AC%EC%A1%B0%EA%B8%B0%EC%88%A0%EA%B5%90%EC%9C%A1%EC%9B%90+TI-nSpire+CAS" target="_blank" rel="noopener">🎥 원구조기술교육원 — 구조기술사 TI-Nspire CAS 기초 강의 (YouTube)</a>
+          <a class="pill-btn" href="https://www.youtube.com/results?search_query=TI-Nspire+CX+II+CAS+%EB%AF%B8%EB%B6%84+%EC%A0%81%EB%B6%84+solve+%EC%82%AC%EC%9A%A9%EB%B2%95" target="_blank" rel="noopener">🎥 TI-Nspire CX II CAS 미분·적분·연립방정식·| 연산자 사용법 (YouTube)</a>
+          <a class="pill-btn" href="https://live.sympy.org/" target="_blank" rel="noopener">🐍 무료 온라인 CAS 대안 — Python SymPy Live (live.sympy.org)</a>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
