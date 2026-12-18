@@ -189,6 +189,32 @@ html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.9); }
 .data-table th, .data-table td { border:1px solid var(--line); padding:9px 11px; text-align:center; }
 .data-table th { background:var(--accent-soft); color:var(--accent); font-weight:800; }
 .sto-box { background:var(--bg); border:1px solid var(--line); padding:12px 14px; font-family:"Consolas",monospace; font-size:14px; line-height:1.65; color:var(--teal); }
+
+/* === IPAD / TABLET RESPONSIVE NO-CLIP PATCH === */
+.cell, .quiz-card, .sim-panel, .sim-canvas-wrap { min-width: 0 !important; overflow-wrap: anywhere; }
+.data-table { width: 100% !important; table-layout: fixed !important; word-break: break-word !important; }
+.data-table th, .data-table td { overflow-wrap: anywhere; }
+.sto-box { overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
+.hud-top { gap: 8px; }
+.hud-brand { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hud-controls { flex-shrink: 0; flex-wrap: nowrap !important; overflow-x: auto; max-width: 72vw; scrollbar-width: none; }
+.hud-controls::-webkit-scrollbar { display: none; }
+@media (max-width: 1180px) {
+  .hud-top { padding: 0 12px !important; }
+  .hud-brand { font-size: 14px !important; }
+  .hud-btn { font-size: 12px !important; padding: 5px 9px !important; }
+  .hud-counter { font-size: 13px !important; }
+  .slide { padding: 18px 20px 18px !important; }
+  .grid-2, .fig-split, .quiz-grid { grid-template-columns: 1fr !important; }
+  .grid-3 { grid-template-columns: repeat(2, 1fr) !important; }
+  .sim-layout { grid-template-columns: 1fr !important; }
+  .s-title { font-size: clamp(22px, 3vw, 32px) !important; }
+  .s-sub { font-size: 15.5px !important; }
+  .cell h4 { font-size: 18px !important; }
+  .cell p { font-size: 15.5px !important; }
+  .data-table { font-size: 13.5px !important; }
+}
+
 </style>
 </head>
 <body>
@@ -430,7 +456,7 @@ html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.9); }
         </table>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
-        <a class="pill-btn primary" href="https://education.ti.com/eguide" target="_blank" rel="noopener">📘 TI 공식 가이드북 포털</a>
+        <a class="pill-btn primary" href="https://education.ti.com/" target="_blank" rel="noopener">📘 TI 공식 가이드북 포털</a>
         <a class="pill-btn" href="https://www.youtube.com/results?search_query=%EC%9B%90%EA%B5%AC%EC%A1%B0%EA%B8%B0%EC%88%A0%EA%B5%90%EC%9C%A1%EC%9B%90+TI-nSpire+CAS" target="_blank" rel="noopener">🎥 원구조기술교육원 TI-CAS 강의</a>
         <a class="pill-btn" href="https://www.youtube.com/results?search_query=TI-Nspire+CX+II+CAS+%EB%AF%B8%EB%B6%84+%EC%A0%81%EB%B6%84+solve+%EC%82%AC%EC%9A%A9%EB%B2%95" target="_blank" rel="noopener">🎥 TI-CAS 미적분·solve 팁</a>
         <a class="pill-btn" href="https://live.sympy.org/" target="_blank" rel="noopener">🐍 무료 웹 SymPy Live</a>
