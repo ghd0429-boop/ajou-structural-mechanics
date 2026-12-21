@@ -498,9 +498,15 @@ html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.9); }
   <p class="s-sub rv d2">보기를 직접 클릭해 정답과 3줄 핵심 풀이를 확인하세요.</p>
   <div class="quiz-grid rv d3">
     <div class="quiz-card">
-      <div class="cell-num">문항 1 · 가상일법 트러스 처짐</div>
+      <div class="cell-num">문항 1 · 가상일법 트러스 처짐 &nbsp;|&nbsp; <span style="color:var(--blue)">토목기사 2021년 3회 기출 / 2022~2025 CBT 빈출</span></div>
       <div class="quiz-q">축강성 EA = 200,000 kN인 대칭 삼각트러스에서 Σ(n·N·L) = 630 kN·m일 때 해당 절점의 연직처짐은?</div>
-      <div class="quiz-opts" id="q1Opts">
+      
+        <div class="cbt-fig" style="background:var(--bg);border:1px solid var(--line);padding:8px 10px;margin:8px 0 12px;border-radius:6px;">
+          <svg viewBox="0 0 500 122" style="width:100%;height:auto;display:block;max-height:132px;">
+<g stroke="#2DD4BF" stroke-width="3" fill="none"><polygon points="100,88 400,88 250,24"/><line x1="250" y1="24" x2="250" y2="88"/></g><polygon points="100,91 90,106 110,106" fill="none" stroke="#F97316" stroke-width="2.2"/><line x1="85" y1="106" x2="115" y2="106" stroke="#94A3B8" stroke-width="2"/><circle cx="400" cy="98" r="6" fill="none" stroke="#F97316" stroke-width="2.2"/><line x1="386" y1="106" x2="414" y2="106" stroke="#94A3B8" stroke-width="2"/><line x1="250" y1="-12" x2="250" y2="18" stroke="#F87171" stroke-width="2.8"/><polygon points="245,12 250,21 255,12" fill="#F87171"/><text x="250" y="-16" text-anchor="middle" fill="#F87171" font-size="12" font-weight="800">가상하중 1</text><text x="250" y="114" text-anchor="middle" fill="#38BDF8" font-size="12" font-weight="800">δ = ∑(n·N·L) / EA = 630 / 200,000</text>
+          </svg>
+        </div>
+        <div class="quiz-opts" id="q1Opts">
         <button class="quiz-opt" onclick="checkQ(1,0)">① 1.58 mm</button>
         <button class="quiz-opt" onclick="checkQ(1,1)">② 3.15 mm</button>
         <button class="quiz-opt" onclick="checkQ(1,2)">③ 6.30 mm</button>
@@ -509,9 +515,15 @@ html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.9); }
       <div class="quiz-sol" id="q1Sol"><b>정답: ② 3.15 mm</b><br>• δ = Σ(nNL/EA) = 630 / 200,000 = 0.00315 m = <b>3.15 mm ↓</b>!</div>
     </div>
     <div class="quiz-card">
-      <div class="cell-num">문항 2 · Castigliano &amp; 변형에너지</div>
+      <div class="cell-num">문항 2 · Castigliano &amp; 변형에너지 &nbsp;|&nbsp; <span style="color:var(--blue)">토목기사 2021년 2회 기출 / 2022~2025 CBT 대표</span></div>
       <div class="quiz-q">경간 L = 6 m 단순보 중앙에 집중하중 P = 40 kN이 작용한다. EI = 20,000 kN·m²일 때 휨 변형에너지 U와 중앙 처짐 δ는?</div>
-      <div class="quiz-opts" id="q2Opts">
+      
+        <div class="cbt-fig" style="background:var(--bg);border:1px solid var(--line);padding:8px 10px;margin:8px 0 12px;border-radius:6px;">
+          <svg viewBox="0 0 500 118" style="width:100%;height:auto;display:block;max-height:132px;">
+<line x1="70" y1="58" x2="430" y2="58" stroke="currentColor" stroke-width="4.5"/><polygon points="70,61 60,76 80,76" fill="none" stroke="#F97316" stroke-width="2.2"/><line x1="55" y1="76" x2="85" y2="76" stroke="#94A3B8" stroke-width="2"/><circle cx="430" cy="68" r="6" fill="none" stroke="#F97316" stroke-width="2.2"/><line x1="416" y1="76" x2="444" y2="76" stroke="#94A3B8" stroke-width="2"/><line x1="250" y1="22" x2="250" y2="52" stroke="#F87171" stroke-width="2.8"/><polygon points="245,46 250,55 255,46" fill="#F87171"/><text x="250" y="18" text-anchor="middle" fill="#F87171" font-size="12" font-weight="800">P = 40 kN</text><text x="250" y="86" text-anchor="middle" fill="#F97316" font-size="12" font-weight="800">U = ½ P δ = P²L³ / (96EI)</text><line x1="70" y1="98" x2="430" y2="98" stroke="#94A3B8" stroke-width="1.2"/><line x1="70" y1="94" x2="70" y2="102" stroke="#94A3B8" stroke-width="1.2"/><line x1="430" y1="94" x2="430" y2="102" stroke="#94A3B8" stroke-width="1.2"/><text x="250.0" y="111" text-anchor="middle" fill="#94A3B8" font-size="11.5" font-weight="700">L = 6 m (EI = 20,000 kN·m²)</text>
+          </svg>
+        </div>
+        <div class="quiz-opts" id="q2Opts">
         <button class="quiz-opt" onclick="checkQ(2,0)">① 0.09 kN·m, 9 mm</button>
         <button class="quiz-opt" onclick="checkQ(2,1)">② 0.18 kN·m, 9 mm</button>
         <button class="quiz-opt" onclick="checkQ(2,2)">③ 0.18 kN·m, 18 mm</button>

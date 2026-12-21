@@ -412,9 +412,15 @@ phiPn = phi * Fcr * Ag / 1000.0  # kN</div>
   <p class="s-sub rv d2">보기를 직접 클릭해 정답과 3줄 핵심 풀이를 확인하세요.</p>
   <div class="quiz-grid rv d3">
     <div class="quiz-card">
-      <div class="cell-num">문항 1 · 2021년 1회 편심압축(단면핵) 유형</div>
+      <div class="cell-num">문항 1 · 2021년 1회 편심압축(단면핵) 유형 &nbsp;|&nbsp; <span style="color:var(--blue)">토목기사 2021년 1회 기출 / 2022~2025 CBT 빈출</span></div>
       <div class="quiz-q">직사각형 단주(b=200, h=300 mm, 높이방향 편심)와 원형 단주(D=400 mm)에서 인장응력이 생기지 않는 최대 편심거리는?</div>
-      <div class="quiz-opts" id="q1Opts">
+      
+        <div class="cbt-fig" style="background:var(--bg);border:1px solid var(--line);padding:8px 10px;margin:8px 0 12px;border-radius:6px;">
+          <svg viewBox="0 0 500 118" style="width:100%;height:auto;display:block;max-height:132px;">
+<!-- Rect core --><rect x="75" y="18" width="90" height="72" fill="none" stroke="#38BDF8" stroke-width="2.5"/><polygon points="120,42 135,54 120,66 105,54" fill="rgba(249,115,22,0.35)" stroke="#F97316" stroke-width="2"/><text x="120" y="106" text-anchor="middle" fill="#94A3B8" font-size="11.5" font-weight="800">직사각형 200×300 (핵 h/6)</text><line x1="250" y1="14" x2="250" y2="108" stroke="rgba(148,163,184,0.3)" stroke-dasharray="4,4"/><!-- Circle core --><circle cx="375" cy="54" r="36" fill="none" stroke="#2DD4BF" stroke-width="2.5"/><circle cx="375" cy="54" r="9" fill="rgba(249,115,22,0.35)" stroke="#F97316" stroke-width="2"/><text x="375" y="106" text-anchor="middle" fill="#94A3B8" font-size="11.5" font-weight="800">원형 D=400 (핵 D/8)</text>
+          </svg>
+        </div>
+        <div class="quiz-opts" id="q1Opts">
         <button class="quiz-opt" onclick="checkQ(1,0)">① (33.3 mm, 50 mm)</button>
         <button class="quiz-opt" onclick="checkQ(1,1)">② (50 mm, 50 mm)</button>
         <button class="quiz-opt" onclick="checkQ(1,2)">③ (50 mm, 100 mm)</button>
@@ -423,9 +429,15 @@ phiPn = phi * Fcr * Ag / 1000.0  # kN</div>
       <div class="quiz-sol" id="q1Sol"><b>정답: ② (50 mm, 50 mm)</b><br>• 직사각형 단면핵: e<sub>max</sub> = h/6 = 300/6 = <b>50 mm</b>.<br>• 원형 단면핵: e<sub>max</sub> = D/8 = 400/8 = <b>50 mm</b>!</div>
     </div>
     <div class="quiz-card">
-      <div class="cell-num">문항 2 · 2021년 1회 Euler 지지조건 비교 유형</div>
+      <div class="cell-num">문항 2 · 2021년 1회 Euler 지지조건 비교 유형 &nbsp;|&nbsp; <span style="color:var(--blue)">토목기사 2021년 1회 기출 / 2022~2025 CBT 대표</span></div>
       <div class="quiz-q">E=200 GPa, I=8.0×10⁶ mm⁴, L=3 m 장주에서 (가) 양단 힌지와 (나) 고정–자유의 Euler 임계좌굴하중 (P<sub>cr,가</sub>, P<sub>cr,나</sub>)는?</div>
-      <div class="quiz-opts" id="q2Opts">
+      
+        <div class="cbt-fig" style="background:var(--bg);border:1px solid var(--line);padding:8px 10px;margin:8px 0 12px;border-radius:6px;">
+          <svg viewBox="0 0 500 132" style="width:100%;height:auto;display:block;max-height:132px;">
+<!-- (가) Pin-Pin K=1.0 --><path d="M 135,96 Q 162,56 135,18" fill="none" stroke="#38BDF8" stroke-width="3.5"/><line x1="135" y1="18" x2="135" y2="96" stroke="#94A3B8" stroke-dasharray="4,3"/><polygon points="135,99 125,114 145,114" fill="none" stroke="#F97316" stroke-width="2.2"/><line x1="120" y1="114" x2="150" y2="114" stroke="#94A3B8" stroke-width="2"/><circle cx="135" cy="18" r="4.5" fill="#0E1522" stroke="#F97316" stroke-width="2"/><text x="135" y="124" text-anchor="middle" fill="#38BDF8" font-size="12" font-weight="800">(가) 양단 힌지 (K=1.0)</text><line x1="250" y1="12" x2="250" y2="122" stroke="rgba(148,163,184,0.3)" stroke-dasharray="4,4"/><!-- (나) Fixed-Free K=2.0 --><path d="M 365,96 Q 368,48 398,18" fill="none" stroke="#F87171" stroke-width="3.5"/><line x1="365" y1="18" x2="365" y2="96" stroke="#94A3B8" stroke-dasharray="4,3"/><line x1="345" y1="96" x2="385" y2="96" stroke="#F97316" stroke-width="3.5"/><text x="365" y="124" text-anchor="middle" fill="#F87171" font-size="12" font-weight="800">(나) 고정–자유 (K=2.0)</text>
+          </svg>
+        </div>
+        <div class="quiz-opts" id="q2Opts">
         <button class="quiz-opt" onclick="checkQ(2,0)">① (1754.6, 438.6) kN</button>
         <button class="quiz-opt" onclick="checkQ(2,1)">② (438.6, 1754.6) kN</button>
         <button class="quiz-opt" onclick="checkQ(2,2)">③ (1754.6, 877.3) kN</button>

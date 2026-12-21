@@ -227,9 +227,15 @@ for i, val in enumerate(N, 1):
   <p class="s-sub">보기를 클릭하면 정답 효과음과 해설이 즉시 공개됩니다.</p>
   <div class="quiz-grid">
     <div class="quiz-card">
-      <div class="cell-num">Q1 · 3D DETERMINACY</div>
+      <div class="cell-num">Q1 · 3D DETERMINACY &nbsp;|&nbsp; <span style="color:var(--blue)">토목기사 2021년 2회 기출 / 3D 정정 판별 유형</span></div>
       <div class="quiz-q">절점 수 j = 10, 지점 반력 수 r = 6인 정정 입체트러스가 되기 위해 필요한 최소 부재 수 m은?</div>
-      <div class="quiz-opts" id="q1Opts">
+      
+        <div class="cbt-fig" style="background:var(--bg);border:1px solid var(--line);padding:8px 10px;margin:8px 0 12px;border-radius:6px;">
+          <svg viewBox="0 0 500 122" style="width:100%;height:auto;display:block;max-height:132px;">
+<g stroke="#2DD4BF" stroke-width="2.5" fill="none"><polygon points="180,90 320,90 250,22"/><line x1="180" y1="90" x2="275" y2="72" stroke-dasharray="4,3"/><line x1="320" y1="90" x2="275" y2="72" stroke-dasharray="4,3"/><line x1="250" y1="22" x2="275" y2="72" stroke-dasharray="4,3"/></g><text x="250" y="112" text-anchor="middle" fill="#38BDF8" font-size="12.5" font-weight="800">3D 입체트러스 정정 공식: m + r = 3j (r ≥ 6)</text>
+          </svg>
+        </div>
+        <div class="quiz-opts" id="q1Opts">
         <button class="quiz-opt" onclick="checkQ(1,0)">① 14개</button>
         <button class="quiz-opt" onclick="checkQ(1,1)">② 20개</button>
         <button class="quiz-opt" onclick="checkQ(1,2)">③ 24개</button>
@@ -238,9 +244,15 @@ for i, val in enumerate(N, 1):
       <div class="quiz-sol" id="q1Sol"><strong>정답: ③ 24개</strong> — 3D 정정 조건 m + r = 3j 이므로 m = 3(10) − 6 = <strong>24개</strong>입니다.</div>
     </div>
     <div class="quiz-card">
-      <div class="cell-num">Q2 · 3D ZERO-FORCE MEMBER</div>
+      <div class="cell-num">Q2 · 3D ZERO-FORCE MEMBER &nbsp;|&nbsp; <span style="color:var(--blue)">토목기사 응용역학 3D 영부재 대표 유형</span></div>
       <div class="quiz-q">외력이 없는 3D 절점에 4개 부재가 만나고, 그중 3개는 같은 xy평면에 있으며 나머지 1개만 z축 방향으로 뻗어 있을 때, z축 부재의 힘은?</div>
-      <div class="quiz-opts" id="q2Opts">
+      
+        <div class="cbt-fig" style="background:var(--bg);border:1px solid var(--line);padding:8px 10px;margin:8px 0 12px;border-radius:6px;">
+          <svg viewBox="0 0 500 118" style="width:100%;height:auto;display:block;max-height:132px;">
+<polygon points="130,86 330,86 385,54 185,54" fill="rgba(56,189,248,0.14)" stroke="#38BDF8" stroke-width="1.8"/><line x1="250" y1="70" x2="180" y2="80" stroke="#2DD4BF" stroke-width="3"/><line x1="250" y1="70" x2="320" y2="78" stroke="#2DD4BF" stroke-width="3"/><line x1="250" y1="70" x2="295" y2="58" stroke="#2DD4BF" stroke-width="3"/><line x1="250" y1="70" x2="250" y2="18" stroke="#F87171" stroke-width="3.5" stroke-dasharray="5,3"/><circle cx="250" cy="70" r="5" fill="#F97316"/><text x="262" y="34" fill="#F87171" font-size="12.5" font-weight="800">z축 부재 = ?</text><text x="250" y="108" text-anchor="middle" fill="#94A3B8" font-size="11.5">xy 동일평면 3부재 + 평면 밖 z축 1부재 (외력 0)</text>
+          </svg>
+        </div>
+        <div class="quiz-opts" id="q2Opts">
         <button class="quiz-opt" onclick="checkQ(2,0)">① 항상 0 (영부재)</button>
         <button class="quiz-opt" onclick="checkQ(2,1)">② 다른 3부재의 합과 같다</button>
         <button class="quiz-opt" onclick="checkQ(2,2)">③ 압축력을 받는다</button>

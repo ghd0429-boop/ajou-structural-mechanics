@@ -376,9 +376,15 @@ html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.92); }
   <p class="s-sub rv d3">보기를 클릭하면 정답 효과음과 상세 풀이가 나타납니다.</p>
   <div class="quiz-grid rv d4">
     <div class="quiz-card">
-      <div class="cell-num">Q1 · FIXED-END MOMENT</div>
+      <div class="cell-num">Q1 · FIXED-END MOMENT &nbsp;|&nbsp; <span style="color:var(--blue)">토목기사 2021년 1회 기출 / 2022~2025 CBT 빈출</span></div>
       <div class="quiz-q">길이 L인 양단고정 보의 좌단에서 a = L/3, 우단에서 b = 2L/3 위치에 집중하중 P가 작용할 때, 좌단 고정단모멘트 크기 |FEM_AB|는?</div>
-      <div class="quiz-opts" id="q1Opts">
+      
+        <div class="cbt-fig" style="background:var(--bg);border:1px solid var(--line);padding:8px 10px;margin:8px 0 12px;border-radius:6px;">
+          <svg viewBox="0 0 500 114" style="width:100%;height:auto;display:block;max-height:132px;">
+<line x1="80" y1="62" x2="420" y2="62" stroke="currentColor" stroke-width="4.5"/><rect x="68" y="40" width="12" height="44" fill="rgba(148,163,184,0.28)"/><line x1="80" y1="38" x2="80" y2="86" stroke="#F97316" stroke-width="3"/><rect x="420" y="40" width="12" height="44" fill="rgba(148,163,184,0.28)"/><line x1="420" y1="38" x2="420" y2="86" stroke="#F97316" stroke-width="3"/><line x1="193" y1="26" x2="193" y2="56" stroke="#F87171" stroke-width="2.8"/><polygon points="188,50 193,59 198,50" fill="#F87171"/><text x="193" y="22" text-anchor="middle" fill="#F87171" font-size="12" font-weight="800">P</text><line x1="80" y1="94" x2="193" y2="94" stroke="#94A3B8" stroke-width="1.2"/><line x1="80" y1="90" x2="80" y2="98" stroke="#94A3B8" stroke-width="1.2"/><line x1="193" y1="90" x2="193" y2="98" stroke="#94A3B8" stroke-width="1.2"/><text x="136.5" y="107" text-anchor="middle" fill="#94A3B8" font-size="11.5" font-weight="700">a = L/3</text><line x1="193" y1="94" x2="420" y2="94" stroke="#94A3B8" stroke-width="1.2"/><line x1="193" y1="90" x2="193" y2="98" stroke="#94A3B8" stroke-width="1.2"/><line x1="420" y1="90" x2="420" y2="98" stroke="#94A3B8" stroke-width="1.2"/><text x="306.5" y="107" text-anchor="middle" fill="#94A3B8" font-size="11.5" font-weight="700">b = 2L/3</text><text x="96" y="48" fill="#F97316" font-size="11.5" font-weight="800">FEM_AB = ?</text>
+          </svg>
+        </div>
+        <div class="quiz-opts" id="q1Opts">
         <button class="quiz-opt" onclick="checkQ(1,0)">① (1/9) PL</button>
         <button class="quiz-opt" onclick="checkQ(1,1)">② (2/27) PL</button>
         <button class="quiz-opt" onclick="checkQ(1,2)">③ (4/27) PL</button>
@@ -387,9 +393,15 @@ html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.92); }
       <div class="quiz-sol" id="q1Sol"><strong>정답: ③</strong> — |FEM_AB| = P·a·b²/L² = P·(L/3)·(2L/3)²/L² = (4/27)PL 입니다. (우단은 (2/27)PL)</div>
     </div>
     <div class="quiz-card">
-      <div class="cell-num">Q2 · SLOPE-DEFLECTION EQUATION</div>
+      <div class="cell-num">Q2 · SLOPE-DEFLECTION EQUATION &nbsp;|&nbsp; <span style="color:var(--blue)">토목기사 2021년 3회 기출 / 처짐각 수정식</span></div>
       <div class="quiz-q">처짐각법에서 부재 AB의 원단 B가 힌지(핀) 지점일 때, θ_B를 소거한 수정 처짐각방정식의 강성 계수는?</div>
-      <div class="quiz-opts" id="q2Opts">
+      
+        <div class="cbt-fig" style="background:var(--bg);border:1px solid var(--line);padding:8px 10px;margin:8px 0 12px;border-radius:6px;">
+          <svg viewBox="0 0 500 112" style="width:100%;height:auto;display:block;max-height:132px;">
+<line x1="80" y1="58" x2="420" y2="58" stroke="currentColor" stroke-width="4.5"/><rect x="68" y="36" width="12" height="44" fill="rgba(148,163,184,0.28)"/><line x1="80" y1="34" x2="80" y2="82" stroke="#F97316" stroke-width="3"/><circle cx="420" cy="68" r="6" fill="none" stroke="#F97316" stroke-width="2.2"/><line x1="406" y1="76" x2="434" y2="76" stroke="#94A3B8" stroke-width="2"/><text x="108" y="44" fill="#38BDF8" font-size="12" font-weight="800">A (θ_A)</text><text x="392" y="44" fill="#F97316" font-size="12" font-weight="800">B (원단 핀, M_BA=0)</text><text x="250" y="96" text-anchor="middle" fill="#2DD4BF" font-size="12.5" font-weight="800">원단 핀 수정강성 = ( ? · EI / L )(θ_A − R)</text>
+          </svg>
+        </div>
+        <div class="quiz-opts" id="q2Opts">
         <button class="quiz-opt" onclick="checkQ(2,0)">① (2EI/L)(θ_A − R)</button>
         <button class="quiz-opt" onclick="checkQ(2,1)">② (3EI/L)(θ_A − R)</button>
         <button class="quiz-opt" onclick="checkQ(2,2)">③ (4EI/L)(θ_A − R)</button>
