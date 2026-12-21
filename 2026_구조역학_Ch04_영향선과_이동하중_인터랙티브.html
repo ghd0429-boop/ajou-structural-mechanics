@@ -232,7 +232,7 @@ html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.9); }
     <span>아주대학교 건설시스템공학과</span><span style="opacity:.35">|</span><span>Chapter 4. 영향선과 이동하중</span>
   </div>
   <div class="hud-controls">
-    <span class="hud-counter" id="hudCounter">01 / 10</span>
+    <span class="hud-counter" id="hudCounter">01 / 11</span>
     <button class="hud-btn" onclick="changeZoom(-0.1)" title="글자 축소">A-</button><button class="hud-btn" onclick="changeZoom(0.1)" title="글자 확대">A+</button><button class="hud-btn" id="sfxBtn" onclick="toggleSfx()" title="효과음 켜기/끄기">🔊 효과음</button><button class="hud-btn" id="ttsBtn" onclick="speakSlide()" title="슬라이드 한국어 음성읽기">🗣 음성읽기</button>
     <button class="hud-btn" onclick="toggleTheme()">◐ 모드 전환</button>
     <button class="hud-btn" onclick="toggleOverview()">▦ 목차</button>
@@ -390,6 +390,38 @@ html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.9); }
     <div class="cell"><div class="cell-num">PANEL POINT</div><h4>절점 사이 = 무조건 직선!</h4><p style="margin-top:8px;">바닥틀 구조 덕분에 트러스 부재력 영향선은 절점과 절점 사이를 항상 <b>직선</b>으로 연결합니다.</p></div>
     <div class="cell"><div class="cell-num">CHORD MEMBER</div><h4>상·하현재 영향선 = 삼각형</h4><p style="margin-top:8px;">모멘트 중심을 기준으로 단면법을 쓰면 보의 모멘트 영향선(M/h)과 완전히 같은 삼각형!</p></div>
     <div class="cell"><div class="cell-num">DIAGONAL MEMBER</div><h4>사재 영향선 = ± 부호 역전!</h4><p style="margin-top:8px;">차량이 패널을 통과할 때 사재가 <b>압축↔인장 교번응력</b>을 받으므로 피로·좌굴 동시 검토 필수!</p></div>
+  </div>
+</section>
+
+
+<section class="slide" data-title="모듈 ③ · Ch.4 Active AI 코딩 실습 — KL-510 표준트럭 3축 이동하중 전 경간 주행 포락선">
+  <div class="s-eyebrow rv d1">모듈 ③ · Ch.4 Active AI 코딩 실습 · GOOGLE COLAB (초보자 복붙 템플릿)</div>
+  <h2 class="s-title rv d2">KL-510 표준트럭 3축 이동하중 전 경간 주행 포락선</h2>
+  <p class="s-sub rv d3">KDS 도로교 설계하중 KL-510(전륜 48kN, 중륜 135kN×2 등)이 교량을 0.1m 간격으로 주행할 때 절대최대모멘트 위치와 값을 정밀 산출합니다.</p>
+  <div class="grid-2 rv d4" style="flex:1;">
+    <div class="cell" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+      <div>
+        <div class="cell-num">STEP 1 · 초보자용 복사-붙여넣기 프롬프트</div>
+        <div class="sto-box" style="color:var(--fg);font-family:var(--font-sans);font-size:15px;line-height:1.6;">"경간 L=24m 단순보 위를 3축 이동하중(48 kN, 135 kN, 135 kN; 축간거리 3.6m, 1.2m)이 0.1m 간격으로 주행할 때, 각 단면의 최대 휨모멘트 포락선과 절대최대모멘트 발생 위치·값을 구해 그래프로 그리는 Google Colab 파이썬 코드를 작성해줘."</div>
+      </div>
+      <div>
+        <div class="cell-num">STEP 3 · 손계산 0% 검증 &amp; 제출 체크리스트</div>
+        <p style="font-size:15.5px;line-height:1.65;">① 합력 작용점과 최중축 사이 이등분선 정리로 구한 손계산 M_abs와 코드 결과 오차 0% 확인<br>② 경간 L을 20m, 30m로 바꿀 때 M_abs 증가 추이 3줄 분석<br>③ 정적 중앙 집중하중과의 차이 비교!</p>
+      </div>
+      <div>
+        <a class="pill-btn primary" href="https://colab.research.google.com/" target="_blank" rel="noopener">☁️ Google Colab에서 실행하기</a>
+      </div>
+    </div>
+    <div class="cell" style="display:flex;flex-direction:column;gap:8px;">
+      <div class="cell-num">STEP 2 · 핵심 Python (Colab) 코드 구조 맛보기</div>
+      <div class="sto-box" style="flex:1;font-size:13.8px;line-height:1.65;white-space:pre-wrap;">L = 24.0; loads = [48, 135, 135]; dists = [0, 3.6, 4.8]
+x_grid = np.linspace(0, L, 241); M_env = np.zeros_like(x_grid)
+for pos in np.arange(-5, L+5, 0.1):
+    # 각 차축이 교량(0~L) 위에 있을 때 모멘트 중첩
+    ...
+print(f"절대최대모멘트 M_abs = {M_env.max():.2f} kN·m")</div>
+      <p style="font-size:14px;color:var(--fg-muted);">💡 <strong>Tip:</strong> ChatGPT · Claude · Gemini 또는 Antigravity/Claude Code에 위 프롬프트를 입력해 전체 코드를 생성한 뒤 Colab에서 <code>▶</code> 버튼을 눌러 실행하세요!</p>
+    </div>
   </div>
 </section>
 

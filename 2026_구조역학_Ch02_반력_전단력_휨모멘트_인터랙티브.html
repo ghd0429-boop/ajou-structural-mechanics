@@ -231,7 +231,7 @@ html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.9); }
     <span>아주대학교 건설시스템공학과</span><span style="opacity:.35">|</span><span>Chapter 2. 반력, 전단력 및 휨모멘트</span>
   </div>
   <div class="hud-controls">
-    <span class="hud-counter" id="hudCounter">01 / 12</span>
+    <span class="hud-counter" id="hudCounter">01 / 13</span>
     <button class="hud-btn" onclick="changeZoom(-0.1)" title="글자 축소">A-</button><button class="hud-btn" onclick="changeZoom(0.1)" title="글자 확대">A+</button><button class="hud-btn" id="sfxBtn" onclick="toggleSfx()" title="효과음 켜기/끄기">🔊 효과음</button><button class="hud-btn" id="ttsBtn" onclick="speakSlide()" title="슬라이드 한국어 음성읽기">🗣 음성읽기</button>
     <button class="hud-btn" onclick="toggleTheme()">◐ 모드 전환</button>
     <button class="hud-btn" onclick="toggleOverview()">▦ 목차</button>
@@ -522,6 +522,39 @@ html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.9); }
 </section>
 
 <!-- SLIDE 11: INTERACTIVE CBT QUIZ -->
+
+<section class="slide" data-title="모듈 ① · Ch.2 Active AI 코딩 실습 — 복합하중 보·라멘 SFD·BMD 자동작도 & 최대모멘트 포락선">
+  <div class="s-eyebrow rv d1">모듈 ① · Ch.2 Active AI 코딩 실습 · GOOGLE COLAB (초보자 복붙 템플릿)</div>
+  <h2 class="s-title rv d2">복합하중 보·라멘 SFD·BMD 자동작도 & 최대모멘트 포락선</h2>
+  <p class="s-sub rv d3">손으로 1개 하중위치만 그리던 BMD를 Python(Colab)으로 5개 하중위치에 대해 일괄 계산해 설계 지배 포락선(Envelope)을 도출합니다.</p>
+  <div class="grid-2 rv d4" style="flex:1;">
+    <div class="cell" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+      <div>
+        <div class="cell-num">STEP 1 · 초보자용 복사-붙여넣기 프롬프트</div>
+        <div class="sto-box" style="color:var(--fg);font-family:var(--font-sans);font-size:15px;line-height:1.6;">"길이 10m 단순보에 등분포하중 w=10 kN/m가 전구간 작용하고, 집중하중 P=50 kN이 x=2, 4, 5, 6, 8m로 이동할 때 5개 케이스의 BMD(아랫면 인장 +, 아래로 작도)와 최대모멘트 포락선을 Matplotlib으로 그리는 Google Colab 파이썬 코드를 작성해줘."</div>
+      </div>
+      <div>
+        <div class="cell-num">STEP 3 · 손계산 0% 검증 &amp; 제출 체크리스트</div>
+        <p style="font-size:15.5px;line-height:1.65;">① a=5m 중앙 재하 시 M_max = wL²/8 + PL/4 = 125 + 125 = 250 kN·m 손계산과 오차 0% 확인<br>② plt.gca().invert_yaxis()로 인장측(+M 아래) 작도 규약 준수 확인<br>③ 학번 끝자리(N)에 따라 P = 40 + 2N kN으로 바꿔 제출!</p>
+      </div>
+      <div>
+        <a class="pill-btn primary" href="https://colab.research.google.com/" target="_blank" rel="noopener">☁️ Google Colab에서 실행하기</a>
+      </div>
+    </div>
+    <div class="cell" style="display:flex;flex-direction:column;gap:8px;">
+      <div class="cell-num">STEP 2 · 핵심 Python (Colab) 코드 구조 맛보기</div>
+      <div class="sto-box" style="flex:1;font-size:13.8px;line-height:1.65;white-space:pre-wrap;">import numpy as np, matplotlib.pyplot as plt
+x = np.linspace(0, 10, 200); env = np.zeros_like(x)
+for a in [2, 4, 5, 6, 8]:
+    Ra = 50*(10-a)/10 + 10*10/2
+    M = Ra*x - 5*x**2 - np.where(x&gt;a, 50*(x-a), 0)
+    env = np.maximum(env, M)
+plt.plot(x, env); plt.gca().invert_yaxis(); plt.show()</div>
+      <p style="font-size:14px;color:var(--fg-muted);">💡 <strong>Tip:</strong> ChatGPT · Claude · Gemini 또는 Antigravity/Claude Code에 위 프롬프트를 입력해 전체 코드를 생성한 뒤 Colab에서 <code>▶</code> 버튼을 눌러 실행하세요!</p>
+    </div>
+  </div>
+</section>
+
 <section class="slide" data-title="최근 5개년 토목기사「응용역학」실전 CBT">
   <div class="s-eyebrow rv d1">CIVIL ENGINEER LICENSE · INTERACTIVE CBT</div>
   <h2 class="s-title rv d1">최근 5개년(2021~2025) 토목기사「응용역학」실전 클릭 퀴즈</h2>

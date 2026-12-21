@@ -232,7 +232,7 @@ html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.9); }
     <span>아주대학교 건설시스템공학과</span><span style="opacity:.35">|</span><span>Chapter 9. 구조물의 처짐 (기하학적 방법)</span>
   </div>
   <div class="hud-controls">
-    <span class="hud-counter" id="hudCounter">01 / 10</span>
+    <span class="hud-counter" id="hudCounter">01 / 11</span>
     <button class="hud-btn" onclick="changeZoom(-0.1)" title="글자 축소">A-</button><button class="hud-btn" onclick="changeZoom(0.1)" title="글자 확대">A+</button><button class="hud-btn" id="sfxBtn" onclick="toggleSfx()" title="효과음 켜기/끄기">🔊 효과음</button><button class="hud-btn" id="ttsBtn" onclick="speakSlide()" title="슬라이드 한국어 음성읽기">🗣 음성읽기</button>
     <button class="hud-btn" onclick="toggleTheme()">◐ 모드 전환</button>
     <button class="hud-btn" onclick="toggleOverview()">▦ 목차</button>
@@ -356,6 +356,36 @@ html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.9); }
     <div class="cell"><div class="cell-num">SHAPE 02 · 삼각형</div><h4>면적 = ½ b·h</h4><p style="margin-top:10px;">직각쪽 <b>b/3</b>, 뾰족쪽 <b>2b/3</b><br>(집중하중 구간)</p></div>
     <div class="cell"><div class="cell-num">SHAPE 03 · 2차 포물선(볼록)</div><h4>면적 = ⅔ b·h</h4><p style="margin-top:10px;">꼭짓점쪽 <b>3b/8</b>, 끝쪽 <b>5b/8</b><br>(단순보 등분포)</p></div>
     <div class="cell"><div class="cell-num">SHAPE 04 · 2차 스팬드럴(오목)</div><h4>면적 = ⅓ b·h</h4><p style="margin-top:10px;">높은쪽 <b>b/4</b>, 뾰족쪽 <b>3b/4</b><br>(캔틸레버 등분포)</p></div>
+  </div>
+</section>
+
+
+<section class="slide" data-title="모듈 ⑧ · Ch.9 Active AI 코딩 실습 — 변단면 보(2I/I) 처짐: 공액보 손계산 vs SymPy 정밀적분">
+  <div class="s-eyebrow rv d1">모듈 ⑧ · Ch.9 Active AI 코딩 실습 · GOOGLE COLAB (초보자 복붙 템플릿)</div>
+  <h2 class="s-title rv d2">변단면 보(2I/I) 처짐: 공액보 손계산 vs SymPy 정밀적분</h2>
+  <p class="s-sub rv d3">변단면 보의 처짐을 공액보법으로 손계산한 뒤, Python(SymPy)으로 구간별 이중적분을 수행해 탄성곡선 v(x) 전체를 그려 검증합니다.</p>
+  <div class="grid-2 rv d4" style="flex:1;">
+    <div class="cell" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+      <div>
+        <div class="cell-num">STEP 1 · 초보자용 복사-붙여넣기 프롬프트</div>
+        <div class="sto-box" style="color:var(--fg);font-family:var(--font-sans);font-size:15px;line-height:1.6;">"길이 6m 캔틸레버 보(고정단~3m 구간 2I, 3m~자유단 구간 I)의 자유단에 P=30 kN이 작용할 때(EI=10000 kN·m²), Python SymPy로 구간별 탄성곡선 방정식을 이중적분해 자유단 처짐(mm)을 구하고 변형곡선 그래프를 그리는 Google Colab 코드를 작성해줘."</div>
+      </div>
+      <div>
+        <div class="cell-num">STEP 3 · 손계산 0% 검증 &amp; 제출 체크리스트</div>
+        <p style="font-size:15.5px;line-height:1.65;">① 공액보법(4대 도형 면적·도심표)으로 구한 자유단 처짐 40.5 mm와 SymPy 출력 오차 0% 확인<br>② 보 전체를 등단면 I로 뒀을 때(64.8 mm) 대비 고정단 보강(2I)의 처짐 저감 효과(%) 분석<br>③ 학번별 하중 P를 변경해 탄성곡선 비교!</p>
+      </div>
+      <div>
+        <a class="pill-btn primary" href="https://colab.research.google.com/" target="_blank" rel="noopener">☁️ Google Colab에서 실행하기</a>
+      </div>
+    </div>
+    <div class="cell" style="display:flex;flex-direction:column;gap:8px;">
+      <div class="cell-num">STEP 2 · 핵심 Python (Colab) 코드 구조 맛보기</div>
+      <div class="sto-box" style="flex:1;font-size:13.8px;line-height:1.65;white-space:pre-wrap;">import sympy as sp
+x = sp.Symbol("x")
+# M(x) = -P*(6-x), 구간별 2EI / EI 적분 후 연속조건(x=3에서 θ, v 일치) 적용
+# 자유단 처짐 δ_B = 40.5 mm (공액보법 손계산과 100% 일치!)</div>
+      <p style="font-size:14px;color:var(--fg-muted);">💡 <strong>Tip:</strong> ChatGPT · Claude · Gemini 또는 Antigravity/Claude Code에 위 프롬프트를 입력해 전체 코드를 생성한 뒤 Colab에서 <code>▶</code> 버튼을 눌러 실행하세요!</p>
+    </div>
   </div>
 </section>
 

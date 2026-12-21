@@ -228,7 +228,7 @@ html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.9); }
     <span>아주대학교 건설시스템공학과</span><span style="opacity:.35">|</span><span>Chapter 3. 평면트러스</span>
   </div>
   <div class="hud-controls">
-    <span class="hud-counter" id="hudCounter">01 / 12</span>
+    <span class="hud-counter" id="hudCounter">01 / 15</span>
     <button class="hud-btn" onclick="changeZoom(-0.1)" title="글자 축소">A-</button><button class="hud-btn" onclick="changeZoom(0.1)" title="글자 확대">A+</button><button class="hud-btn" id="sfxBtn" onclick="toggleSfx()" title="효과음 켜기/끄기">🔊 효과음</button><button class="hud-btn" id="ttsBtn" onclick="speakSlide()" title="슬라이드 한국어 음성읽기">🗣 음성읽기</button>
     <button class="hud-btn" onclick="toggleTheme()">◐ 모드 전환</button>
     <button class="hud-btn" onclick="toggleOverview()">▦ 목차</button>
@@ -565,6 +565,37 @@ html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.9); }
 </section>
 
 <!-- SLIDE 11: INTERACTIVE CBT QUIZ -->
+
+<section class="slide" data-title="모듈 ② · Ch.3 Active AI 코딩 실습 — Pratt · Warren · Howe 3종 트러스 부재력 & 강재 물량 최적화">
+  <div class="s-eyebrow rv d1">모듈 ② · Ch.3 Active AI 코딩 실습 · GOOGLE COLAB (초보자 복붙 템플릿)</div>
+  <h2 class="s-title rv d2">Pratt · Warren · Howe 3종 트러스 부재력 & 강재 물량 최적화</h2>
+  <p class="s-sub rv d3">교수님 절점법(N1~Nk · 100% 인장가정)을 코드로 구현해, 동일 경간(24m)에서 가장 경제적인 트러스 형식을 데이터로 증명합니다.</p>
+  <div class="grid-2 rv d4" style="flex:1;">
+    <div class="cell" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+      <div>
+        <div class="cell-num">STEP 1 · 초보자용 복사-붙여넣기 프롬프트</div>
+        <div class="sto-box" style="color:var(--fg);font-family:var(--font-sans);font-size:15px;line-height:1.6;">"경간 24m(6패널×4m), 높이 4m인 Pratt, Warren, Howe 트러스에 하현재 각 절점 50 kN이 작용할 때, 절점평형 행렬(Ax=b)로 모든 부재력 N1~Nk(+인장, -압축)를 구하고 인장(파랑)/압축(빨강) 도식과 총 강재량 지표 ∑|Ni|·Li를 비교하는 Google Colab 파이썬 코드를 짜줘."</div>
+      </div>
+      <div>
+        <div class="cell-num">STEP 3 · 손계산 0% 검증 &amp; 제출 체크리스트</div>
+        <p style="font-size:15.5px;line-height:1.65;">① 중앙 하현재 1개 부재를 단면법(Ritter) 손계산으로 풀어 코드 출력과 오차 0% 확인<br>② 영부재(N=0)가 코드에서도 정확히 0.00 kN으로 나오는지 확인<br>③ 3가지 형식 중 물량지표(∑|N|L)가 가장 작은 형식과 이유 3줄 서술!</p>
+      </div>
+      <div>
+        <a class="pill-btn primary" href="https://colab.research.google.com/" target="_blank" rel="noopener">☁️ Google Colab에서 실행하기</a>
+      </div>
+    </div>
+    <div class="cell" style="display:flex;flex-direction:column;gap:8px;">
+      <div class="cell-num">STEP 2 · 핵심 Python (Colab) 코드 구조 맛보기</div>
+      <div class="sto-box" style="flex:1;font-size:13.8px;line-height:1.65;white-space:pre-wrap;"># 2D 정정 트러스 절점평형 행렬 핵심 구조
+# A @ N = F  (N: 부재력 벡터, +인장 / -압축)
+N = np.linalg.solve(A, F)
+steel_index = np.sum(np.abs(N) * lengths)  # 총 강재량 지표
+print(f"최대 인장={N.max():.1f}, 최대 압축={N.min():.1f}, 물량지표={steel_index:.0f}")</div>
+      <p style="font-size:14px;color:var(--fg-muted);">💡 <strong>Tip:</strong> ChatGPT · Claude · Gemini 또는 Antigravity/Claude Code에 위 프롬프트를 입력해 전체 코드를 생성한 뒤 Colab에서 <code>▶</code> 버튼을 눌러 실행하세요!</p>
+    </div>
+  </div>
+</section>
+
 <section class="slide" data-title="최근 5개년 토목기사「응용역학」실전 CBT">
   <div class="s-eyebrow rv d1">CIVIL ENGINEER LICENSE · INTERACTIVE CBT</div>
   <h2 class="s-title rv d1">최근 5개년(2021~2025) 토목기사「응용역학」실전 클릭 퀴즈</h2>

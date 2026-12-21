@@ -232,7 +232,7 @@ html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.9); }
     <span>아주대학교 건설시스템공학과</span><span style="opacity:.35">|</span><span>Chapter 6. 기둥</span>
   </div>
   <div class="hud-controls">
-    <span class="hud-counter" id="hudCounter">01 / 10</span>
+    <span class="hud-counter" id="hudCounter">01 / 11</span>
     <button class="hud-btn" onclick="changeZoom(-0.1)" title="글자 축소">A-</button><button class="hud-btn" onclick="changeZoom(0.1)" title="글자 확대">A+</button><button class="hud-btn" id="sfxBtn" onclick="toggleSfx()" title="효과음 켜기/끄기">🔊 효과음</button><button class="hud-btn" id="ttsBtn" onclick="speakSlide()" title="슬라이드 한국어 음성읽기">🗣 음성읽기</button>
     <button class="hud-btn" onclick="toggleTheme()">◐ 모드 전환</button>
     <button class="hud-btn" onclick="toggleOverview()">▦ 목차</button>
@@ -373,6 +373,36 @@ html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.9); }
   <div class="grid-2 rv d3" style="flex:1;">
     <div class="cell"><div class="cell-num">NONLINEAR AMPLIFICATION</div><h4>1차 해석 vs 2차 P-Δ 증폭계수 B<sub>1</sub></h4><p style="margin-top:10px;">• 총 모멘트: <b>M<sub>total</sub> = P·e + P·Δ ≈ M<sub>1</sub> / (1 &minus; P / P<sub>e</sub>)</b><br><br>• P가 P<sub>e</sub>의 50%에 도달하면 휨모멘트가 <b>2배</b>로 증폭! (선형 중첩 불가!)</p></div>
     <div class="cell"><div class="cell-num">MODERN PRACTICE</div><h4>KDS 직접해석법 (Direct Analysis)</h4><p style="margin-top:10px;">• 현대 고층 라멘·장대 교각 설계 시 midas 프로그램에서 <b>P-Δ 기하비선형 해석</b>과 초기 불완전성(L/500)을 필수 반영합니다.</p></div>
+  </div>
+</section>
+
+
+<section class="slide" data-title="모듈 ⑤ · Ch.6 Active AI 코딩 실습 — KDS 14 31 10 최소 중량 H형강 기둥 자동 탐색기">
+  <div class="s-eyebrow rv d1">모듈 ⑤ · Ch.6 Active AI 코딩 실습 · GOOGLE COLAB (초보자 복붙 템플릿)</div>
+  <h2 class="s-title rv d2">KDS 14 31 10 최소 중량 H형강 기둥 자동 탐색기</h2>
+  <p class="s-sub rv d3">주어진 축하중(P_u)과 유효좌굴길이(KL)에 대해 KDS 14 31 10 비탄성/탄성 좌굴식을 적용해 가장 경제적인 H형강을 자동 선정합니다.</p>
+  <div class="grid-2 rv d4" style="flex:1;">
+    <div class="cell" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
+      <div>
+        <div class="cell-num">STEP 1 · 초보자용 복사-붙여넣기 프롬프트</div>
+        <div class="sto-box" style="color:var(--fg);font-family:var(--font-sans);font-size:15px;line-height:1.6;">"KDS 14 31 10 강구조 압축재 설계기준(SM355, Fy=355 MPa, E=205000 MPa, φ=0.90)을 적용해, H-200×200, H-250×250, H-300×300, H-350×350 중 길이 L=6m(K=1.0), 축하중 Pu=2000 kN을 만족하는 최소 단면적(최소 중량) H형강을 찾고 좌굴응력 곡선을 그리는 Google Colab 파이썬 코드를 작성해줘."</div>
+      </div>
+      <div>
+        <div class="cell-num">STEP 3 · 손계산 0% 검증 &amp; 제출 체크리스트</div>
+        <p style="font-size:15.5px;line-height:1.65;">① 선정된 최종 H형강의 세장비(KL/r), Fe, Fcr, φPn을 손계산으로 검산해 오차 0% 확인<br>② 중간에 가새를 1개 추가(KL 절반)했을 때 허용하중 증가율 비교<br>③ 안전율(φPn / Pu) ≥ 1.0 충족 확인!</p>
+      </div>
+      <div>
+        <a class="pill-btn primary" href="https://colab.research.google.com/" target="_blank" rel="noopener">☁️ Google Colab에서 실행하기</a>
+      </div>
+    </div>
+    <div class="cell" style="display:flex;flex-direction:column;gap:8px;">
+      <div class="cell-num">STEP 2 · 핵심 Python (Colab) 코드 구조 맛보기</div>
+      <div class="sto-box" style="flex:1;font-size:13.8px;line-height:1.65;white-space:pre-wrap;">Fy, E, phi = 355.0, 205000.0, 0.90
+Fe = np.pi**2 * E / (KL_r)**2
+Fcr = np.where(KL_r &lt;= 4.71*np.sqrt(E/Fy), (0.658**(Fy/Fe))*Fy, 0.877*Fe)
+phiPn = phi * Fcr * Ag / 1000.0  # kN</div>
+      <p style="font-size:14px;color:var(--fg-muted);">💡 <strong>Tip:</strong> ChatGPT · Claude · Gemini 또는 Antigravity/Claude Code에 위 프롬프트를 입력해 전체 코드를 생성한 뒤 Colab에서 <code>▶</code> 버튼을 눌러 실행하세요!</p>
+    </div>
   </div>
 </section>
 
