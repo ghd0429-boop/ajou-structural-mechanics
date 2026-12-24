@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3Blue1Brown(Manim) 스타일 구조역학 모션그래픽 — 아주대학교</title>
+<style>
+  :root {
+    --bg: #050810; --panel: #0C1322; --fg: #F8FAFC; --muted: #94A3B8;
+    --accent: #F97316; --blue: #38BDF8; --teal: #2DD4BF; --red: #F87171; --gold: #FACC15;
+    --line: rgba(255,255,255,0.14);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--fg); font-family: "Pretendard", "맑은 고딕", sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
+  header {
+    height: 60px; padding: 0 24px; border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    background: rgba(5,8,16,0.92); backdrop-filter: blur(10px);
+  }
+  .brand { font-size: 17px; font-weight: 900; display: flex; align-items: center; gap: 10px; }
+  .badge { font-size: 11.5px; padding: 4px 10px; border-radius: 999px; background: rgba(249,115,22,0.18); color: var(--accent); border: 1px solid var(--accent); font-weight: 800; }
+  .tabs { display: flex; gap: 8px; }
+  .tab {
+    padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent;
+    color: var(--fg); font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; transition: all .2s;
+  }
+  .tab.active, .tab:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+  main { flex: 1; display: flex; flex-direction: column; padding: 18px 28px 20px; max-width: 1380px; width: 100%; margin: 0 auto; gap: 14px; }
+  .stage-wrap {
+    flex: 1; min-height: 490px; border: 1px solid var(--line); border-radius: 10px;
+    background: radial-gradient(circle at 50% 30%, #0D1628 0%, #050810 100%);
+    position: relative; overflow: hidden; display: flex; flex-direction: column;
+  }
+  canvas { width: 100%; flex: 1; display: block; }
+  .controls {
+    display: flex; align-items: center; gap: 14px; padding: 14px 20px;
+    border-top: 1px solid var(--line); background: var(--panel); flex-wrap: wrap;
+  }
+  .btn {
+    padding: 9px 18px; border-radius: 999px; border: 1px solid var(--line); background: transparent;
+    color: var(--fg); font-size: 14.5px; font-weight: 800; cursor: pointer; font-family: inherit;
+  }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .scrubber { flex: 1; min-width: 220px; accent-color: var(--accent); cursor: pointer; height: 6px; }
+  .stat { font-family: "Consolas", monospace; font-size: 15px; color: var(--teal); font-weight: 700; }
+  .eq-banner {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+  }
+  .eq-card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px 18px;
+  }
+  .eq-k { font-size: 12.5px; color: var(--muted); font-weight: 700; margin-bottom: 4px; }
+  .eq-v { font-size: 20px; font-weight: 900; color: var(--gold); font-family: "Cambria Math", "Consolas", serif; }
+  @media (max-width: 900px) { .eq-banner { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span>아주대학교 구조역학</span>
+    <span class="badge">MANIM STYLE MOTION GRAPHICS</span>
+  </div>
+  <div class="tabs">
+    <button class="tab active" id="t1" onclick="setScene(1)">Scene 1: V → M 면적법 실시간 적분</button>
+    <button class="tab" id="t2" onclick="setScene(2)">Scene 2: 라멘 절점 펼침 (0° → 90°)</button>
+  </div>
+</header>
+
+<main>
+  <div class="eq-banner">
+    <div class="eq-card"><div class="eq-k">현재 위치 / 각도</div><div class="eq-v" id="eqPos">x = 0.00 m</div></div>
+    <div class="eq-card"><div class="eq-k">전단력 V(x) = dM/dx (접선 기울기)</div><div class="eq-v" id="eqV" style="color:var(--blue)">+60.0 kN</div></div>
+    <div class="eq-card"><div class="eq-k">누적 모멘트 M(x) = ∫ V dx (인장측 +)</div><div class="eq-v" id="eqM" style="color:var(--accent)">+0.0 kN·m</div></div>
+  </div>
+
+  <div class="stage-wrap">
+    <canvas id="cv" width="1280" height="580"></canvas>
+    <div class="controls">
+      <button class="btn primary" id="playBtn" onclick="togglePlay()">⏸ 일시정지</button>
+      <button class="btn" onclick="restart()">↺ 처음부터</button>
+      <input class="scrubber" type="range" id="scrub" min="0" max="1" step="0.002" value="0" oninput="onScrub()">
+      <span class="stat" id="timeTxt">0.0%</span>
+      <button class="btn" onclick="cycleSpeed()" id="spdBtn">1.0×</button>
+    </div>
+  </div>
+</main>
+
+<script>
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+let scene = 1, playing = true, prog = 0.0, speed = 1.0, lastTs = 0;
+
+function easeInOut(t){ return t<0.5 ? 4*t*t*t : 1 - Math.pow(-2*t+2, 3)/2; }
+function setScene(s){
+  scene = s; prog = 0; playing = true;
+  document.getElementById('t1').classList.toggle('active', s===1);
+  document.getElementById('t2').classList.toggle('active', s===2);
+  document.getElementById('playBtn').textContent = '⏸ 일시정지';
+}
+function togglePlay(){
+  playing = !playing;
+  document.getElementById('playBtn').textContent = playing ? '⏸ 일시정지' : '▶ 재생';
+}
+function restart(){ prog = 0; playing = true; document.getElementById('playBtn').textContent = '⏸ 일시정지'; }
+function onScrub(){ prog = +document.getElementById('scrub').value; playing = false; document.getElementById('playBtn').textContent = '▶ 재생'; }
+function cycleSpeed(){
+  speed = speed === 1.0 ? 0.5 : (speed === 0.5 ? 1.8 : 1.0);
+  document.getElementById('spdBtn').textContent = speed.toFixed(1) + '×';
+}
+
+function drawGrid(){
+  ctx.strokeStyle = 'rgba(56,189,248,0.06)'; ctx.lineWidth = 1;
+  for(let x=0;x<1280;x+=40){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,580); ctx.stroke(); }
+  for(let y=0;y<580;y+=40){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(1280,y); ctx.stroke(); }
+}
+
+function drawScene1(p){
+  // 3Blue1Brown style V -> M area integration: L=6m, w=20 kN/m -> RA=60, Mmax=90
+  const L = 6.0, w = 20.0, RA = 60.0;
+  const xL = 160, xR = 1120, spanPx = xR - xL;
+  const yBeam = 105, ySfd = 265, yBmd = 435;
+  const s = easeInOut(Math.min(1, p));
+  const xCur = s * L;
+  const pxCur = xL + s * spanPx;
+  const Vcur = RA - w * xCur;
+  const Mcur = RA * xCur - 0.5 * w * xCur * xCur;
+
+  document.getElementById('eqPos').textContent = `x = ${xCur.toFixed(2)} m / 6.00 m`;
+  document.getElementById('eqV').textContent = `${Vcur>=0?'+':''}${Vcur.toFixed(1)} kN`;
+  document.getElementById('eqM').textContent = `+${Mcur.toFixed(1)} kN·m`;
+
+  // Title & formula glow
+  ctx.fillStyle = '#F8FAFC'; ctx.font = '800 22px Pretendard, sans-serif';
+  ctx.fillText('전단력도(V) 면적 적분  ⟶  휨모멘트도(M) 2차 포물선 탄생', 56, 40);
+  ctx.fillStyle = '#FACC15'; ctx.font = 'italic 700 20px "Cambria Math", serif';
+  ctx.fillText('M(x) = ∫₀ˣ V(ξ) dξ   |   dM/dx = V(x)', 820, 40);
+
+  // 1. Beam + UDL
+  ctx.strokeStyle = '#38BDF8'; ctx.fillStyle = '#38BDF8'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(xL, yBeam-34); ctx.lineTo(xR, yBeam-34); ctx.stroke();
+  for(let k=0;k<=16;k++){
+    const px = xL + spanPx*k/16;
+    ctx.beginPath(); ctx.moveTo(px, yBeam-34); ctx.lineTo(px, yBeam-8); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(px-4, yBeam-14); ctx.lineTo(px, yBeam-6); ctx.lineTo(px+4, yBeam-14); ctx.fill();
+  }
+  ctx.font = '700 15px Pretendard, sans-serif'; ctx.fillText('w = 20 kN/m  (L = 6 m)', (xL+xR)/2 - 78, yBeam-42);
+  ctx.strokeStyle = '#F8FAFC'; ctx.lineWidth = 5;
+  ctx.beginPath(); ctx.moveTo(xL, yBeam); ctx.lineTo(xR, yBeam); ctx.stroke();
+  // Supports
+  ctx.strokeStyle = '#F97316'; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.moveTo(xL, yBeam+3); ctx.lineTo(xL-12, yBeam+22); ctx.lineTo(xL+12, yBeam+22); ctx.closePath(); ctx.stroke();
+  ctx.beginPath(); ctx.arc(xR, yBeam+12, 8, 0, Math.PI*2); ctx.stroke();
+
+  // Vertical laser sweep line
+  ctx.strokeStyle = 'rgba(250,204,21,0.7)'; ctx.lineWidth = 2; ctx.setLineDash([6,5]);
+  ctx.beginPath(); ctx.moveTo(pxCur, yBeam-10); ctx.lineTo(pxCur, 550); ctx.stroke();
+  ctx.setLineDash([]);
+
+  // 2. SFD (V) with swept glowing area
+  ctx.strokeStyle = 'rgba(148,163,184,0.45)'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(xL, ySfd); ctx.lineTo(xR, ySfd); ctx.stroke();
+  ctx.fillStyle = '#38BDF8'; ctx.font = '800 16px Pretendard, sans-serif';
+  ctx.fillText('SFD  V(x)', 52, ySfd+6);
+
+  const vSc = 1.15;
+  // Ghost full SFD
+  ctx.strokeStyle = 'rgba(56,189,248,0.28)'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(xL, ySfd); ctx.lineTo(xL, ySfd-RA*vSc); ctx.lineTo(xR, ySfd+RA*vSc); ctx.lineTo(xR, ySfd); ctx.stroke();
+
+  // Swept positive area (0..min(x, 3))
+  const sPos = Math.min(s, 0.5);
+  if(sPos > 0){
+    const pxP = xL + sPos*spanPx;
+    const vP = RA - w*(sPos*L);
+    ctx.beginPath(); ctx.moveTo(xL, ySfd); ctx.lineTo(xL, ySfd-RA*vSc); ctx.lineTo(pxP, ySfd-vP*vSc); ctx.lineTo(pxP, ySfd); ctx.closePath();
+    ctx.fillStyle = 'rgba(56,189,248,0.32)'; ctx.fill();
+  }
+  // Swept negative area (3..x)
+  if(s > 0.5){
+    const xMid = xL + 0.5*spanPx;
+    ctx.beginPath(); ctx.moveTo(xMid, ySfd); ctx.lineTo(pxCur, ySfd-Vcur*vSc); ctx.lineTo(pxCur, ySfd); ctx.closePath();
+    ctx.fillStyle = 'rgba(248,113,113,0.34)'; ctx.fill();
+  }
+  // Bright active SFD curve
+  ctx.strokeStyle = '#38BDF8'; ctx.lineWidth = 3.5;
+  ctx.beginPath(); ctx.moveTo(xL, ySfd-RA*vSc); ctx.lineTo(pxCur, ySfd-Vcur*vSc); ctx.stroke();
+  ctx.fillStyle = '#FACC15'; ctx.beginPath(); ctx.arc(pxCur, ySfd-Vcur*vSc, 6, 0, Math.PI*2); ctx.fill();
+
+  // Area label callout
+  if(s > 0.12){
+    const areaPos = RA*Math.min(xCur,3) - 0.5*w*Math.pow(Math.min(xCur,3),2);
+    ctx.fillStyle = '#38BDF8'; ctx.font = '800 15px Pretendard, sans-serif';
+    ctx.fillText(`+면적 = +${areaPos.toFixed(1)} kN·m`, xL + 40, ySfd - 24);
+  }
+  if(s > 0.62){
+    const dx = xCur - 3;
+    const areaNeg = -0.5*w*dx*dx;
+    ctx.fillStyle = '#F87171'; ctx.font = '800 15px Pretendard, sans-serif';
+    ctx.fillText(`−면적 = ${areaNeg.toFixed(1)} kN·m`, xL + spanPx*0.58, ySfd + 42);
+  }
+
+  // 3. BMD (M) — Tension Side DOWN (+M down!)
+  ctx.strokeStyle = 'rgba(148,163,184,0.45)'; ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(xL, yBmd); ctx.lineTo(xR, yBmd); ctx.stroke();
+  ctx.fillStyle = '#F97316'; ctx.font = '800 16px Pretendard, sans-serif';
+  ctx.fillText('BMD  M(x)', 52, yBmd+6);
+  ctx.fillStyle = '#94A3B8'; ctx.font = '600 13px Pretendard, sans-serif';
+  ctx.fillText('(+M 인장측 아래)', 44, yBmd+24);
+
+  const mSc = 1.15;
+  // Swept BMD fill & glowing curve
+  ctx.beginPath(); ctx.moveTo(xL, yBmd);
+  const steps = Math.max(2, Math.floor(s * 120));
+  for(let i=0;i<=steps;i++){
+    const ti = (i/steps)*s, xi = ti*L, Mi = RA*xi - 0.5*w*xi*xi;
+    ctx.lineTo(xL + ti*spanPx, yBmd + Mi*mSc);
+  }
+  ctx.lineTo(pxCur, yBmd); ctx.closePath();
+  ctx.fillStyle = 'rgba(249,115,22,0.26)'; ctx.fill();
+
+  ctx.strokeStyle = '#F97316'; ctx.lineWidth = 4;
+  ctx.shadowColor = '#F97316'; ctx.shadowBlur = 12;
+  ctx.beginPath();
+  for(let i=0;i<=steps;i++){
+    const ti = (i/steps)*s, xi = ti*L, Mi = RA*xi - 0.5*w*xi*xi;
+    if(i===0) ctx.moveTo(xL, yBmd); else ctx.lineTo(xL + ti*spanPx, yBmd + Mi*mSc);
+  }
+  ctx.stroke(); ctx.shadowBlur = 0;
+
+  // Live tangent slope vector (dM/dx = V) at current point!
+  const pyM = yBmd + Mcur*mSc;
+  const slopePx = (Vcur * mSc) / (spanPx / L); // dy/dx in px
+  const vecLen = 64;
+  const norm = Math.hypot(1, slopePx);
+  const vx = (1/norm)*vecLen, vy = (slopePx/norm)*vecLen;
+  ctx.strokeStyle = '#2DD4BF'; ctx.lineWidth = 3;
+  ctx.beginPath(); ctx.moveTo(pxCur - vx*0.5, pyM - vy*0.5); ctx.lineTo(pxCur + vx*0.7, pyM + vy*0.7); ctx.stroke();
+  ctx.fillStyle = '#FACC15'; ctx.beginPath(); ctx.arc(pxCur, pyM, 7, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#2DD4BF'; ctx.font = '800 14px Pretendard, sans-serif';
+  ctx.fillText(`기울기 dM/dx = V = ${Vcur>=0?'+':''}${Vcur.toFixed(0)}`, pxCur + 14, pyM + 26);
+
+  if(s >= 0.5){
+    ctx.fillStyle = '#FACC15'; ctx.font = '800 16px Pretendard, sans-serif';
+    ctx.fillText('★ V=0 → M_max = +90.0 kN·m (wL²/8)', xL + spanPx*0.5 - 125, yBmd + 90*mSc + 28);
+  }
+}
+
+function drawScene2(p){
+  // 3Blue1Brown style Frame Unfolding (0 deg -> 90 deg)
+  // L-shaped cantilever frame: Column AB (h=4m) + Beam BC (L=4m), tip load P=20 kN down at C
+  const unfold = easeInOut(Math.min(1, p * 1.15));
+  const ang = unfold * (Math.PI / 2); // 0 = vertical col, pi/2 = unfolded horizontal!
+  document.getElementById('eqPos').textContent = `절점 펼침각 θ = ${(unfold*90).toFixed(1)}°`;
+  document.getElementById('eqV').textContent = `보 전단 V = 20.0 kN | 기둥 V = 0`;
+  document.getElementById('eqM').textContent = `절점 B 모멘트 M_B = −80.0 kN·m (바깥 인장)`;
+
+  ctx.fillStyle = '#F8FAFC'; ctx.font = '800 22px Pretendard, sans-serif';
+  ctx.fillText('라멘 절점 펼침 (0° → 90°): 기둥을 펴면 단순 보 면적법과 100% 동일!', 56, 40);
+
+  const bx = 560, by = 195, colL = 220, bmL = 320;
+  // Column goes from B(bx, by) down to A, rotating clockwise into left horizontal line!
+  // At ang=0: A = (bx, by + colL). At ang=pi/2: A = (bx - colL, by)
+  const ax = bx - colL * Math.sin(ang);
+  const ay = by + colL * Math.cos(ang);
+  const cx = bx + bmL, cy = by;
+
+  // Draw BMD on beam BC (triangular: 0 at C, -80 at B -> drawn ABOVE beam = outside/top tension!)
+  const mH = 95;
+  ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(bx, cy - mH); ctx.lineTo(bx, cy); ctx.closePath();
+  ctx.fillStyle = 'rgba(249,115,22,0.28)'; ctx.fill();
+  ctx.strokeStyle = '#F97316'; ctx.lineWidth = 3.5; ctx.stroke();
+
+  // Draw BMD on column BA (constant -80 along column, outside tension!)
+  // Normal pointing OUTSIDE (left when vertical, up when unfolded)
+  const nx = -Math.cos(ang), ny = -Math.sin(ang);
+  ctx.beginPath();
+  ctx.moveTo(bx, by);
+  ctx.lineTo(bx + nx*mH, by + ny*mH);
+  ctx.lineTo(ax + nx*mH, ay + ny*mH);
+  ctx.lineTo(ax, ay);
+  ctx.closePath();
+  ctx.fillStyle = 'rgba(56,189,248,0.28)'; ctx.fill();
+  ctx.strokeStyle = '#38BDF8'; ctx.lineWidth = 3.5; ctx.stroke();
+
+  // Frame members
+  ctx.strokeStyle = '#F8FAFC'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.lineTo(cx, cy); ctx.stroke();
+
+  // Joint B circle & rotation arc
+  ctx.fillStyle = '#FACC15'; ctx.beginPath(); ctx.arc(bx, by, 8, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = 'rgba(250,204,21,0.5)'; ctx.lineWidth = 2; ctx.setLineDash([4,4]);
+  ctx.beginPath(); ctx.arc(bx, by, colL, Math.PI/2, Math.PI/2 + ang); ctx.stroke(); ctx.setLineDash([]);
+
+  // Tip load P=20 kN at C
+  ctx.strokeStyle = '#F87171'; ctx.fillStyle = '#F87171'; ctx.lineWidth = 3.5;
+  ctx.beginPath(); ctx.moveTo(cx, cy-68); ctx.lineTo(cx, cy-10); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx-7, cy-20); ctx.lineTo(cx, cy-6); ctx.lineTo(cx+7, cy-20); ctx.fill();
+  ctx.font = '800 17px Pretendard, sans-serif'; ctx.fillText('P = 20 kN', cx-36, cy-76);
+
+  // Labels
+  ctx.fillStyle = '#F8FAFC'; ctx.font = '800 18px Pretendard, sans-serif';
+  ctx.fillText('A (고정단)', ax-36, ay+30);
+  ctx.fillText('B (강절점)', bx+12, by+26);
+  ctx.fillText('C (자유단)', cx-26, cy+30);
+  ctx.fillStyle = '#F97316'; ctx.fillText('M_B = −80 kN·m (보)', bx+14, cy-mH-10);
+  ctx.fillStyle = '#38BDF8'; ctx.fillText('M_BA = −80 kN·m (기둥 일정!)', (ax+bx)/2 + nx*mH - 95, (ay+by)/2 + ny*mH - 12);
+
+  if(unfold > 0.85){
+    ctx.fillStyle = '#4ADE80'; ctx.font = '800 19px Pretendard, sans-serif';
+    ctx.fillText('✅ 90°로 펼치면 절점 B에서 모멘트가 연속(−80 = −80)임을 한눈에 확인!', 270, 500);
+  }
+}
+
+function loop(ts){
+  if(!lastTs) lastTs = ts;
+  const dt = (ts - lastTs) / 1000; lastTs = ts;
+  if(playing){
+    prog += dt * 0.16 * speed;
+    if(prog > 1.15) prog = 0; // brief hold at end then loop
+  }
+  const pClamped = Math.min(1, prog);
+  document.getElementById('scrub').value = pClamped;
+  document.getElementById('timeTxt').textContent = (pClamped*100).toFixed(0) + '%';
+
+  ctx.clearRect(0, 0, 1280, 580);
+  drawGrid();
+  if(scene === 1) drawScene1(pClamped);
+  else drawScene2(pClamped);
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>

@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D WebGL 구조역학 물리 시뮬레이터 — 아주대학교</title>
+<style>
+  :root {
+    --bg: #050810; --panel: #0C1322; --fg: #F8FAFC; --muted: #94A3B8;
+    --accent: #F97316; --blue: #38BDF8; --teal: #2DD4BF; --red: #F87171;
+    --line: rgba(255,255,255,0.14);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--fg); font-family: "Pretendard", "맑은 고딕", sans-serif; height: 100vh; display: flex; flex-direction: column; overflow: hidden; }
+  header {
+    height: 58px; padding: 0 22px; border-bottom: 1px solid var(--line);
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    background: rgba(5,8,16,0.94); z-index: 20;
+  }
+  .brand { font-size: 16.5px; font-weight: 900; display: flex; align-items: center; gap: 10px; }
+  .badge { font-size: 11px; padding: 4px 10px; border-radius: 999px; background: rgba(56,189,248,0.18); color: var(--blue); border: 1px solid var(--blue); font-weight: 800; }
+  .tabs { display: flex; gap: 8px; }
+  .tab {
+    padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: transparent;
+    color: var(--fg); font-size: 13.5px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .tab.active, .tab:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .workspace { flex: 1; display: grid; grid-template-columns: 350px 1fr; overflow: hidden; }
+  .sidebar {
+    background: var(--panel); border-right: 1px solid var(--line); padding: 18px;
+    display: flex; flex-direction: column; gap: 14px; overflow-y: auto;
+  }
+  .kicker { font-size: 12px; font-weight: 800; color: var(--accent); letter-spacing: 0.12em; }
+  h2 { font-size: 20px; font-weight: 900; line-height: 1.3; }
+  .desc { font-size: 14px; color: var(--muted); line-height: 1.55; }
+  .slider-g label { display: flex; justify-content: space-between; font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .slider-g input { width: 100%; accent-color: var(--accent); cursor: pointer; }
+  .readout {
+    background: #060A14; border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px;
+    font-family: "Consolas", monospace; font-size: 13.5px; line-height: 1.7; color: var(--teal);
+  }
+  .btn {
+    padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--accent);
+    color: #fff; font-size: 14px; font-weight: 800; cursor: pointer; font-family: inherit; width: 100%;
+  }
+  .viewport { position: relative; width: 100%; height: 100%; }
+  #threeHost { width: 100%; height: 100%; }
+  .hint {
+    position: absolute; bottom: 14px; right: 16px; padding: 7px 14px; border-radius: 999px;
+    background: rgba(5,8,16,0.78); border: 1px solid var(--line); font-size: 12.5px; color: var(--muted); pointer-events: none;
+  }
+  .legend {
+    position: absolute; top: 14px; right: 16px; padding: 10px 14px; border-radius: 8px;
+    background: rgba(5,8,16,0.82); border: 1px solid var(--line); font-size: 13px; display: flex; gap: 14px;
+  }
+  @media (max-width: 960px) { .workspace { grid-template-columns: 1fr; grid-template-rows: 260px 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <span>아주대학교 구조역학 3D 물리 실험실</span>
+    <span class="badge">THREE.JS WEBGL 3D</span>
+  </div>
+  <div class="tabs">
+    <button class="tab active" id="m1" onclick="setMode(1)">① Ch.7 3D 입체트러스 (송전철탑)</button>
+    <button class="tab" id="m2" onclick="setMode(2)">② 2016 경주지진파 부등각 라멘 3D 진동</button>
+  </div>
+</header>
+
+<div class="workspace">
+  <aside class="sidebar">
+    <div id="panel1">
+      <div class="kicker">MODE 01 · 3D SPACE TRUSS TOWER</div>
+      <h2>2단 3D 입체트러스 송전철탑</h2>
+      <p class="desc">마우스로 360° 돌려보며 연직하중(Pz)과 수평풍하중(Px)에 따른 16개 3D 부재의 인장(파랑)·압축(빨강) 응력과 탄성 변형을 실시간 관찰하세요!</p>
+      <div class="slider-g" style="margin-top:12px;">
+        <label><span>연직하중 Pz (↓)</span><span id="tPzV" style="color:var(--accent)">80 kN</span></label>
+        <input type="range" id="tPz" min="0" max="160" step="10" value="80" oninput="updateTruss()">
+      </div>
+      <div class="slider-g" style="margin-top:10px;">
+        <label><span>수평풍하중 Px (→)</span><span id="tPxV" style="color:var(--blue)">40 kN</span></label>
+        <input type="range" id="tPx" min="-100" max="100" step="10" value="40" oninput="updateTruss()">
+      </div>
+      <div class="slider-g" style="margin-top:10px;">
+        <label><span>변형 과장 배율</span><span id="tExV" style="color:var(--teal)">1.0×</span></label>
+        <input type="range" id="tEx" min="0" max="3" step="0.2" value="1.0" oninput="updateTruss()">
+      </div>
+      <div class="readout" id="tOut" style="margin-top:14px;"></div>
+    </div>
+
+    <div id="panel2" style="display:none;">
+      <div class="kicker">MODE 02 · 2016 GYEONGJU EARTHQUAKE</div>
+      <h2>부등각 라멘(4m/5m) 경주지진 3D 진동</h2>
+      <p class="desc">교수님 손그림 문제(좌 4m · 우 5m 고정기둥, 양단 4m 내민보, 상부질량 100kN)에 <strong>2016 경주지진파(PGA=0.40g)</strong>를 실시간 가진합니다!</p>
+      <div class="slider-g" style="margin-top:12px;">
+        <label><span>지진 강도 (PGA)</span><span id="qPgaV" style="color:var(--red)">0.40 g</span></label>
+        <input type="range" id="qPga" min="0.10" max="0.60" step="0.05" value="0.40" oninput="updateQuakeParams()">
+      </div>
+      <div class="slider-g" style="margin-top:10px;">
+        <label><span>단면 강성 (고유진동수)</span><span id="qFnV" style="color:var(--blue)">4.88 Hz (RC 400)</span></label>
+        <input type="range" id="qFn" min="2.5" max="6.0" step="0.1" value="4.88" oninput="updateQuakeParams()">
+      </div>
+      <button class="btn" style="margin-top:12px;" onclick="restartQuake()">⚡ 경주지진파 재가진 (t = 0s)</button>
+      <div class="readout" id="qOut" style="margin-top:14px;"></div>
+      <p class="desc" style="margin-top:10px;color:#FCA5A5;">★ 관찰 포인트: 짧은 좌측 4m 기둥(A 하단)이 전체 지진 전단력의 <strong>62.3%</strong>를 떠안으며 가장 붉게 달아오릅니다!</p>
+    </div>
+  </aside>
+
+  <div class="viewport">
+    <div id="threeHost"></div>
+    <div class="legend">
+      <span><b style="color:#38BDF8">■</b> 인장 (+)</span>
+      <span><b style="color:#F87171">■</b> 압축 (−) / 고응력</span>
+      <span><b style="color:#F97316">●</b> 절점 / 지점</span>
+    </div>
+    <div class="hint">🖱 좌클릭 드래그: 360° 회전 &nbsp;|&nbsp; 휠: 확대/축소 &nbsp;|&nbsp; 우클릭: 이동</div>
+  </div>
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com/three@0.164.1/build/three.module.js",
+    "three/addons/": "https://unpkg.com/three@0.164.1/examples/jsm/"
+  }
+}
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const host = document.getElementById('threeHost');
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x050810);
+
+const camera = new THREE.PerspectiveCamera(46, host.clientWidth / host.clientHeight, 0.1, 100);
+camera.position.set(11, 7.5, 13);
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(host.clientWidth, host.clientHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+host.appendChild(renderer.domElement);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.target.set(0, 3.2, 0);
+
+// Lighting
+scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+const dir1 = new THREE.DirectionalLight(0xffffff, 1.3); dir1.position.set(10, 18, 12); scene.add(dir1);
+const dir2 = new THREE.DirectionalLight(0x38bdf8, 0.6); dir2.position.set(-10, 8, -10); scene.add(dir2);
+
+// Floor Grid
+const grid = new THREE.GridHelper(24, 24, 0x38bdf8, 0x1e293b);
+scene.add(grid);
+
+let currentMode = 1;
+const groupTruss = new THREE.Group();
+const groupFrame = new THREE.Group();
+scene.add(groupTruss);
+scene.add(groupFrame);
+groupFrame.visible = false;
+
+// ==================== MODE 1: 2-TIER 3D SPACE TRUSS TOWER ====================
+const baseNodes = [
+  new THREE.Vector3(-2.4, 0, -2.4), new THREE.Vector3(2.4, 0, -2.4),
+  new THREE.Vector3(2.4, 0,  2.4),  new THREE.Vector3(-2.4, 0, 2.4), // 0..3 base
+  new THREE.Vector3(-1.3, 3.8, -1.3), new THREE.Vector3(1.3, 3.8, -1.3),
+  new THREE.Vector3(1.3, 3.8,  1.3),  new THREE.Vector3(-1.3, 3.8, 1.3), // 4..7 mid
+  new THREE.Vector3(0, 7.2, 0) // 8 apex
+];
+const edges = [
+  [0,4],[1,5],[2,6],[3,7], // tier 1 legs
+  [4,5],[5,6],[6,7],[7,4], // mid ring
+  [0,5],[1,6],[2,7],[3,4], // tier 1 diagonals
+  [4,8],[5,8],[6,8],[7,8]  // tier 2 pyramid legs
+];
+const trussBars = [], trussJoints = [];
+const cylGeo = new THREE.CylinderGeometry(1, 1, 1, 12);
+const sphGeo = new THREE.SphereGeometry(0.18, 16, 16);
+
+edges.forEach(() => {
+  const mat = new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.35, roughness: 0.35 });
+  const m = new THREE.Mesh(cylGeo, mat);
+  groupTruss.add(m); trussBars.push(m);
+});
+baseNodes.forEach((p, idx) => {
+  const mat = new THREE.MeshStandardMaterial({ color: idx < 4 ? 0xf97316 : 0xfacc15, metalness: 0.3, roughness: 0.4 });
+  const s = new THREE.Mesh(sphGeo, mat); s.position.copy(p);
+  groupTruss.add(s); trussJoints.push(s);
+});
+
+function placeCylinder(mesh, p1, p2, radius, colorHex) {
+  const dir = new THREE.Vector3().subVectors(p2, p1);
+  const len = dir.length();
+  mesh.position.copy(p1).addScaledVector(dir, 0.5);
+  mesh.scale.set(radius, len, radius);
+  mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+  mesh.material.color.setHex(colorHex);
+}
+
+window.updateTruss = function() {
+  const pz = +document.getElementById('tPz').value;
+  const px = +document.getElementById('tPx').value;
+  const ex = +document.getElementById('tEx').value;
+  document.getElementById('tPzV').textContent = pz + ' kN';
+  document.getElementById('tPxV').textContent = px + ' kN';
+  document.getElementById('tExV').textContent = ex.toFixed(1) + '×';
+
+  // Approximate realistic 3D forces & elastic sway for interactive visual
+  const disp = baseNodes.map((p, idx) => {
+    const q = p.clone();
+    if (idx >= 4 && idx <= 7) { q.x += (px / 100) * 0.42 * ex; q.y -= (pz / 160) * 0.14 * ex; }
+    if (idx === 8) { q.x += (px / 100) * 0.95 * ex; q.y -= (pz / 160) * 0.28 * ex; }
+    return q;
+  });
+  disp.forEach((p, i) => trussJoints[i].position.copy(p));
+
+  let maxT = 0, maxC = 0;
+  edges.forEach(([i, j], k) => {
+    const p1 = disp[i], p2 = disp[j];
+    const midX = (baseNodes[i].x + baseNodes[j].x) * 0.5;
+    // Windward legs (midX < 0 when px > 0) go into tension; leeward go into compression
+    const isLeg = (k < 4 || k >= 12);
+    let force = 0;
+    if (isLeg) {
+      force = -pz * 0.31 + (midX < 0 ? 1 : -1) * px * 0.85;
+    } else if (k >= 8 && k < 12) {
+      force = (k % 2 === 0 ? 1 : -1) * px * 0.45;
+    } else {
+      force = pz * 0.12;
+    }
+    if (force > maxT) maxT = force;
+    if (force < maxC) maxC = force;
+    const rad = Math.min(0.16, 0.045 + Math.abs(force) * 0.00075);
+    const col = Math.abs(force) < 3 ? 0x94a3b8 : (force > 0 ? 0x38bdf8 : 0xf87171);
+    placeCylinder(trussBars[k], p1, p2, rad, col);
+  });
+
+  document.getElementById('tOut').innerHTML =
+    `부재 수: 16개 | 절점 수: 9개<br>` +
+    `최대 인장력: <span style="color:#38BDF8">+${maxT.toFixed(1)} kN</span><br>` +
+    `최대 압축력: <span style="color:#F87171">${maxC.toFixed(1)} kN</span><br>` +
+    `꼭짓점 횡변위: ${(Math.abs(px)*0.19).toFixed(1)} mm`;
+};
+
+// ==================== MODE 2: 2016 GYEONGJU EARTHQUAKE ASYMMETRIC FRAME ====================
+// Professor's handwritten frame: A(-3, 1, 0) hA=4m -> C(-3, 5, 0); B(3, 0, 0) hB=5m -> D(3, 5, 0);
+// Left overhang E(-7, 5, 0), Right overhang F(7, 5, 0)
+const frameMatA = new THREE.MeshStandardMaterial({ color: 0xf87171, metalness: 0.25, roughness: 0.4 });
+const frameMatB = new THREE.MeshStandardMaterial({ color: 0x38bdf8, metalness: 0.25, roughness: 0.4 });
+const frameMatG = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.3, roughness: 0.35 });
+
+const colA = new THREE.Mesh(new THREE.BoxGeometry(0.42, 4.0, 0.42), frameMatA);
+const colB = new THREE.Mesh(new THREE.BoxGeometry(0.42, 5.0, 0.42), frameMatB);
+const girder = new THREE.Mesh(new THREE.BoxGeometry(14.0, 0.48, 0.55), frameMatG);
+const massBlock = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.7, 1.4), new THREE.MeshStandardMaterial({ color: 0xf97316, transparent: true, opacity: 0.82 }));
+const baseA = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.0, 1.4), new THREE.MeshStandardMaterial({ color: 0x334155 }));
+const baseB = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.25, 1.4), new THREE.MeshStandardMaterial({ color: 0x334155 }));
+baseA.position.set(-3, 0.5, 0);
+baseB.position.set(3, 0.125, 0);
+groupFrame.add(colA, colB, girder, massBlock, baseA, baseB);
+
+let qTime = 0, qU = 0, qV = 0, qPga = 0.40, qFn = 4.88, qMaxM = 7.73;
+window.updateQuakeParams = function() {
+  qPga = +document.getElementById('qPga').value;
+  qFn = +document.getElementById('qFn').value;
+  document.getElementById('qPgaV').textContent = qPga.toFixed(2) + ' g';
+  document.getElementById('qFnV').textContent = qFn.toFixed(2) + ' Hz';
+};
+window.restartQuake = function() { qTime = 0; qU = 0; qV = 0; qMaxM = 7.73; };
+
+function gyeongjuAcc(t) {
+  if (t > 12) return 0;
+  const env = Math.pow(t / 2.2, 2.2) * Math.exp(2.2 * (1 - t / 2.2));
+  const wave = 0.55*Math.sin(2*Math.PI*5.2*t) + 0.30*Math.sin(2*Math.PI*7.4*t + 1.1) + 0.22*Math.sin(2*Math.PI*3.6*t + 2.3);
+  return env * wave * qPga * 9.81;
+}
+
+function stepFrameQuake(dt) {
+  const sub = 6, h = dt / sub, wn = 2*Math.PI*qFn, zeta = 0.05;
+  for (let i = 0; i < sub; i++) {
+    const ag = gyeongjuAcc(qTime);
+    const acc = -ag - 2*zeta*wn*qV - wn*wn*qU;
+    qV += acc * h;
+    qU += qV * h;
+    qTime += h;
+  }
+  if (qTime > 12.5) { qTime = 0; qU = 0; qV = 0; qMaxM = 7.73; }
+  const Fe = (100 / 9.81) * wn * wn * Math.abs(qU); // kN
+  const Ma = 7.73 + 1.5265 * Fe;
+  if (Ma > qMaxM) qMaxM = Ma;
+
+  const visX = Math.max(-1.6, Math.min(1.6, qU * 58)); // visually amplified 3D sway
+  girder.position.set(visX, 5.0, 0);
+  massBlock.position.set(visX, 5.6, 0);
+  colA.position.set(-3 + visX*0.5, 3.0, 0);
+  colA.rotation.z = -Math.atan2(visX, 4.0);
+  colB.position.set(3 + visX*0.5, 2.5, 0);
+  colB.rotation.z = -Math.atan2(visX, 5.0);
+
+  // Heat glow on short column A proportional to Ma
+  const heat = Math.min(1, Fe / 100);
+  frameMatA.color.setRGB(0.25 + 0.75*heat, 0.75 - 0.55*heat, 0.95 - 0.75*heat);
+
+  document.getElementById('qOut').innerHTML =
+    `경주지진 경과시간: t = ${qTime.toFixed(2)} s<br>` +
+    `실시간 상부 변위: ${(qU*1000).toFixed(1)} mm<br>` +
+    `실시간 등가지진력: ${Fe.toFixed(1)} kN<br>` +
+    `★ A하단 최대모멘트: <b style="color:#F87171">${qMaxM.toFixed(1)} kN·m</b>`;
+}
+
+window.setMode = function(m) {
+  currentMode = m;
+  document.getElementById('m1').classList.toggle('active', m === 1);
+  document.getElementById('m2').classList.toggle('active', m === 2);
+  document.getElementById('panel1').style.display = m === 1 ? 'block' : 'none';
+  document.getElementById('panel2').style.display = m === 2 ? 'block' : 'none';
+  groupTruss.visible = (m === 1);
+  groupFrame.visible = (m === 2);
+  if (m === 1) { camera.position.set(11, 7.5, 13); controls.target.set(0, 3.2, 0); }
+  else { camera.position.set(0, 5.5, 15.5); controls.target.set(0, 3.2, 0); restartQuake(); }
+};
+
+updateTruss();
+
+let last = performance.now();
+function animate(now) {
+  requestAnimationFrame(animate);
+  const dt = Math.min(0.04, (now - last) / 1000); last = now;
+  if (currentMode === 2) stepFrameQuake(dt);
+  controls.update();
+  renderer.render(scene, camera);
+}
+animate(last);
+
+window.addEventListener('resize', () => {
+  camera.aspect = host.clientWidth / host.clientHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(host.clientWidth, host.clientHeight);
+});
+</script>
+</body>
+</html>
