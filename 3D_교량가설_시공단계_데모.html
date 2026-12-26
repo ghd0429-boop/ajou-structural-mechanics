@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>3D 교량 계획 & 기초→상부 4단계 가설 시뮬레이터 — 아주대학교 구조역학</title>
+<title>3D 교량 계획 & 기초→상부 4단계 가설 시뮬레이터 (공학 고도화판) — 아주대학교</title>
 <style>
   :root {
-    --bg: #050810; --panel: #0C1322; --fg: #F8FAFC; --muted: #94A3B8;
+    --bg: #060B16; --panel: #0D1526; --fg: #F8FAFC; --muted: #94A3B8;
     --accent: #F97316; --blue: #38BDF8; --teal: #2DD4BF; --red: #F87171; --green: #4ADE80;
     --line: rgba(255,255,255,0.14);
   }
@@ -15,9 +15,9 @@
   header {
     height: 58px; padding: 0 22px; border-bottom: 1px solid var(--line);
     display: flex; align-items: center; justify-content: space-between; gap: 10px;
-    background: rgba(5,8,16,0.94); z-index: 20;
+    background: rgba(6,11,22,0.94); z-index: 20;
   }
-  .brand { font-size: 16.5px; font-weight: 900; display: flex; align-items: center; gap: 10px; }
+  .brand { font-size: 16px; font-weight: 900; display: flex; align-items: center; gap: 10px; }
   .badge { font-size: 11px; padding: 4px 10px; border-radius: 999px; background: rgba(249,115,22,0.18); color: var(--accent); border: 1px solid var(--accent); font-weight: 800; }
   .tabs { display: flex; gap: 8px; }
   .tab {
@@ -27,56 +27,67 @@
   .tab.active, .tab:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
   .workspace { flex: 1; display: grid; grid-template-columns: 370px 1fr; overflow: hidden; }
   .sidebar {
-    background: var(--panel); border-right: 1px solid var(--line); padding: 18px;
-    display: flex; flex-direction: column; gap: 12px; overflow-y: auto;
+    background: var(--panel); border-right: 1px solid var(--line); padding: 16px 18px;
+    display: flex; flex-direction: column; gap: 11px; overflow-y: auto;
   }
-  .kicker { font-size: 12px; font-weight: 800; color: var(--accent); letter-spacing: 0.12em; }
-  h2 { font-size: 20px; font-weight: 900; line-height: 1.3; }
-  .desc { font-size: 14px; color: var(--muted); line-height: 1.55; }
-  .stage-btns { display: flex; flex-direction: column; gap: 7px; }
+  .kicker { font-size: 11.5px; font-weight: 800; color: var(--accent); letter-spacing: 0.12em; }
+  h2 { font-size: 19.5px; font-weight: 900; line-height: 1.3; }
+  .desc { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+  .stage-btns { display: flex; flex-direction: column; gap: 6px; }
   .sbtn {
-    text-align: left; padding: 11px 14px; border-radius: 8px; border: 1px solid var(--line);
-    background: rgba(255,255,255,0.02); color: var(--fg); font-size: 14px; font-weight: 700;
+    text-align: left; padding: 10px 13px; border-radius: 8px; border: 1px solid var(--line);
+    background: rgba(255,255,255,0.02); color: var(--fg); font-size: 13.8px; font-weight: 700;
     cursor: pointer; font-family: inherit; transition: all .2s; display: flex; align-items: center; justify-content: space-between;
   }
   .sbtn:hover { border-color: var(--blue); }
   .sbtn.active { background: rgba(249,115,22,0.18); border-color: var(--accent); color: #fff; }
   .sbtn .num { color: var(--accent); font-weight: 900; margin-right: 8px; }
+  .btn-row { display: flex; gap: 8px; }
   .auto-btn {
-    padding: 11px 16px; border-radius: 999px; border: none; background: var(--accent);
-    color: #fff; font-size: 14.5px; font-weight: 800; cursor: pointer; font-family: inherit; width: 100%;
+    padding: 10px 14px; border-radius: 999px; border: none; background: var(--accent);
+    color: #fff; font-size: 14px; font-weight: 800; cursor: pointer; font-family: inherit; flex: 1;
   }
-  .auto-btn:hover { filter: brightness(1.1); }
+  .cam-btn {
+    padding: 10px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent;
+    color: var(--fg); font-size: 13px; font-weight: 700; cursor: pointer; font-family: inherit;
+  }
+  .cam-btn:hover { border-color: var(--blue); color: var(--blue); }
   .mech-box {
     background: #060A14; border: 1px solid var(--line); border-left: 3px solid var(--blue);
-    border-radius: 8px; padding: 13px 15px; font-size: 13.8px; line-height: 1.65;
+    border-radius: 8px; padding: 12px 14px; font-size: 13.5px; line-height: 1.62;
   }
-  .mech-box .mh { font-size: 12px; font-weight: 800; color: var(--blue); margin-bottom: 5px; letter-spacing: 0.08em; }
+  .mech-box .mh { font-size: 11.5px; font-weight: 800; color: var(--blue); margin-bottom: 4px; letter-spacing: 0.08em; }
   .mech-val { font-family: "Consolas", monospace; color: var(--teal); font-weight: 800; }
   .viewport { position: relative; width: 100%; height: 100%; }
   #threeHost { width: 100%; height: 100%; }
   .hud-stage {
-    position: absolute; top: 16px; left: 18px; padding: 10px 18px; border-radius: 10px;
-    background: rgba(5,8,16,0.84); border: 1px solid var(--line); backdrop-filter: blur(8px);
+    position: absolute; top: 14px; left: 16px; padding: 10px 16px; border-radius: 10px;
+    background: rgba(6,11,22,0.84); border: 1px solid var(--line); backdrop-filter: blur(8px);
   }
-  .hud-stage .st-k { font-size: 11.5px; font-weight: 800; color: var(--accent); letter-spacing: 0.12em; }
-  .hud-stage .st-v { font-size: 18px; font-weight: 900; color: #fff; margin-top: 2px; }
+  .hud-stage .st-k { font-size: 11px; font-weight: 800; color: var(--accent); letter-spacing: 0.12em; }
+  .hud-stage .st-v { font-size: 17px; font-weight: 900; color: #fff; margin-top: 2px; }
+  .bmd-pip {
+    position: absolute; bottom: 14px; left: 16px; width: 340px; padding: 10px 12px; border-radius: 10px;
+    background: rgba(6,11,22,0.88); border: 1px solid var(--line); backdrop-filter: blur(8px);
+  }
+  .bmd-pip .bt { font-size: 11.5px; font-weight: 800; color: var(--accent); margin-bottom: 4px; display: flex; justify-content: space-between; }
+  .bmd-pip canvas { width: 100%; height: 96px; display: block; }
   .hint {
     position: absolute; bottom: 14px; right: 16px; padding: 7px 14px; border-radius: 999px;
-    background: rgba(5,8,16,0.8); border: 1px solid var(--line); font-size: 12.5px; color: var(--muted); pointer-events: none;
+    background: rgba(6,11,22,0.82); border: 1px solid var(--line); font-size: 12px; color: var(--muted); pointer-events: none;
   }
-  @media (max-width: 960px) { .workspace { grid-template-columns: 1fr; grid-template-rows: 300px 1fr; } }
+  @media (max-width: 960px) { .workspace { grid-template-columns: 1fr; grid-template-rows: 290px 1fr; } .bmd-pip { display: none; } }
 </style>
 </head>
 <body>
 <header>
   <div class="brand">
-    <span>아주대학교 구조역학 · 3D 교량 가설 데몬스트레이션</span>
-    <span class="badge">3D CONSTRUCTION SEQUENCE</span>
+    <span>아주대학교 구조역학 · 3D 교량 가설 스튜디오</span>
+    <span class="badge">HIGH-DETAIL 3D ENGINEERING</span>
   </div>
   <div class="tabs">
-    <button class="tab active" id="sc1" onclick="setScenario(1)">🌊 시나리오 A: 하천 횡단교 (FCM 강박스)</button>
-    <button class="tab" id="sc2" onclick="setScenario(2)">⛰️ 시나리오 B: 깊은 계곡교 (3힌지 아치)</button>
+    <button class="tab active" id="sc1" onclick="setScenario(1)">🌊 시나리오 A: 하천 변단면 FCM 강박스교</button>
+    <button class="tab" id="sc2" onclick="setScenario(2)">⛰️ 시나리오 B: 깊은 계곡 3힌지 강아치교</button>
   </div>
 </header>
 
@@ -84,27 +95,30 @@
   <aside class="sidebar">
     <div>
       <div class="kicker" id="scKicker">SCENARIO A · RIVER CROSSING (L = 120 m)</div>
-      <h2 id="scTitle">하천 횡단교: 기초→교각→FCM 가설</h2>
-      <p class="desc" id="scDesc" style="margin-top:6px;">하천 폭 120m, 수심 6m 조건에서 수중 말뚝기초부터 밸런스드 캔틸레버(FCM) 상부 가설 및 KL-510 통행까지 4단계로 조립합니다.</p>
+      <h2 id="scTitle">하천 횡단교: 변단면 FCM 가설</h2>
+      <p class="desc" id="scDesc" style="margin-top:5px;">강널말뚝 가물막이·말뚝기초 → 확폭 교각·받침 → 이동식 작업차(Form Traveler) 변단면 캔틸레버 가설 → 중앙 폐합 &amp; KL-510 주행</p>
     </div>
 
-    <button class="auto-btn" id="autoBtn" onclick="toggleAuto()">▶ 1→4단계 자동 가설 시연</button>
+    <div class="btn-row">
+      <button class="auto-btn" id="autoBtn" onclick="toggleAuto()">▶ 1→4단계 자동 시연</button>
+      <button class="cam-btn" onclick="resetCam()">🎥 시점 초기화</button>
+    </div>
 
     <div class="stage-btns">
-      <button class="sbtn active" id="st1" onclick="setStage(1)"><span><span class="num">STEP 1</span><span id="l1">가물막이 &amp; 말뚝기초 시공</span></span><span>→</span></button>
-      <button class="sbtn" id="st2" onclick="setStage(2)"><span><span class="num">STEP 2</span><span id="l2">양안 교대 &amp; 수중 교각 시공</span></span><span>→</span></button>
-      <button class="sbtn" id="st3" onclick="setStage(3)"><span><span class="num">STEP 3</span><span id="l3">상부 캔틸레버(FCM) 가설</span></span><span>→</span></button>
-      <button class="sbtn" id="st4" onclick="setStage(4)"><span><span class="num">STEP 4</span><span id="l4">중앙 폐합 &amp; KL-510 주행 완공</span></span><span>→</span></button>
+      <button class="sbtn active" id="st1" onclick="setStage(1)"><span><span class="num">STEP 1</span><span id="l1">강널말뚝 가물막이 &amp; 말뚝기초</span></span><span>→</span></button>
+      <button class="sbtn" id="st2" onclick="setStage(2)"><span><span class="num">STEP 2</span><span id="l2">양안 교대 · 확폭 교각 · 받침</span></span><span>→</span></button>
+      <button class="sbtn" id="st3" onclick="setStage(3)"><span><span class="num">STEP 3</span><span id="l3">변단면 FCM 가설 (이동식 작업차)</span></span><span>→</span></button>
+      <button class="sbtn" id="st4" onclick="setStage(4)"><span><span class="num">STEP 4</span><span id="l4">중앙 폐합 · 방호벽 · KL-510 주행</span></span><span>→</span></button>
     </div>
 
     <div class="mech-box">
-      <div class="mh">📐 현재 시공단계 구조역학 해석 포인트</div>
+      <div class="mh">📐 시공단계별 구조역학 거동</div>
       <div id="mechBody"></div>
     </div>
 
     <div class="mech-box" style="border-left-color:var(--accent);">
-      <div class="mh" style="color:var(--accent);">🎓 학생 텀 프로젝트 검증 미션</div>
-      <div id="missionBody" style="font-size:13.5px;color:var(--muted);"></div>
+      <div class="mh" style="color:var(--accent);">🎓 학생 텀 프로젝트 검증 포인트</div>
+      <div id="missionBody" style="font-size:13.2px;color:var(--muted);"></div>
     </div>
   </aside>
 
@@ -112,9 +126,13 @@
     <div id="threeHost"></div>
     <div class="hud-stage">
       <div class="st-k" id="hudK">STAGE 1 / 4 · FOUNDATION</div>
-      <div class="st-v" id="hudV">1단계: 수중 강관말뚝 &amp; 확대기초 시공</div>
+      <div class="st-v" id="hudV">1단계: 강널말뚝 가물막이 &amp; 수중 강관말뚝 기초</div>
     </div>
-    <div class="hint">🖱 좌클릭 드래그: 360° 회전 &nbsp;|&nbsp; 휠: 줌 &nbsp;|&nbsp; 우클릭: 이동</div>
+    <div class="bmd-pip">
+      <div class="bt"><span>실시간 시공단계 BMD (인장측: +M 아래)</span><span id="bmdTag" style="color:var(--blue)">정정</span></div>
+      <canvas id="bmdCv" width="320" height="96"></canvas>
+    </div>
+    <div class="hint">🖱 드래그: 360° 회전 &nbsp;|&nbsp; 휠: 줌 &nbsp;|&nbsp; 우클릭: 이동</div>
   </div>
 </div>
 
@@ -132,224 +150,472 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 const host = document.getElementById('threeHost');
 const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x070d19);
-scene.fog = new THREE.FogExp2(0x070d19, 0.012);
+scene.background = new THREE.Color(0x091326);
+scene.fog = new THREE.FogExp2(0x091326, 0.0085);
 
-const camera = new THREE.PerspectiveCamera(44, host.clientWidth / host.clientHeight, 0.1, 200);
-camera.position.set(22, 13, 28);
+const camera = new THREE.PerspectiveCamera(42, host.clientWidth / host.clientHeight, 0.1, 260);
+camera.position.set(24, 13, 30);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true });
 renderer.setSize(host.clientWidth, host.clientHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.12;
 host.appendChild(renderer.domElement);
 
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
-controls.target.set(0, 3.5, 0);
+controls.maxPolarAngle = Math.PI * 0.49;
+controls.target.set(0, 4.2, 0);
 
-// Lights
-scene.add(new THREE.AmbientLight(0xdbeafe, 0.72));
-const sun = new THREE.DirectionalLight(0xfff7ed, 1.5);
-sun.position.set(18, 28, 16); sun.castShadow = true; scene.add(sun);
-const rim = new THREE.DirectionalLight(0x38bdf8, 0.75);
-rim.position.set(-20, 12, -16); scene.add(rim);
+// Golden-hour architectural sky lighting
+scene.add(new THREE.HemisphereLight(0xbae6fd, 0x1e293b, 0.85));
+const sun = new THREE.DirectionalLight(0xfff1db, 2.0);
+sun.position.set(26, 36, 22);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = -28; sun.shadow.camera.right = 28;
+sun.shadow.camera.top = 24; sun.shadow.camera.bottom = -18;
+scene.add(sun);
+const fill = new THREE.DirectionalLight(0x38bdf8, 0.65);
+fill.position.set(-22, 14, -18); scene.add(fill);
+
+// Shared realistic engineering materials
+const mConc    = new THREE.MeshStandardMaterial({ color: 0xd6dce5, roughness: 0.78, metalness: 0.05 });
+const mConcDk  = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.85, metalness: 0.06 });
+const mSteel   = new THREE.MeshStandardMaterial({ color: 0x2c4257, roughness: 0.42, metalness: 0.68 });
+const mArch    = new THREE.MeshStandardMaterial({ color: 0xd95f18, roughness: 0.36, metalness: 0.55 });
+const mCoff    = new THREE.MeshStandardMaterial({ color: 0x7c4a2d, roughness: 0.72, metalness: 0.50 });
+const mAsphalt = new THREE.MeshStandardMaterial({ color: 0x1e2430, roughness: 0.92, metalness: 0.05 });
+const mWhite   = new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.5 });
+const mYellow  = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.35, metalness: 0.35 });
+const mOrange  = new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.35, metalness: 0.35 });
+const mBearing = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.4, metalness: 0.8 });
+const mWater   = new THREE.MeshPhysicalMaterial({ color: 0x0369a1, roughness: 0.14, metalness: 0.15, transmission: 0.25, transparent: true, opacity: 0.78 });
 
 const grpRiver = new THREE.Group();
 const grpValley = new THREE.Group();
 scene.add(grpRiver, grpValley);
 grpValley.visible = false;
 
-// Materials
-const mConcrete = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, roughness: 0.75, metalness: 0.08 });
-const mPile     = new THREE.MeshStandardMaterial({ color: 0x64748b, roughness: 0.5, metalness: 0.65 });
-const mSteel    = new THREE.MeshStandardMaterial({ color: 0x38bdf8, roughness: 0.35, metalness: 0.55 });
-const mArch     = new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.35, metalness: 0.45 });
-const mDeck     = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.8, metalness: 0.1 });
-const mTerrain  = new THREE.MeshStandardMaterial({ color: 0x1e3a2f, roughness: 0.92 });
-const mRock     = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.92 });
-const mWater    = new THREE.MeshStandardMaterial({ color: 0x0284c7, transparent: true, opacity: 0.62, roughness: 0.15, metalness: 0.25 });
-const mCable    = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.3, metalness: 0.6 });
-const mTruck    = new THREE.MeshStandardMaterial({ color: 0xf97316, roughness: 0.3, metalness: 0.3 });
+// Helper: 3D structural cylinder/bar between p1 and p2
+function makeBar(p1, p2, r, mat) {
+  const d = new THREE.Vector3().subVectors(p2, p1);
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, d.length(), 12), mat);
+  m.position.copy(p1).addScaledVector(d, 0.5);
+  m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), d.clone().normalize());
+  m.castShadow = true; m.receiveShadow = true;
+  return m;
+}
 
-// ==================== SCENARIO A: RIVER BRIDGE (FCM) ====================
-const rParts = { st1: [], st2: [], st3: [], st4: [], truck: null };
-// River terrain & water
-const water = new THREE.Mesh(new THREE.BoxGeometry(44, 1.8, 18), mWater);
-water.position.set(0, -1.2, 0); grpRiver.add(water);
-const bed = new THREE.Mesh(new THREE.BoxGeometry(44, 1.0, 18), mRock);
-bed.position.set(0, -2.6, 0); grpRiver.add(bed);
-[-17.5, 17.5].forEach(sx => {
-  const bank = new THREE.Mesh(new THREE.BoxGeometry(10, 6.2, 18), mTerrain);
-  bank.position.set(sx, 1.0, 0); grpRiver.add(bank);
-});
+// Helper: Sculpted terrain mesh from height function y(x, z)
+function makeTerrain(w, d, sx, sz, heightFn, colorHex) {
+  const geo = new THREE.PlaneGeometry(w, d, sx, sz);
+  geo.rotateX(-Math.PI / 2);
+  const pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    pos.setY(i, heightFn(pos.getX(i), pos.getZ(i)));
+  }
+  geo.computeVertexNormals();
+  const mat = new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.92, flatShading: true });
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.receiveShadow = true;
+  return mesh;
+}
 
-// Stage 1: Pile foundations & footings at x = -6.5, +6.5
-[-6.5, 6.5].forEach(px => {
-  const footing = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.1, 4.4), mConcrete);
-  footing.position.set(px, -1.5, 0); grpRiver.add(footing); rParts.st1.push(footing);
-  [-1.0, 1.0].forEach(ox => [-1.4, 0, 1.4].forEach(oz => {
-    const pile = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 3.0, 10), mPile);
-    pile.position.set(px + ox, -3.2, oz); grpRiver.add(pile); rParts.st1.push(pile);
-  }));
-});
+// Helper: Detailed Road Deck with lane markings, concrete barrier, steel railings, street lamps
+function buildDeckAssembly(length, yTop, width, parent, arr) {
+  // Asphalt slab
+  const slab = new THREE.Mesh(new THREE.BoxGeometry(length, 0.32, width), mConc);
+  slab.position.set(0, yTop - 0.16, 0); slab.castShadow = true; slab.receiveShadow = true;
+  parent.add(slab); arr.push(slab);
+  const road = new THREE.Mesh(new THREE.BoxGeometry(length, 0.06, width - 0.7), mAsphalt);
+  road.position.set(0, yTop + 0.03, 0); road.receiveShadow = true;
+  parent.add(road); arr.push(road);
 
-// Stage 2: Abutments & Piers
-[-12.8, 12.8].forEach(ax => {
-  const abut = new THREE.Mesh(new THREE.BoxGeometry(1.6, 4.2, 4.4), mConcrete);
-  abut.position.set(ax, 2.2, 0); grpRiver.add(abut); rParts.st2.push(abut);
-});
-[-6.5, 6.5].forEach(px => {
-  const pier = new THREE.Mesh(new THREE.BoxGeometry(1.5, 5.4, 3.4), mConcrete);
-  pier.position.set(px, 1.7, 0); grpRiver.add(pier); rParts.st2.push(pier);
-  const cap = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.7, 4.2), mConcrete);
-  cap.position.set(px, 4.5, 0); grpRiver.add(cap); rParts.st2.push(cap);
-});
+  // Dashed center line & solid edge lines
+  [-width/2 + 0.45, width/2 - 0.45].forEach(z => {
+    const edge = new THREE.Mesh(new THREE.BoxGeometry(length - 0.4, 0.07, 0.08), mWhite);
+    edge.position.set(0, yTop + 0.04, z); parent.add(edge); arr.push(edge);
+  });
+  for (let x = -length/2 + 1.2; x < length/2 - 1.0; x += 2.2) {
+    const dash = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.07, 0.09), mYellow);
+    dash.position.set(x, yTop + 0.04, 0); parent.add(dash); arr.push(dash);
+  }
+  // Concrete parapets & steel guardrails
+  [-width/2 + 0.14, width/2 - 0.14].forEach(z => {
+    const curb = new THREE.Mesh(new THREE.BoxGeometry(length, 0.42, 0.22), mConc);
+    curb.position.set(0, yTop + 0.21, z); curb.castShadow = true; parent.add(curb); arr.push(curb);
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(length, 0.07, 0.07), mSteel);
+    rail.position.set(0, yTop + 0.68, z); parent.add(rail); arr.push(rail);
+  });
+  // Bridge light poles
+  for (let x = -length/2 + 3.5; x <= length/2 - 3.5; x += 7.0) {
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.07, 2.4, 8), mConcDk);
+    pole.position.set(x, yTop + 1.2, -width/2 + 0.15); parent.add(pole); arr.push(pole);
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 0.75), mConcDk);
+    arm.position.set(x, yTop + 2.38, -width/2 + 0.48); parent.add(arm); arr.push(arm);
+    const bulb = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.08, 0.18), new THREE.MeshBasicMaterial({ color: 0xfef08a }));
+    bulb.position.set(x, yTop + 2.32, -width/2 + 0.80); parent.add(bulb); arr.push(bulb);
+  }
+}
 
-// Stage 3: Balanced Cantilever (FCM) steel box girder segments
-[-6.5, 6.5].forEach(px => {
-  const fcm = new THREE.Mesh(new THREE.BoxGeometry(10.6, 1.15, 3.4), mSteel);
-  fcm.position.set(px, 5.45, 0); grpRiver.add(fcm); rParts.st3.push(fcm);
-});
-
-// Stage 4: Key closure segments + Deck + KL-510 Truck
-const keyMid = new THREE.Mesh(new THREE.BoxGeometry(2.6, 1.15, 3.4), mArch);
-keyMid.position.set(0, 5.45, 0); grpRiver.add(keyMid); rParts.st4.push(keyMid);
-[-12.3, 12.3].forEach(sx => {
-  const sideKey = new THREE.Mesh(new THREE.BoxGeometry(1.4, 1.15, 3.4), mArch);
-  sideKey.position.set(sx, 5.45, 0); grpRiver.add(sideKey); rParts.st4.push(sideKey);
-});
-const rDeck = new THREE.Mesh(new THREE.BoxGeometry(28.0, 0.35, 4.2), mDeck);
-rDeck.position.set(0, 6.2, 0); grpRiver.add(rDeck); rParts.st4.push(rDeck);
-
-function makeTruck() {
+// Helper: Detailed KL-510 Heavy Truck
+function buildKL510Truck() {
   const g = new THREE.Group();
-  const body = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.1, 1.4), mTruck);
-  body.position.set(0, 0.85, 0); g.add(body);
-  const cab = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.9, 1.35), new THREE.MeshStandardMaterial({ color: 0xfacc15 }));
-  cab.position.set(1.9, 0.75, 0); g.add(cab);
-  [-1.1, 0.6, 1.8].forEach(wx => [-0.7, 0.7].forEach(wz => {
-    const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.25, 12), new THREE.MeshStandardMaterial({ color: 0x0f172a }));
-    wh.rotation.x = Math.PI/2; wh.position.set(wx, 0.32, wz); g.add(wh);
+  const cargo = new THREE.Mesh(new THREE.BoxGeometry(3.4, 1.15, 1.35), mOrange);
+  cargo.position.set(-0.3, 1.05, 0); cargo.castShadow = true; g.add(cargo);
+  const cab = new THREE.Mesh(new THREE.BoxGeometry(1.05, 0.95, 1.32), mYellow);
+  cab.position.set(1.95, 0.92, 0); cab.castShadow = true; g.add(cab);
+  const glass = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.42, 1.15), new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.1, metalness: 0.9 }));
+  glass.position.set(2.44, 1.08, 0); g.add(glass);
+  const chassis = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.22, 1.2), mBearing);
+  chassis.position.set(0.25, 0.42, 0); g.add(chassis);
+  [-1.5, -0.6, 1.85].forEach(wx => [-0.68, 0.68].forEach(wz => {
+    const w = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.24, 14), mBearing);
+    w.rotation.x = Math.PI/2; w.position.set(wx, 0.32, wz); g.add(w);
   }));
   return g;
 }
-rParts.truck = makeTruck();
-rParts.truck.position.set(-10, 6.4, 0);
-grpRiver.add(rParts.truck); rParts.st4.push(rParts.truck);
 
-// ==================== SCENARIO B: DEEP VALLEY 3-HINGE ARCH BRIDGE ====================
-const vParts = { st1: [], st2: [], st3: [], st4: [], truck: null };
-// Steep V-valley cliffs
-const leftCliff = new THREE.Mesh(new THREE.BoxGeometry(14, 14, 18), mRock);
-leftCliff.position.set(-17.5, 2.2, 0); leftCliff.rotation.z = -0.28; grpValley.add(leftCliff);
-const rightCliff = new THREE.Mesh(new THREE.BoxGeometry(14, 14, 18), mRock);
-rightCliff.position.set(17.5, 2.2, 0); rightCliff.rotation.z = 0.28; grpValley.add(rightCliff);
-const valleyWater = new THREE.Mesh(new THREE.BoxGeometry(20, 1.2, 18), mWater);
-valleyWater.position.set(0, -4.6, 0); grpValley.add(valleyWater);
+// ==============================================================================
+// SCENARIO A: RIVER HAUNCHED FCM STEEL BOX-GIRDER BRIDGE
+// ==============================================================================
+const rParts = { st1: [], st2: [], st3: [], st4: [], tempCoff: [], tempFT: [], truck: null };
 
-// Stage 1: Rock Thrust Blocks (Skewbacks) at x = -11, +11, y = 0.5
-[-11.2, 11.2].forEach(ax => {
-  const tb = new THREE.Mesh(new THREE.BoxGeometry(2.6, 2.4, 4.6), mConcrete);
-  tb.position.set(ax, 0.5, 0); grpValley.add(tb); vParts.st1.push(tb);
-});
-
-// Helper to place 3D bar between two points
-function addBar(parent, p1, p2, r, mat, arr) {
-  const d = new THREE.Vector3().subVectors(p2, p1);
-  const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, d.length(), 10), mat);
-  m.position.copy(p1).addScaledVector(d, 0.5);
-  m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), d.clone().normalize());
-  parent.add(m); arr.push(m);
-}
-// Parabolic arch y(x) = 6.2 - 5.5*(x/11)^2 (span 22 units = 140m)
-function archY(x) { return 6.2 - 5.5 * (x/11.0)*(x/11.0); }
-
-// Stage 2: Left & Right cantilever arch ribs + temporary tieback cables
-[-1.5, 1.5].forEach(z => {
-  for (let i = 0; i < 8; i++) {
-    const x1 = -11 + i*1.15, x2 = -11 + (i+1)*1.15;
-    addBar(grpValley, new THREE.Vector3(x1, archY(x1), z), new THREE.Vector3(x2, archY(x2), z), 0.34, mArch, vParts.st2);
-    const rx1 = 11 - i*1.15, rx2 = 11 - (i+1)*1.15;
-    addBar(grpValley, new THREE.Vector3(rx1, archY(rx1), z), new THREE.Vector3(rx2, archY(rx2), z), 0.34, mArch, vParts.st2);
+// Sculpted river banks & riverbed
+const riverTerrain = makeTerrain(68, 34, 48, 22, (x, z) => {
+  const ax = Math.abs(x);
+  if (ax < 11.5) return -2.8 + 0.18 * Math.sin(x * 0.6) * Math.cos(z * 0.4);
+  if (ax < 17.5) {
+    const t = (ax - 11.5) / 6.0;
+    return -2.8 + 8.6 * (t * t * (3 - 2 * t)) + 0.35 * Math.sin(z * 0.35);
   }
-  // Temporary backstay cables
-  addBar(grpValley, new THREE.Vector3(-13.5, 8.2, z), new THREE.Vector3(-4.0, archY(-4.0), z), 0.08, mCable, vParts.st2);
-  addBar(grpValley, new THREE.Vector3( 13.5, 8.2, z), new THREE.Vector3( 4.0, archY( 4.0), z), 0.08, mCable, vParts.st2);
-});
+  return 5.8 + 0.6 * Math.sin(x * 0.2) * Math.cos(z * 0.25);
+}, 0x243b2e);
+grpRiver.add(riverTerrain);
 
-// Stage 3: Crown Key closure & 3-Hinge Pin
-[-1.5, 1.5].forEach(z => {
-  addBar(grpValley, new THREE.Vector3(-1.8, archY(-1.8), z), new THREE.Vector3(0, archY(0), z), 0.36, mSteel, vParts.st3);
-  addBar(grpValley, new THREE.Vector3( 1.8, archY( 1.8), z), new THREE.Vector3(0, archY(0), z), 0.36, mSteel, vParts.st3);
-  const hinge = new THREE.Mesh(new THREE.SphereGeometry(0.48, 16, 16), new THREE.MeshStandardMaterial({ color: 0xfacc15 }));
-  hinge.position.set(0, archY(0), z); grpValley.add(hinge); vParts.st3.push(hinge);
-});
+const riverWater = new THREE.Mesh(new THREE.PlaneGeometry(34, 34, 24, 24), mWater);
+riverWater.rotation.x = -Math.PI / 2;
+riverWater.position.set(0, -0.35, 0);
+grpRiver.add(riverWater);
 
-// Stage 4: Spandrel columns + Deck + Truck
-[-9, -6.5, -4, 4, 6.5, 9].forEach(x => {
-  [-1.5, 1.5].forEach(z => {
-    addBar(grpValley, new THREE.Vector3(x, archY(x), z), new THREE.Vector3(x, 7.2, z), 0.18, mConcrete, vParts.st4);
+// Stage 1: Sheet-pile Cofferdam + Steel Pipe Piles + Concrete Pile Cap
+[-6.5, 6.5].forEach(px => {
+  // Footing cap
+  const cap = new THREE.Mesh(new THREE.BoxGeometry(3.4, 1.0, 4.8), mConcDk);
+  cap.position.set(px, -1.6, 0); cap.castShadow = true; grpRiver.add(cap); rParts.st1.push(cap);
+  // 9 steel pipe piles driven deep into riverbed
+  [-1.1, 0, 1.1].forEach(ox => [-1.6, 0, 1.6].forEach(oz => {
+    const pile = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 3.2, 10), mSteel);
+    pile.position.set(px + ox, -3.4, oz); grpRiver.add(pile); rParts.st1.push(pile);
+  }));
+  // Temporary sheet-pile cofferdam walls (visible in Stage 1-2, removed in Stage 3-4)
+  [[0, 2.85, 4.4, 0.18], [0, -2.85, 4.4, 0.18], [2.2, 0, 0.18, 5.7], [-2.2, 0, 0.18, 5.7]].forEach(([ox, oz, w, d]) => {
+    const wall = new THREE.Mesh(new THREE.BoxGeometry(w, 2.5, d), mCoff);
+    wall.position.set(px + ox, -0.7, oz); grpRiver.add(wall); rParts.st1.push(wall); rParts.tempCoff.push(wall);
   });
 });
-const vDeck = new THREE.Mesh(new THREE.BoxGeometry(28.0, 0.45, 4.4), mDeck);
-vDeck.position.set(0, 7.35, 0); grpValley.add(vDeck); vParts.st4.push(vDeck);
-vParts.truck = makeTruck();
-vParts.truck.position.set(-10, 7.6, 0);
+
+// Stage 2: Abutments + Flared Hammerhead Concrete Piers + Elastomeric Bearings
+[-13.8, 13.8].forEach(ax => {
+  const ab = new THREE.Mesh(new THREE.BoxGeometry(2.2, 5.2, 5.0), mConc);
+  ab.position.set(ax, 3.2, 0); ab.castShadow = true; grpRiver.add(ab); rParts.st2.push(ab);
+});
+[-6.5, 6.5].forEach(px => {
+  // Twin sculpted pier shafts
+  [-1.2, 1.2].forEach(oz => {
+    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.72, 5.2, 16), mConc);
+    shaft.position.set(px, 1.5, oz); shaft.castShadow = true; grpRiver.add(shaft); rParts.st2.push(shaft);
+  });
+  // Hammerhead pier cap (trapezoidal flared cross-beam)
+  const capBeam = new THREE.Mesh(new THREE.BoxGeometry(1.85, 0.85, 4.6), mConc);
+  capBeam.position.set(px, 4.4, 0); capBeam.castShadow = true; grpRiver.add(capBeam); rParts.st2.push(capBeam);
+  // Bearings
+  [-1.3, 1.3].forEach(oz => {
+    const brg = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.22, 0.65), mBearing);
+    brg.position.set(px, 4.92, oz); grpRiver.add(brg); rParts.st2.push(brg);
+  });
+});
+
+// Stage 3: True Parabolic Haunched FCM Steel Box Girder Segments + Form Travelers!
+function makeHaunchedSegment(xCenter, segLen, depthLeft, depthRight, zWidth, yTop, mat) {
+  const shape = new THREE.Shape();
+  const hl = segLen / 2;
+  shape.moveTo(-hl, 0);
+  shape.lineTo(hl, 0);
+  shape.lineTo(hl, -depthRight);
+  shape.lineTo(-hl, -depthLeft);
+  shape.closePath();
+  const geo = new THREE.ExtrudeGeometry(shape, { depth: zWidth, bevelEnabled: false });
+  geo.translate(0, 0, -zWidth / 2);
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.position.set(xCenter, yTop, 0);
+  mesh.castShadow = true; mesh.receiveShadow = true;
+  return mesh;
+}
+function fcmDepth(distFromPier) {
+  // Parabolic haunch: 1.55m deep over pier -> 0.72m at midspan (dist=6.5)
+  const t = Math.min(1, Math.abs(distFromPier) / 6.5);
+  return 0.72 + 0.83 * Math.pow(1 - t, 2);
+}
+
+[-6.5, 6.5].forEach(px => {
+  // Build 6 symmetric haunched segments on each side of pier (x = px - 5.4 to px + 5.4)
+  const segW = 1.08;
+  for (let k = -5; k <= 4; k++) {
+    const x1 = k * segW, x2 = (k + 1) * segW;
+    const seg = makeHaunchedSegment(px + (x1+x2)/2, segW - 0.03, fcmDepth(x1), fcmDepth(x2), 3.2, 6.55, mSteel);
+    grpRiver.add(seg); rParts.st3.push(seg);
+  }
+  // Yellow Form Traveler (이동식 작업차) frames at both cantilever tips during Stage 3!
+  [-5.3, 5.3].forEach(ox => {
+    const ft = new THREE.Group();
+    const frame = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.3, 3.6), mYellow);
+    frame.position.set(0, 0.75, 0); ft.add(frame);
+    const trussL = makeBar(new THREE.Vector3(-0.5, 0.1, 1.7), new THREE.Vector3(0.5, 1.4, 1.7), 0.07, mOrange);
+    const trussR = makeBar(new THREE.Vector3(-0.5, 0.1, -1.7), new THREE.Vector3(0.5, 1.4, -1.7), 0.07, mOrange);
+    ft.add(trussL, trussR);
+    ft.position.set(px + ox, 6.55, 0);
+    grpRiver.add(ft); rParts.st3.push(ft); rParts.tempFT.push(ft);
+  });
+});
+
+// Stage 4: Key Closure Segments + Full Detailed Road Deck + KL-510 Truck
+const midKey = makeHaunchedSegment(0, 2.25, fcmDepth(5.4), fcmDepth(5.4), 3.2, 6.55, mArch);
+grpRiver.add(midKey); rParts.st4.push(midKey);
+[-12.85, 12.85].forEach(kx => {
+  const sk = makeHaunchedSegment(kx, 1.95, 0.75, 0.75, 3.2, 6.55, mArch);
+  grpRiver.add(sk); rParts.st4.push(sk);
+});
+buildDeckAssembly(30.0, 6.87, 4.6, grpRiver, rParts.st4);
+rParts.truck = buildKL510Truck();
+rParts.truck.position.set(-11, 6.92, 0.9);
+grpRiver.add(rParts.truck); rParts.st4.push(rParts.truck);
+
+// ==============================================================================
+// SCENARIO B: DEEP VALLEY 3-HINGE TWIN-RIB STEEL ARCH BRIDGE
+// ==============================================================================
+const vParts = { st1: [], st2: [], st3: [], st4: [], tempStay: [], truck: null };
+
+// Sculpted deep V-canyon mountain terrain
+const valleyTerrain = makeTerrain(70, 36, 52, 24, (x, z) => {
+  const ax = Math.abs(x);
+  if (ax < 3.5) return -5.6;
+  if (ax < 18.0) {
+    const t = (ax - 3.5) / 14.5;
+    return -5.6 + 13.8 * Math.pow(t, 1.35) + 0.55 * Math.sin(z * 0.35 + x * 0.25);
+  }
+  return 8.2 + 0.8 * Math.cos(z * 0.22);
+}, 0x2c3a35);
+grpValley.add(valleyTerrain);
+
+const canyonRiver = new THREE.Mesh(new THREE.PlaneGeometry(12, 36), mWater);
+canyonRiver.rotation.x = -Math.PI / 2;
+canyonRiver.position.set(0, -5.0, 0);
+grpValley.add(canyonRiver);
+
+// Parabolic arch: span 24 units (x = -12..+12), springline y = 0.4, crown y = 7.2
+function archY(x) { return 7.2 - 6.8 * (x / 12.0) * (x / 12.0); }
+
+// Stage 1: Sloped Rock Thrust Skewbacks embedded in cliffs
+[-12.2, 12.2].forEach(ax => {
+  const sb = new THREE.Mesh(new THREE.BoxGeometry(2.8, 2.6, 5.2), mConc);
+  sb.position.set(ax, 0.2, 0); sb.castShadow = true; grpValley.add(sb); vParts.st1.push(sb);
+  const ab = new THREE.Mesh(new THREE.BoxGeometry(2.4, 3.6, 5.0), mConc);
+  ab.position.set(ax * 1.18, 6.7, 0); ab.castShadow = true; grpValley.add(ab); vParts.st1.push(ab);
+});
+
+// Stage 2: Twin Parabolic Arch Ribs + K-Bracing + Temporary Cable-Stay Erection Towers
+const nSeg = 10;
+for (let side of [-1, 1]) {
+  for (let i = 0; i < nSeg - 1; i++) {
+    const x1 = side * (12.0 - i * 1.12);
+    const x2 = side * (12.0 - (i + 1) * 1.12);
+    const y1 = archY(x1), y2 = archY(x2);
+    [-1.65, 1.65].forEach(z => {
+      const rib = makeBar(new THREE.Vector3(x1, y1, z), new THREE.Vector3(x2, y2, z), 0.34, mArch);
+      grpValley.add(rib); vParts.st2.push(rib);
+    });
+    // Cross-strut & X-bracing between twin ribs
+    const strut = makeBar(new THREE.Vector3(x2, y2, -1.65), new THREE.Vector3(x2, y2, 1.65), 0.12, mSteel);
+    grpValley.add(strut); vParts.st2.push(strut);
+    if (i % 2 === 0) {
+      const xb = makeBar(new THREE.Vector3(x1, y1, -1.65), new THREE.Vector3(x2, y2, 1.65), 0.08, mSteel);
+      grpValley.add(xb); vParts.st2.push(xb);
+    }
+  }
+  // Temporary Erection Tower + Fan Stay Cables (removed after Stage 3 closure!)
+  const tx = side * 13.8;
+  [-1.65, 1.65].forEach(z => {
+    const tower = makeBar(new THREE.Vector3(tx, 8.2, z), new THREE.Vector3(tx, 14.5, z), 0.22, mYellow);
+    grpValley.add(tower); vParts.st2.push(tower); vParts.tempStay.push(tower);
+    [4.5, 7.5, 9.5].forEach(axDist => {
+      const targetX = side * axDist;
+      const c1 = makeBar(new THREE.Vector3(tx, 14.2, z), new THREE.Vector3(targetX, archY(targetX), z), 0.05, mYellow);
+      grpValley.add(c1); vParts.st2.push(c1); vParts.tempStay.push(c1);
+    });
+    const backstay = makeBar(new THREE.Vector3(tx, 14.2, z), new THREE.Vector3(side * 20.5, 8.2, z), 0.07, mYellow);
+    grpValley.add(backstay); vParts.st2.push(backstay); vParts.tempStay.push(backstay);
+  });
+}
+
+// Stage 3: Crown Closure Segments & Golden 3-Hinge Pin Assembly
+[-1.65, 1.65].forEach(z => {
+  const cL = makeBar(new THREE.Vector3(-1.92, archY(-1.92), z), new THREE.Vector3(0, archY(0), z), 0.36, mSteel);
+  const cR = makeBar(new THREE.Vector3( 1.92, archY( 1.92), z), new THREE.Vector3(0, archY(0), z), 0.36, mSteel);
+  const pinCyl = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 0.85, 16), mYellow);
+  pinCyl.rotation.x = Math.PI / 2; pinCyl.position.set(0, archY(0), z);
+  grpValley.add(cL, cR, pinCyl); vParts.st3.push(cL, cR, pinCyl);
+});
+const crownStrut = makeBar(new THREE.Vector3(0, archY(0), -1.65), new THREE.Vector3(0, archY(0), 1.65), 0.16, mYellow);
+grpValley.add(crownStrut); vParts.st3.push(crownStrut);
+
+// Stage 4: Twin Spandrel Columns + Cross-Beams + Detailed Road Deck + KL-510 Truck
+[-10.2, -7.8, -5.4, -3.0, 3.0, 5.4, 7.8, 10.2].forEach(x => {
+  [-1.65, 1.65].forEach(z => {
+    const col = makeBar(new THREE.Vector3(x, archY(x), z), new THREE.Vector3(x, 8.2, z), 0.17, mSteel);
+    grpValley.add(col); vParts.st4.push(col);
+  });
+  const xbeam = makeBar(new THREE.Vector3(x, 8.05, -1.65), new THREE.Vector3(x, 8.05, 1.65), 0.13, mSteel);
+  grpValley.add(xbeam); vParts.st4.push(xbeam);
+});
+buildDeckAssembly(31.0, 8.52, 4.6, grpValley, vParts.st4);
+vParts.truck = buildKL510Truck();
+vParts.truck.position.set(-11, 8.56, 0.9);
 grpValley.add(vParts.truck); vParts.st4.push(vParts.truck);
 
-// ==================== STAGE & SCENARIO CONTROL ====================
+// ==================== LIVE STAGE BMD MINI-CHART ====================
+function drawMiniBmd(sc, st, tx) {
+  const cv = document.getElementById('bmdCv'); if (!cv) return;
+  const ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+  ctx.clearRect(0, 0, W, H);
+  const y0 = H * 0.52;
+  ctx.strokeStyle = 'rgba(148,163,184,0.45)'; ctx.lineWidth = 1.2;
+  ctx.beginPath(); ctx.moveTo(16, y0); ctx.lineTo(W-16, y0); ctx.stroke();
+
+  const tag = document.getElementById('bmdTag');
+  if (st <= 2) {
+    tag.textContent = st === 1 ? '기초 시공 중' : '하부공 시공 중';
+    ctx.fillStyle = '#94A3B8'; ctx.font = '700 12px Pretendard, sans-serif';
+    ctx.fillText(st === 1 ? '상부 하중 없음 (기초 지지력·세굴 검토)' : '교각·아치 가설 중 (임시 캔틸레버 거동)', 26, y0 - 14);
+    return;
+  }
+  if (sc === 1 && st === 3) {
+    tag.textContent = '정정 캔틸레버 (부모멘트 지배!)';
+    // Parabolic hogging (-M UP) over both piers x=95, x=225
+    [95, 225].forEach(px => {
+      ctx.beginPath(); ctx.moveTo(px - 52, y0);
+      for (let i = -20; i <= 20; i++) {
+        const s = Math.abs(i)/20, M = -36 * Math.pow(1 - s, 2);
+        ctx.lineTo(px + i*2.6, y0 + M);
+      }
+      ctx.lineTo(px + 52, y0); ctx.closePath();
+      ctx.fillStyle = 'rgba(248,113,113,0.34)'; ctx.fill();
+      ctx.strokeStyle = '#F87171'; ctx.lineWidth = 2.2; ctx.stroke();
+    });
+    ctx.fillStyle = '#F87171'; ctx.font = '800 11.5px Pretendard, sans-serif';
+    ctx.fillText('M⁻ = −wL²/2 (교각 상단 최대 부모멘트)', 52, 16);
+  } else if (sc === 1 && st === 4) {
+    tag.textContent = '3경간 연속교 + KL-510';
+    const truckNorm = (tx + 12) / 24; // 0..1
+    const txPx = 20 + truckNorm * (W - 40);
+    ctx.beginPath(); ctx.moveTo(20, y0);
+    for (let x = 20; x <= W - 20; x += 4) {
+      const u = (x - 20) / (W - 40);
+      // Base continuous BMD + live truck bump
+      let M = 18 * Math.sin(u * Math.PI * 3) - 10 * Math.pow(Math.cos(u * Math.PI * 3), 2);
+      const dist = Math.abs(x - txPx);
+      M += Math.max(0, 22 - dist * 0.45);
+      ctx.lineTo(x, y0 + M);
+    }
+    ctx.lineTo(W - 20, y0); ctx.closePath();
+    ctx.fillStyle = 'rgba(249,115,22,0.28)'; ctx.fill();
+    ctx.strokeStyle = '#F97316'; ctx.lineWidth = 2.2; ctx.stroke();
+    ctx.fillStyle = '#FACC15'; ctx.beginPath(); ctx.arc(txPx, y0 - 12, 4, 0, Math.PI*2); ctx.fill();
+  } else if (sc === 2 && st === 3) {
+    tag.textContent = '3힌지 아치 (M ≈ 0 순수압축!)';
+    ctx.strokeStyle = '#4ADE80'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(20, y0); ctx.lineTo(W-20, y0); ctx.stroke();
+    ctx.fillStyle = '#4ADE80'; ctx.font = '800 11.5px Pretendard, sans-serif';
+    ctx.fillText('포물선 아치 + 등분포자중 ⇒ M(x) ≈ 0 (H 상쇄!)', 24, y0 - 14);
+  } else {
+    tag.textContent = '3힌지 아치 + KL-510 편재활하중';
+    const truckNorm = (tx + 12) / 24;
+    const txPx = 20 + truckNorm * (W - 40);
+    ctx.beginPath(); ctx.moveTo(20, y0);
+    for (let x = 20; x <= W - 20; x += 4) {
+      const dist = x - txPx;
+      const M = Math.exp(-(dist*dist)/900) * 26 - Math.exp(-((x - (W - txPx))**2)/1400) * 16;
+      ctx.lineTo(x, y0 + M);
+    }
+    ctx.lineTo(W - 20, y0); ctx.closePath();
+    ctx.fillStyle = 'rgba(56,189,248,0.28)'; ctx.fill();
+    ctx.strokeStyle = '#38BDF8'; ctx.lineWidth = 2.2; ctx.stroke();
+  }
+}
+
+// ==================== STATE & ANIMATION ====================
 let scenario = 1, stage = 1, autoPlay = false, autoTimer = 0, truckX = -11;
 
 const INFO = {
   1: {
     kicker: 'SCENARIO A · RIVER CROSSING (L = 120 m, 수심 6 m)',
-    title: '하천 횡단교: 기초→교각→FCM 가설',
-    desc: '하천 폭 120m, 수심 6m 조건에서 수중 말뚝기초부터 밸런스드 캔틸레버(FCM) 상부 가설 및 KL-510 통행까지 4단계로 조립합니다.',
-    labels: ['가물막이 & 말뚝기초 시공', '양안 교대 & 수중 교각 시공', '상부 캔틸레버(FCM) 가설', '중앙 폐합 & KL-510 주행 완공'],
+    title: '하천 횡단교: 변단면 FCM 가설',
+    desc: '강널말뚝 가물막이·말뚝기초 → 확폭 교각·받침 → 이동식 작업차(Form Traveler) 변단면 캔틸레버 가설 → 중앙 폐합 & KL-510 주행',
+    labels: ['강널말뚝 가물막이 & 말뚝기초', '양안 교대 · 확폭 교각 · 받침', '변단면 FCM 가설 (이동식 작업차)', '중앙 폐합 · 방호벽 · KL-510 주행'],
     stages: [
-      ['STAGE 1 / 4 · FOUNDATION', '1단계: 수중 강관말뚝 & 확대기초 시공',
-       '• 지반 반력 검토 & 세굴(Scour) 방지 말뚝 근입<br>• 구조계: 아직 상부 하중 없음 (자중·수압 지지)',
-       '하천 세굴심도를 고려한 말뚝 길이 결정 및 교각 1기당 수직하중(V) 추정'],
-      ['STAGE 2 / 4 · SUBSTRUCTURE', '2단계: 양안 교대 & 수중 교각(Pier) 시공',
-       '• 교각 높이 h = 14m, 세장비(KL/r) 좌굴 검토<br>• 횡하중(유수압·지진력)에 대한 캔틸레버 거동',
+      ['STAGE 1 / 4 · COFFERDAM & PILES', '1단계: 강널말뚝 가물막이 & 수중 강관말뚝 기초',
+       '• 하천 물막이(Cofferdam) 설치 후 수중 말뚝 9본/교각 항타<br>• 세굴(Scour) 방지 근입 깊이 및 지반 지지력 검토',
+       '교각 1기당 상부 자중+활하중 반력(V)을 계산해 말뚝 본수 산정'],
+      ['STAGE 2 / 4 · PIERS & BEARINGS', '2단계: 양안 교대 · 확폭 교각 · 탄성받침 시공',
+       '• 쌍기둥 교각 + 확폭 코핑(Cap) + 탄성받침(Bearing) 설치<br>• 유수압·지진 횡하중 작용 시 캔틸레버 기둥 거동',
        'Ch.6 기둥 좌굴(K=2.0) 및 지진 시 교각 하단 고정단모멘트 계산'],
-      ['STAGE 3 / 4 · CANTILEVER ERECTION', '3단계: 밸런스드 캔틸레버(FCM) 좌우 대칭 가설',
-       '• 구조계: <span class="mech-val">정정 캔틸레버 (부정정 0차)</span><br>• ⚠️ 교각 상단 최대 부모멘트 <span class="mech-val">M⁻ = −wL²/2</span> 지배!<br>• 좌우 불균형 모멘트 제어 필수',
-       'Ch.2 캔틸레버 면적법으로 가설 중 교각 상단 최대 부모멘트 손계산'],
-      ['STAGE 4 / 4 · CLOSURE & SERVICE', '4단계: 중앙 Key 폐합(연속화) & KL-510 주행 완공',
-       '• 구조계: <span class="mech-val">3경간 부정정 연속교</span>로 전환!<br>• ✅ 활하중(KL-510) 주행 시 정모멘트·부모멘트 분산<br>• 처짐 대폭 감소 (L/800 이내 충족)',
-       'Ch.4 KL-510 이동하중 절대최대모멘트 & Ch.9 처짐(Colab) 최종 검증']
+      ['STAGE 3 / 4 · HAUNCHED FCM', '3단계: 이동식 작업차(Form Traveler) 변단면 FCM 가설',
+       '• 구조계: <span class="mech-val">정정 캔틸레버 (부정정 0차)</span><br>• ⚠️ 교각 위 깊은 변단면(1.55m)으로 최대 부모멘트 <span class="mech-val">M⁻ = −wL²/2</span> 저항!<br>• 가물막이 철거 완료',
+       'Ch.2 캔틸레버 면적법으로 가설 중 교각 상단 부모멘트 & 변단면 단면계수 검토'],
+      ['STAGE 4 / 4 · CLOSURE & KL-510', '4단계: 중앙 Key 폐합(연속화) · 방호벽 · KL-510 주행',
+       '• 이동식 작업차 철거 후 <span class="mech-val">3경간 부정정 연속교</span> 완성!<br>• ✅ KL-510 주행 시 정모멘트·부모멘트 분산 (좌측 하단 BMD 확인)',
+       'Ch.4 KL-510 이동하중 절대최대모멘트 & Ch.9 처짐(L/800) Colab 검증']
     ]
   },
   2: {
     kicker: 'SCENARIO B · DEEP VALLEY (L = 140 m, 깊이 50 m)',
     title: '깊은 계곡교: 3힌지 강아치교 가설',
-    desc: '중간 교각을 세울 수 없는 깊이 50m V자 협곡! 양안 암반 추력대와 캔틸레버 아치 가설, 중앙 3힌지 폐합 과정을 4단계로 시연합니다.',
-    labels: ['양안 암반 추력대(교대) 기초', '아치 리브 캔틸레버 가설(케이블 지지)', '중앙 크라운(Key) 폐합 → 3힌지 완성', '수직재·상판 가설 & 차량 주행 완공'],
+    desc: '중간 교각 불가 V자 협곡! 양안 암반 추력대 → 가설탑·케이블 지지 트윈 아치 리브 + K-브레이싱 → 크라운 3힌지 폐합 → 상판 완공',
+    labels: ['양안 암반 경사 추력대(교대)', '가설탑·케이블 지지 트윈 아치 가설', '중앙 크라운 3힌지 폐합 (가설탑 철거)', '수직재 · 상판 · KL-510 통행 완공'],
     stages: [
-      ['STAGE 1 / 4 · ROCK ANCHORAGE', '1단계: 양안 암반 경사 추력대(Thrust Block) 시공',
-       '• 아치의 거대한 수평추력 H를 암반으로 직접 전달<br>• 지반 지지력 및 활동(Sliding) 안전율 검토 필수',
-       '경간 L=140m, 솟음 h=25m 가정 시 예상 수평추력 H = wL²/(8h) 산정'],
-      ['STAGE 2 / 4 · ARCH CANTILEVER', '2단계: 임시 백스테이 케이블 지지 아치 공중 가설',
-       '• 구조계: <span class="mech-val">폐합 전 캔틸레버 + 임시 케이블 장력</span><br>• 아치가 닫히기 전까지는 압축보다 휨모멘트 지배!',
-       '가설 중 아치 리브 자중을 지탱하는 임시 케이블 장력 T 계산'],
-      ['STAGE 3 / 4 · CROWN KEY CLOSURE', '3단계: 중앙 크라운 힌지 폐합 (3힌지 아치 완성)',
-       '• 구조계: <span class="mech-val">정정 3힌지 포물선 아치</span> 완성!<br>• ✅ 수평추력 H가 휨모멘트를 상쇄 → 순수 압축 거동!<br>• 임시 케이블 철거 완료',
-       'Ch.5 3힌지 아치 수평추력 H 및 등분포하중 시 M(x)=0 증명'],
-      ['STAGE 4 / 4 · DECK & SERVICE', '4단계: 수직재·상판 가설 및 KL-510 통행 완공',
-       '• 편재 활하중(좌측 절반 재하) 시 최대 휨모멘트 발생<br>• 아치 리브 좌굴(Ch.6) 및 처짐(Ch.9) 최종 검토',
+      ['STAGE 1 / 4 · ROCK SKEWBACK', '1단계: 양안 암반 경사 추력대(Skewback) 시공',
+       '• 아치의 거대한 수평추력 H를 암반으로 직접 전달하는 경사 기초<br>• 암반 활동(Sliding) 및 전도 안전율 검토',
+       '경간 L=140m, 솟음 h=25m 가정 시 수평추력 H = wL²/(8h) 산정'],
+      ['STAGE 2 / 4 · CABLE-STAYED ARCH', '2단계: 임시 가설탑·케이블 지지 트윈 아치 + K-브레이싱',
+       '• 구조계: <span class="mech-val">폐합 전 캔틸레버 + 임시 백스테이 케이블</span><br>• 횡좌굴 방지를 위해 트윈 아치 리브 사이 K-브레이싱 동시 시공',
+       '가설 중 아치 자중을 지탱하는 임시 케이블 장력 T 및 앵커 반력 계산'],
+      ['STAGE 3 / 4 · 3-HINGE CLOSURE', '3단계: 중앙 크라운 핀 폐합 & 임시 가설탑 철거',
+       '• 구조계: <span class="mech-val">정정 3힌지 포물선 아치</span> 완성!<br>• ✅ 등분포 자중 시 수평추력 H가 휨모멘트를 상쇄(M ≈ 0 순수압축!)',
+       'Ch.5 3힌지 아치 수평추력 H 및 M(x)=0 증명 (임시 가설탑 철거 확인)'],
+      ['STAGE 4 / 4 · DECK & KL-510', '4단계: 수직재·도로 상판·방호벽 완공 & KL-510 통행',
+       '• KL-510 편재 활하중 통과 시 아치 리브에 교번 휨모멘트 발생<br>• 아치 리브 면내/면외 좌굴(Ch.6) 및 처짐(Ch.9) 최종 검증',
        'Ch.5 편재하중 아치 모멘트 & 처짐비(h/L) 최적화 Colab 코드 검증']
     ]
   }
 };
 
-function applyVisibility() {
-  const parts = scenario === 1 ? rParts : vParts;
-  parts.st1.forEach(m => m.visible = stage >= 1);
-  parts.st2.forEach(m => m.visible = stage >= 2);
-  parts.st3.forEach(m => m.visible = stage >= 3);
-  parts.st4.forEach(m => m.visible = stage >= 4);
+function applyStage() {
+  const p = scenario === 1 ? rParts : vParts;
+  p.st1.forEach(m => m.visible = stage >= 1);
+  p.st2.forEach(m => m.visible = stage >= 2);
+  p.st3.forEach(m => m.visible = stage >= 3);
+  p.st4.forEach(m => m.visible = stage >= 4);
+  // Hide temporary structures after their phase!
+  if (scenario === 1) {
+    rParts.tempCoff.forEach(m => m.visible = (stage === 1 || stage === 2));
+    rParts.tempFT.forEach(m => m.visible = (stage === 3));
+  } else {
+    vParts.tempStay.forEach(m => m.visible = (stage === 2));
+  }
 
   const info = INFO[scenario];
   document.getElementById('scKicker').textContent = info.kicker;
@@ -364,48 +630,52 @@ function applyVisibility() {
   document.getElementById('hudV').textContent = hv;
   document.getElementById('mechBody').innerHTML = mb;
   document.getElementById('missionBody').textContent = mis;
+  drawMiniBmd(scenario, stage, truckX);
 }
 
 window.setScenario = function(s) {
   scenario = s; stage = 1; autoPlay = false;
-  document.getElementById('autoBtn').textContent = '▶ 1→4단계 자동 가설 시연';
+  document.getElementById('autoBtn').textContent = '▶ 1→4단계 자동 시연';
   document.getElementById('sc1').classList.toggle('active', s === 1);
   document.getElementById('sc2').classList.toggle('active', s === 2);
   grpRiver.visible = (s === 1);
   grpValley.visible = (s === 2);
-  camera.position.set(s === 1 ? 22 : 24, s === 1 ? 13 : 14, 28);
-  applyVisibility();
+  window.resetCam();
+  applyStage();
 };
-
-window.setStage = function(st) {
-  stage = st; applyVisibility();
+window.resetCam = function() {
+  camera.position.set(scenario === 1 ? 24 : 26, scenario === 1 ? 13 : 14.5, 30);
+  controls.target.set(0, scenario === 1 ? 4.2 : 5.2, 0);
 };
-
+window.setStage = function(st) { stage = st; applyStage(); };
 window.toggleAuto = function() {
   autoPlay = !autoPlay; autoTimer = 0;
-  document.getElementById('autoBtn').textContent = autoPlay ? '⏸ 자동 시연 정지' : '▶ 1→4단계 자동 가설 시연';
-  if (autoPlay && stage === 4) { stage = 1; applyVisibility(); }
+  document.getElementById('autoBtn').textContent = autoPlay ? '⏸ 자동 시연 정지' : '▶ 1→4단계 자동 시연';
+  if (autoPlay && stage === 4) { stage = 1; applyStage(); }
 };
 
-applyVisibility();
+applyStage();
 
 let last = performance.now();
 function animate(now) {
   requestAnimationFrame(animate);
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  // Subtle water shimmer
+  riverWater.position.y = -0.35 + Math.sin(now * 0.0018) * 0.06;
   if (autoPlay) {
     autoTimer += dt;
-    if (autoTimer > 2.4) {
+    if (autoTimer > 2.8) {
       autoTimer = 0;
       stage = stage < 4 ? stage + 1 : 1;
-      applyVisibility();
+      applyStage();
     }
   }
   if (stage === 4) {
-    truckX += dt * 5.2;
-    if (truckX > 12) truckX = -12;
+    truckX += dt * 5.0;
+    if (truckX > 12.5) truckX = -12.5;
     if (scenario === 1) rParts.truck.position.x = truckX;
     else vParts.truck.position.x = truckX;
+    drawMiniBmd(scenario, stage, truckX);
   }
   controls.update();
   renderer.render(scene, camera);
