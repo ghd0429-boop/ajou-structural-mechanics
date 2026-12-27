@@ -280,7 +280,7 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
   <div class="cover-content">
     <div style="font-size:12px;font-weight:800;letter-spacing:0.18em;color:#FB923C;margin-bottom:12px;" class="rv d1">AJOU UNIVERSITY · STRUCTURAL MECHANICS · CHAPTER 10</div>
     <h1 class="cover-h1 rv d2">구조물의 처짐 — 에너지 방법</h1>
-    <p class="cover-desc rv d3">외적 일 = 내적 변형에너지! 트러스·보·라멘·온도변화·충격하중까지 단 하나의 통일 원리로 푸는 가상일법·Castigliano·Maxwell 실시간 실험실!</p>
+    <p class="cover-desc rv d3">외적 일 = 내적 변형에너지. 트러스·보·라멘·온도변화·충격하중까지 단 하나의 통일 원리로 푸는 가상일법·Castigliano·Maxwell 실시간 실험실.</p>
     <div class="cover-chips rv d3"><span class="cover-chip">01. 변형에너지 4종 (정식 LaTeX)</span><span class="cover-chip">02. 가상일 트러스+온도 시뮬레이터</span><span class="cover-chip">03. 충격하중 동적증폭 실험실</span><span class="cover-chip">04. 토목기사 5개년 CBT</span></div>
     <div class="cover-meta rv d4"><span>2026학년도 강의자료 · 1학기 정정구조물 최종 완결편</span><button class="pill-btn primary" onclick="goSlide(1)">강의 시작 →</button></div>
   </div>
@@ -296,7 +296,7 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
       <div class="photo-panel-body">
         <div style="font-size:11px;font-weight:800;letter-spacing:0.14em;color:#38BDF8;">TRUSS CAMBER · VIRTUAL WORK</div>
         <h3>장경간 강트러스 교량 캠버(Camber) 설계</h3>
-        <p>가상일법 δ = Σ(nNL/EA)로 자중 처짐을 미리 계산해 제작 시 반대 방향으로 들어 올려 개통 후 수평 선형 확보!</p>
+        <p>가상일법 δ = Σ(nNL/EA)로 자중 처짐을 미리 계산해 제작 시 반대 방향으로 들어 올려 개통 후 수평 선형 확보.</p>
         <span class="pill-btn">캠버 원리 &amp; 영상 →</span>
       </div>
     </article>
@@ -312,7 +312,7 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
   </div>
 </section>
 
-<section class="slide" data-title="핵심 공식 한눈에 보기 (LaTeX 변형에너지 4종)">
+<section class="slide" data-title="핵심 공식 체계적으로 보기 (LaTeX 변형에너지 4종)">
   <div class="s-eyebrow rv d1">FORMULA SHEET · STRAIN ENERGY</div>
   <h2 class="s-title rv d1">Chapter 10 핵심 공식: 탄성 변형에너지 4종 (정식 수식)</h2>
   <p class="s-sub rv d2">휨모멘트 · 축방향력 · 전단력 · 비틀림 4가지 변형에너지 공식 — 가상일법과 Castigliano 제2정리의 출발점입니다.</p>
@@ -321,8 +321,8 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
 
 <section class="slide" data-title="10.2 가상일법 트러스 + 온도변화 실시간 시뮬레이터">
   <div class="s-eyebrow rv d1">10.2 LIVE VIRTUAL WORK TRUSS &amp; THERMAL SIMULATOR</div>
-  <h2 class="s-title rv d1">가상일법 트러스 처짐 시뮬레이터 — 하중 P + 온도변화 ΔT 동시 계산!</h2>
-  <p class="s-sub rv d2">5부재 삼각트러스(N1~N5)에서 하중 P, 축강성 EA, 하현재 온도상승 ΔT를 조절하며 <b>δ<sub>D</sub> = Σ(nNL/EA) + Σ(nαΔTL)</b>를 실시간 확인하세요!</p>
+  <h2 class="s-title rv d1">가상일법 트러스 처짐 시뮬레이터 — 하중 P + 온도변화 ΔT 동시 계산</h2>
+  <p class="s-sub rv d2">5부재 삼각트러스(N1~N5)에서 하중 P, 축강성 EA, 하현재 온도상승 ΔT를 조절하며 <b>δ<sub>D</sub> = Σ(nNL/EA) + Σ(nαΔTL)</b>를 실시간 확인하세요.</p>
   <div class="sim-layout rv d3">
     <div class="sim-panel">
       <div class="slider-group"><label><span>D점 하향 하중 P</span><span id="vwPVal" style="color:var(--accent)">60 kN</span></label><input type="range" id="vwP" min="0" max="120" step="10" value="60" oninput="drawVwSim()"></div>
@@ -330,7 +330,7 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
       <div class="slider-group"><label><span>하현재 온도상승 ΔT</span><span id="vwTVal" style="color:var(--red)">0 °C</span></label><input type="range" id="vwT" min="-30" max="50" step="5" value="0" oninput="drawVwSim()"></div>
       <div style="font-size:12px;color:var(--fg-muted);line-height:1.55;border-top:1px solid var(--line);padding-top:8px;">
         • 기본값(P=60, EA=200,000, ΔT=0): Σ(nNL)=630 → <b>δ<sub>D</sub> = 3.15 mm ↓</b>!<br>
-        • 하현재가 뜨거워지면(ΔT&gt;0) 아래가 늘어나 중앙이 더 처집니다!
+        • 하현재가 뜨거워지면(ΔT&gt;0) 아래가 늘어나 중앙이 더 처집니다.
       </div>
     </div>
     <div class="sim-canvas-wrap">
@@ -347,14 +347,14 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
 <section class="slide" data-title="10.5 충격하중 동적증폭계수 & Maxwell 상반정리 실험실">
   <div class="s-eyebrow rv d1">10.5 LIVE IMPACT FACTOR SIMULATOR</div>
   <h2 class="s-title rv d1">충격하중(Impact Load): 높이 h=0 급재하만 해도 처짐이 왜 2배일까?</h2>
-  <p class="s-sub rv d2">낙하 높이 h를 조절하며 동적증폭계수 <b>n = 1 + √(1 + 2h / δ<sub>st</sub>)</b>에 따른 처짐·응력 폭증을 확인하세요! (정적처짐 δ<sub>st</sub> = 5 mm 기준)</p>
+  <p class="s-sub rv d2">낙하 높이 h를 조절하며 동적증폭계수 <b>n = 1 + √(1 + 2h / δ<sub>st</sub>)</b>에 따른 처짐·응력 폭증을 확인하세요. (정적처짐 δ<sub>st</sub> = 5 mm 기준)</p>
   <div class="sim-layout rv d3">
     <div class="sim-panel">
-      <div class="slider-group"><label><span>낙하 높이 h</span><span id="imHVal" style="color:var(--accent)">0 mm (급재하!)</span></label><input type="range" id="imH" min="0" max="100" step="5" value="0" oninput="drawImpSim()"></div>
+      <div class="slider-group"><label><span>낙하 높이 h</span><span id="imHVal" style="color:var(--accent)">0 mm (급재하)</span></label><input type="range" id="imH" min="0" max="100" step="5" value="0" oninput="drawImpSim()"></div>
       <div style="font-size:12.5px;color:var(--fg-muted);line-height:1.65;border-top:1px solid var(--line);padding-top:10px;">
         • <b>에너지 보존</b>: 위치에너지 W(h + δ<sub>dyn</sub>) = 변형에너지 ½k δ<sub>dyn</sub>²<br>
-        • <b>h = 0 (살짝 놓기만 해도)</b>: δ<sub>dyn</sub> = <b>2 × δ<sub>st</sub></b> (정적의 2배!)<br>
-        • 이것이 교량 설계에서 충격계수(IM)를 곱하는 물리적 이유!
+        • <b>h = 0 (살짝 놓기만 해도)</b>: δ<sub>dyn</sub> = <b>2 × δ<sub>st</sub></b> (정적의 2배)<br>
+        • 이것이 교량 설계에서 충격계수(IM)를 곱하는 물리적 이유.
       </div>
     </div>
     <div class="sim-canvas-wrap">
@@ -373,8 +373,8 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
   <h2 class="s-title rv d1">Maxwell 상반처짐(δ<sub>ij</sub> = δ<sub>ji</sub>) &amp; 2026 AI 위상최적화</h2>
   <p class="s-sub rv d2">변형에너지(Compliance) 최소화는 현대 AI 구조 위상최적화와 물리정보 신경망(Deep Energy Method)의 핵심 목적함수입니다.</p>
   <div class="grid-3 rv d3" style="flex:1;">
-    <div class="cell"><div class="cell-num">MAXWELL (1864)</div><h4>상반처짐 법칙 δ<sub>AB</sub> = δ<sub>BA</sub></h4><p style="margin-top:8px;line-height:1.7;">A점 단위하중에 의한 B점 처짐 = B점 단위하중에 의한 A점 처짐 → 11장 유연도 행렬 대칭성(f<sub>ij</sub>=f<sub>ji</sub>)의 물리적 증명!</p></div>
-    <div class="cell"><div class="cell-num">CASTIGLIANO 제2정리</div><h4>δ<sub>i</sub> = ∂U / ∂P<sub>i</sub></h4><p style="margin-top:8px;line-height:1.7;">전체 변형에너지 U를 힘 P<sub>i</sub>로 편미분하면 그 방향 변위가 튀어나온다 → 12장 최소일의 원리(∂U/∂X=0)로 직결!</p></div>
+    <div class="cell"><div class="cell-num">MAXWELL (1864)</div><h4>상반처짐 법칙 δ<sub>AB</sub> = δ<sub>BA</sub></h4><p style="margin-top:8px;line-height:1.7;">A점 단위하중에 의한 B점 처짐 = B점 단위하중에 의한 A점 처짐 → 11장 유연도 행렬 대칭성(f<sub>ij</sub>=f<sub>ji</sub>)의 물리적 증명.</p></div>
+    <div class="cell"><div class="cell-num">CASTIGLIANO 제2정리</div><h4>δ<sub>i</sub> = ∂U / ∂P<sub>i</sub></h4><p style="margin-top:8px;line-height:1.7;">전체 변형에너지 U를 힘 P<sub>i</sub>로 편미분하면 그 방향 변위가 튀어나온다 → 12장 최소일의 원리(∂U/∂X=0)로 직결.</p></div>
     <div class="cell"><div class="cell-num">2026 AI TREND</div><h4>위상최적화 &amp; Deep Energy</h4><p style="margin-top:8px;line-height:1.7;">변형에너지 U를 최소화하는 최적 구조 형상을 AI가 자동 탐색 — 강재·콘크리트 20~30% 절감.</p></div>
   </div>
 </section>
@@ -383,62 +383,62 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
 <section class="slide" data-title="10.2 보·라멘 단위하중법 도형곱셈표(Vereshchagin)">
   <div class="s-eyebrow rv d1">10.2 VISUAL INTEGRATION · VERESHCHAGIN RULE</div>
   <h2 class="s-title rv d1">적분 없이 보·라멘 처짐 10초 계산 — 도형 곱셈표(∫ m·M dx)</h2>
-  <p class="s-sub rv d2">M 도형(실제)과 m 도형(단위하중, 직선)의 적분은 <b>(M 도형 면적 A) × (M 도심 위치의 m 값)</b>으로 즉시 계산됩니다!</p>
+  <p class="s-sub rv d2">M 도형(실제)과 m 도형(단위하중, 직선)의 적분은 <b>(M 도형 면적 A) × (M 도심 위치의 m 값)</b>으로 즉시 계산됩니다.</p>
   <div class="grid-3 rv d3" style="flex:1;">
-    <div class="cell"><div class="cell-num">CASE 01 · 삼각형 × 삼각형(동방향)</div><h4>∫ m·M dx = ⅓ L·a·b</h4><p style="margin-top:10px;">예: 캔틸레버 끝단 집중하중 P<br>M=&minus;PL, m=&minus;L → <b>⅓ L(PL)(L)/EI = PL³/(3EI)</b> 즉시 도출!</p></div>
+    <div class="cell"><div class="cell-num">CASE 01 · 삼각형 × 삼각형(동방향)</div><h4>∫ m·M dx = ⅓ L·a·b</h4><p style="margin-top:10px;">예: 캔틸레버 끝단 집중하중 P<br>M=&minus;PL, m=&minus;L → <b>⅓ L(PL)(L)/EI = PL³/(3EI)</b> 즉시 도출.</p></div>
     <div class="cell"><div class="cell-num">CASE 02 · 2차 스팬드럴 × 삼각형</div><h4>∫ m·M dx = ¼ L·a·b</h4><p style="margin-top:10px;">예: 캔틸레버 전구간 등분포 w<br>M=&minus;wL²/2, m=&minus;L → <b>¼ L(wL²/2)(L)/EI = wL⁴/(8EI)</b>!</p></div>
-    <div class="cell"><div class="cell-num">CASE 03 · 2차 포물선 × 삼각형(대칭)</div><h4>∫ m·M dx = (5/12) L·a·b</h4><p style="margin-top:10px;">예: 단순보 전구간 등분포 중앙 처짐<br>M=wL²/8, m=L/4 → <b>5wL⁴/(384EI)</b> 5초 완성!</p></div>
+    <div class="cell"><div class="cell-num">CASE 03 · 2차 포물선 × 삼각형(대칭)</div><h4>∫ m·M dx = (5/12) L·a·b</h4><p style="margin-top:10px;">예: 단순보 전구간 등분포 중앙 처짐<br>M=wL²/8, m=L/4 → <b>5wL⁴/(384EI)</b> 5초 완성.</p></div>
   </div>
 </section>
 <section class="slide" data-title="10.3 Castigliano 제2정리 단계별 라멘 예제">
   <div class="s-eyebrow rv d1">10.3 WORKED EXAMPLE · CASTIGLIANO 2ND THEOREM</div>
   <h2 class="s-title rv d1">[예제] Castigliano 제2정리로 캔틸레버보 처짐·처짐각 동시 구하기</h2>
-  <p class="s-sub rv d2">하중이 없는 방향의 변위·회전각도 <b>가상하중(Q 또는 M<sub>0</sub>)을 넣었다가 편미분 후 0을 대입</b>하면 단번에 풀립니다!</p>
+  <p class="s-sub rv d2">하중이 없는 방향의 변위·회전각도 <b>가상하중(Q 또는 M<sub>0</sub>)을 넣었다가 편미분 후 0을 대입</b>하면 직접 풀립니다.</p>
   <div class="grid-3 rv d3" style="flex:1;">
-    <div class="cell"><div class="cell-num">STEP 1 · 가상 모멘트 M<sub>0</sub> 도입</div><h4>M(x) = &minus;Px &minus; M<sub>0</sub></h4><p style="margin-top:8px;">자유단 B의 회전각 θ<sub>B</sub>를 구하기 위해 B점에 가상 집중모멘트 M<sub>0</sub>를 임시 재하!</p></div>
-    <div class="cell"><div class="cell-num">STEP 2 · 적분 안 편미분!</div><h4>∂M / ∂M<sub>0</sub> = &minus;1</h4><p style="margin-top:8px;">θ<sub>B</sub> = ∫<sub>0</sub><sup>L</sup> (M/EI)(∂M/∂M<sub>0</sub>) dx.<br>이제 M<sub>0</sub> = 0 대입 → ∫<sub>0</sub><sup>L</sup> (&minus;Px)(&minus;1)/EI dx!</p></div>
-    <div class="cell"><div class="cell-num">STEP 3 · 최종 결과</div><h4>θ<sub>B</sub> = PL² / (2EI) ✓</h4><p style="margin-top:8px;">적분 전에 M<sub>0</sub> = 0 을 먼저 대입하므로 계산량이 1/3로 줄어듭니다!</p></div>
+    <div class="cell"><div class="cell-num">STEP 1 · 가상 모멘트 M<sub>0</sub> 도입</div><h4>M(x) = &minus;Px &minus; M<sub>0</sub></h4><p style="margin-top:8px;">자유단 B의 회전각 θ<sub>B</sub>를 구하기 위해 B점에 가상 집중모멘트 M<sub>0</sub>를 임시 재하.</p></div>
+    <div class="cell"><div class="cell-num">STEP 2 · 적분 안 편미분.</div><h4>∂M / ∂M<sub>0</sub> = &minus;1</h4><p style="margin-top:8px;">θ<sub>B</sub> = ∫<sub>0</sub><sup>L</sup> (M/EI)(∂M/∂M<sub>0</sub>) dx.<br>이제 M<sub>0</sub> = 0 대입 → ∫<sub>0</sub><sup>L</sup> (&minus;Px)(&minus;1)/EI dx!</p></div>
+    <div class="cell"><div class="cell-num">STEP 3 · 최종 결과</div><h4>θ<sub>B</sub> = PL² / (2EI) ✓</h4><p style="margin-top:8px;">적분 전에 M<sub>0</sub> = 0 을 먼저 대입하므로 계산량이 1/3로 줄어듭니다.</p></div>
   </div>
 </section>
 
 
-<section class="slide" data-title="구조기술사 필살기 ① — 에너지법 5단계 & Non-CAS 손계산">
+<section class="slide" data-title="구조기술사 핵심 해법 ① — 에너지법 5단계 & Non-CAS 손계산">
   <div class="s-eyebrow rv d1">PE MASTER STRATEGY 01 · NON-CAS HAND CALCULATION FIRST</div>
-  <h2 class="s-title rv d2">구조기술사 필살기 ①: 카스틸리아노 에너지법 5단계 (일반 계산기 기준)</h2>
-  <p class="s-sub rv d3">처짐(δ = ∂U/∂P)과 부정정력(∂U/∂X = 0)을 <strong>단 하나의 절차</strong>로 통합! CAS 없는 일반 공학용 계산기(Casio fx-570 등)로도 빠르고 정확하게 푸는 핵심 비법입니다.</p>
+  <h2 class="s-title rv d2">구조기술사 핵심 해법 ①: 카스틸리아노 에너지법 5단계 (일반 계산기 기준)</h2>
+  <p class="s-sub rv d3">처짐(δ = ∂U/∂P)과 부정정력(∂U/∂X = 0)을 <strong>단 하나의 절차</strong>로 통합. CAS 없는 일반 공학용 계산기(Casio fx-570 등)로도 빠르고 정확하게 푸는 핵심 해법입니다.</p>
   <div class="grid-3 rv d4" style="margin-bottom:14px;">
     <div class="cell">
       <div class="cell-num">STEP 1~2 · 정정화 & 문자화</div>
       <h4>여분력 X 설정 & 하중 Q 분리</h4>
-      <p>① 캔틸레버 등 가장 쉬운 정정 기본구조 선정<br>② 처짐 구할 점 하중은 <strong>반드시 문자(P, Q)</strong>로! 다른 항(M₀=PL)에 P가 이미 있으면 <strong>Q로 분리</strong> 후 미분 뒤 Q=P 대입</p>
+      <p>① 캔틸레버 등 가장 쉬운 정정 기본구조 선정<br>② 처짐 구할 점 하중은 <strong>반드시 문자(P, Q)</strong>로. 다른 항(M₀=PL)에 P가 이미 있으면 <strong>Q로 분리</strong> 후 미분 뒤 Q=P 대입</p>
     </div>
     <div class="cell" style="background:var(--accent-soft);">
-      <div class="cell-num">NON-CAS 필살기 · 미분 선행!</div>
+      <div class="cell-num">NON-CAS 핵심 해법 · 미분 선행.</div>
       <h4>적분 안으로 미분 넣기 (M² 전개 금지)</h4>
-      <p>일반 계산기에서는 M²을 전개하지 마세요!<br><strong>δ = ∑∫ M·(∂M/∂P) dx/EI</strong><br><strong>∂U/∂X = ∑∫ M·(∂M/∂X) dx/EI = 0</strong><br>다항식 곱셈 1줄로 손계산 시간이 절반으로 줄어듭니다.</p>
+      <p>일반 계산기에서는 M²을 전개하지 마세요.<br><strong>δ = ∑∫ M·(∂M/∂P) dx/EI</strong><br><strong>∂U/∂X = ∑∫ M·(∂M/∂X) dx/EI = 0</strong><br>다항식 곱셈 1줄로 손계산 시간이 절반으로 줄어듭니다.</p>
     </div>
     <div class="cell">
-      <div class="cell-num">SPECIAL · 1/2이 없는 항!</div>
+      <div class="cell-num">SPECIAL · 1/2이 없는 항.</div>
       <h4>온도 · 제작오차 · 지점변위</h4>
-      <p>• 축 온도: <strong>U_T = N·αΔT·L</strong> (1/2 없음!)<br>• 상하 온도차: <strong>U_T = ∫ M·(αΔT/h) dx</strong><br>• 제작오차: <strong>U_e = N·e</strong><br>• 지점침하/회전: <strong>Π = U − X·Δ_X</strong></p>
+      <p>• 축 온도: <strong>U_T = N·αΔT·L</strong> (1/2 없음)<br>• 상하 온도차: <strong>U_T = ∫ M·(αΔT/h) dx</strong><br>• 제작오차: <strong>U_e = N·e</strong><br>• 지점침하/회전: <strong>Π = U − X·Δ_X</strong></p>
     </div>
   </div>
   <div class="grid-2 rv d4">
     <div class="cell">
       <div class="cell-num">부호규약 & 단위 통일</div>
-      <p>보 <strong>아랫면 인장(+)</strong>, 라멘·아치 <strong>안쪽 인장(+)</strong>. 결과 음수 = 가정 방향의 반대! 단위 kN·m 통일 (MPa→kN/m² ×10³, mm⁴→m⁴ ×10⁻¹²).</p>
+      <p>보 <strong>아랫면 인장(+)</strong>, 라멘·아치 <strong>안쪽 인장(+)</strong>. 결과 음수 = 가정 방향의 반대. 단위 kN·m 통일 (MPa→kN/m² ×10³, mm⁴→m⁴ ×10⁻¹²).</p>
     </div>
     <div class="cell">
       <div class="cell-num">일반 계산기(Non-CAS) 검산 팁</div>
-      <p>구간별 적분 계수를 계산기 <strong>STO A, B, C</strong>에 저장하며 누적하세요. 최종 답은 평형조건(∑F=0, ∑M=0) 또는 변위일치법으로 반드시 교차 검산!</p>
+      <p>구간별 적분 계수를 계산기 <strong>STO A, B, C</strong>에 저장하며 누적하세요. 최종 답은 평형조건(∑F=0, ∑M=0) 또는 변위일치법으로 반드시 교차 검산.</p>
     </div>
   </div>
 </section>
 
-<section class="slide" data-title="구조기술사 필살기 ② — 건축구조기술사 90회 2-Track 풀이">
+<section class="slide" data-title="구조기술사 핵심 해법 ② — 건축구조기술사 90회 2-Track 풀이">
   <div class="s-eyebrow rv d1">PE MASTER STRATEGY 02 · WORKED EXAMPLE (건축구조기술사 90회)</div>
   <h2 class="s-title rv d2">[실전 예제] 변단면 부정정보 (EI / 2EI) — Non-CAS vs TI-Nspire CAS</h2>
-  <p class="s-sub rv d3">A 롤러–B 고정, C점에 연직하중 P와 모멘트 M₀=PL 작용! M₀에 P가 들어 있으므로 <strong>연직하중만 Q로 분리</strong>하는 것이 핵심입니다.</p>
+  <p class="s-sub rv d3">A 롤러–B 고정, C점에 연직하중 P와 모멘트 M₀=PL 작용. M₀에 P가 들어 있으므로 <strong>연직하중만 Q로 분리</strong>하는 것이 핵심입니다.</p>
   <div class="grid-2 rv d4" style="flex:1;">
     <div class="cell" style="display:flex;flex-direction:column;gap:10px;">
       <div class="cell-num">TRACK A · 현재 학생용 (일반 계산기 Non-CAS 손계산)</div>
@@ -455,7 +455,7 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
         M₂ = −(2P/9)(x+L) ⇒ <strong>δ_C = ∫ M₂(−x)dx/(2EI) = 5PL³ / (54EI) ↓</strong></p>
     </div>
     <div class="cell" style="display:flex;flex-direction:column;gap:10px;">
-      <div class="cell-num">TRACK B · 장래 CAS 계산기 득템 시 (TI-Nspire CX II CAS 6줄!)</div>
+      <div class="cell-num">TRACK B · 장래 CAS 계산기 득템 시 (TI-Nspire CX II CAS 6줄)</div>
       <div class="sto-box" style="font-size:14px;line-height:1.65;">
         r*x → m1<br>
         r*(x+l) - q*x - p*l → m2<br>
@@ -487,7 +487,7 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
         <table class="data-table" style="font-size:14.5px;">
           <thead><tr><th>기능</th><th>입력 예시</th><th>실전 용도</th></tr></thead>
           <tbody>
-            <tr><td><strong>저장 (sto →)</strong></td><td><code>r*x → m1</code></td><td>구간 모멘트·에너지 저장 (핵심!)</td></tr>
+            <tr><td><strong>저장 (sto →)</strong></td><td><code>r*x → m1</code></td><td>구간 모멘트·에너지 저장 (핵심)</td></tr>
             <tr><td><strong>적분 · 미분</strong></td><td><code>∫(m1²,x,0,l)</code>, <code>d(u,r)</code></td><td>변형에너지 & 카스틸리아노 미분</td></tr>
             <tr><td><strong>연립풀이</strong></td><td><code>solve(d(u,r)=0 and d(u,q)=0, r, q)</code></td><td>다차 부정정 ∂U/∂X=0 동시 해</td></tr>
             <tr><td><strong>대입 ( | )</strong></td><td><code>m2 | r=7p/9 and x=l</code></td><td>부정정력·좌표 대입해 단면력 산출</td></tr>
@@ -511,10 +511,10 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
         <strong>③</strong> 구간 경계·적분구간 확인 (경사재 <code>l/cosθ</code>, 아치 <code>R dθ</code>)<br>
         <strong>④</strong> 구간별 강성(EI, 2EI, EA)을 정확히 넣었는가?<br>
         <strong>⑤</strong> 스프링(<code>F²/2k</code>)·트러스·케이블 항 및 대칭 <code>×2</code> 누락 없는가?<br>
-        <strong>⑥</strong> <strong>온도·제작오차·지점변위 항에는 1/2이 없다!</strong> 부호 일치 확인<br>
+        <strong>⑥</strong> <strong>온도·제작오차·지점변위 항에는 1/2이 없다.</strong> 부호 일치 확인<br>
         <strong>⑦</strong> 단위 kN, m 통일 (MPa→kN/m² ×10³, mm⁴→m⁴ ×10⁻¹²)<br>
         <strong>⑧</strong> 결과 음수 = 가정 반대 방향 · BMD 인장측 작도 확인<br>
-        <strong>⑨</strong> 평형조건 또는 다른 해법(변위일치·처짐각·직접강성법) 교차 검산!
+        <strong>⑨</strong> 평형조건 또는 다른 해법(변위일치·처짐각·직접강성법) 교차 검산.
       </p>
     </div>
   </div>
@@ -565,7 +565,7 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
 <section class="slide" data-title="학생 과제 ①② & 2편(11장 부정정) 예고">
   <div class="s-eyebrow rv d1">MISSION BRIEF · HOMEWORK &amp; PART 2 BRIDGE</div>
   <h2 class="s-title rv d1">Chapter 10 학생 과제 &amp; 2편 부정정구조물(Ch.11) 예고</h2>
-  <p class="s-sub rv d2">1학기 정정구조물 해석의 완결! 이제 가상일법을 무기로 11장 변위일치의 방법으로 도약합니다.</p>
+  <p class="s-sub rv d2">1학기 정정구조물 해석의 완결. 이제 가상일법을 무기로 11장 변위일치의 방법으로 도약합니다.</p>
   <div class="grid-2 rv d3" style="flex:1;">
     <div class="cell" style="display:flex;flex-direction:column;justify-content:space-between;">
       <div><div class="cell-num">과제 ① · 교재 연습문제 (각 25점)</div><h4>가상일법 · Castigliano · 온도 처짐</h4>
@@ -587,27 +587,27 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
 <section class="slide" data-title="실전 문제모음 (예제 7.11·7.12·7.16) 제작오차 & 온도변화 가상일법">
   <div class="s-eyebrow rv d1">PROBLEM SET · FABRICATION ERROR &amp; THERMAL DEFLECTION</div>
   <h2 class="s-title rv d1">트러스 제작오차·온도변화 (예제 7.11·7.12) &amp; 라멘 상하 온도차 (예제 7.16)</h2>
-  <p class="s-sub rv d2">외력이 0이어도 제작오차(ΔL₀)와 온도구배(ΔT)만으로 구조물은 크게 처집니다! 가상일법 1줄 공식으로 완벽 해결합니다.</p>
+  <p class="s-sub rv d2">외력이 0이어도 제작오차(ΔL₀)와 온도구배(ΔT)만으로 구조물은 크게 처집니다. 가상일법 1줄 공식으로 체계적 해결합니다.</p>
   <div class="ref-grid-2 rv d3">
     <div class="ref-card">
       <span class="ref-badge rb-prob">📘 문제모음 예제 7.11~7.12 (p.10) · 트러스 제작오차 &amp; 온도</span>
       <h4>단위하중법 통합 공식: <code>1·Δ = Σ n·(NL/EA + α·ΔT·L + ΔL₀)</code></h4>
       <ul style="padding-left:18px;display:flex;flex-direction:column;gap:6px;">
-        <li><b>예제 7.11 (제작오차):</b> 특정 부재가 설계보다 <code>ΔL₀ = +50 mm</code> 길게 제작됨 → 그 부재의 가상단위하중 부재력 <code>n</code>만 구해 곱하면 즉시 처짐 산출! (<code>Δ = n · ΔL₀</code>)</li>
+        <li><b>예제 7.11 (제작오차):</b> 특정 부재가 설계보다 <code>ΔL₀ = +50 mm</code> 길게 제작됨 → 그 부재의 가상단위하중 부재력 <code>n</code>만 구해 곱하면 즉시 처짐 산출. (<code>Δ = n · ΔL₀</code>)</li>
         <li><b>예제 7.12 (온도변화):</b> 상현재만 여름철 햇빛으로 <code>ΔT = +20°C</code> 상승(<code>α = 1.2×10⁻⁵ /°C</code>) → <code>Δ = Σ n_i · α · ΔT · L_i</code></li>
       </ul>
       <div class="ref-ans">
-        <b>교수님 실전 핵심 팁:</b> 정정트러스에 온도·제작오차가 생겨도 <b>부재력(응력)은 0</b>이지만, <b>변위(처짐)는 발생</b>합니다! 반면 <b>부정정 트러스</b>에서는 구속 때문에 막대한 <b>온도응력</b>이 발생합니다!
+        <b>교수님 실전 핵심 팁:</b> 정정트러스에 온도·제작오차가 생겨도 <b>부재력(응력)은 0</b>이지만, <b>변위(처짐)는 발생</b>합니다. 반면 <b>부정정 트러스</b>에서는 구속 때문에 상당한 <b>온도응력</b>이 발생합니다.
       </div>
     </div>
     <div class="ref-card">
       <span class="ref-badge rb-prob">📘 문제모음 예제 7.16 (p.10) · 라멘 상하 온도차 ΔT_G = 10°C</span>
       <h4>보·라멘 단면 상·하부 온도구배(Thermal Gradient) 가상일법</h4>
-      <p>보의 깊이 <code>h</code>에서 윗면 온도 <code>T_top</code>, 아랫면 온도 <code>T_bot</code>의 차이 <code>ΔT_G = T_bot - T_top = 10°C</code>가 작용하면, 단면은 휨곡률 <code>κ_T = α·ΔT_G / h</code>로 휘어집니다!</p>
+      <p>보의 깊이 <code>h</code>에서 윗면 온도 <code>T_top</code>, 아랫면 온도 <code>T_bot</code>의 차이 <code>ΔT_G = T_bot - T_top = 10°C</code>가 작용하면, 단면은 휨곡률 <code>κ_T = α·ΔT_G / h</code>로 휘어집니다.</p>
       <div class="ref-ans" style="border-left-color:#F97316;background:rgba(249,115,22,0.12);">
         <b>온도구배 가상일 공식 (기술사·기사 심화):</b><br>
         <code>1 · Δ = ∫ m(x) · (α · ΔT_G / h) dx = (α · ΔT_G / h) · (가상모멘트도 면적)</code><br>
-        • 아랫면이 더 뜨거우면(<code>T_bot &gt; T_top</code>) 아래가 늘어나 <b>정(+)모멘트와 같은 방향</b>으로 처집니다!
+        • 아랫면이 더 뜨거우면(<code>T_bot &gt; T_top</code>) 아래가 늘어나 <b>정(+)모멘트와 같은 방향</b>으로 처집니다.
       </div>
     </div>
   </div>

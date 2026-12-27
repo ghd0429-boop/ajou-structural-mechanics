@@ -153,7 +153,7 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
   <div class="cover-content">
     <div class="s-eyebrow">AI SPECIAL MODULE ② · CHAPTER 08</div>
     <h1 class="cover-h1">부정정구조물과<br>근사해법</h1>
-    <p class="cover-desc">고층 다층라멘의 예비설계 단계에서 단면 크기를 모르는 상태로 부재력을 추정하는 문형법(Portal)과 캔틸레버법(Cantilever)! AI 협업으로 근사해법과 직접강성법(정밀해)의 오차를 정량 검증합니다.</p>
+    <p class="cover-desc">고층 다층라멘의 예비설계 단계에서 단면 크기를 모르는 상태로 부재력을 추정하는 문형법(Portal)과 캔틸레버법(Cantilever). AI 협업으로 근사해법과 직접강성법(정밀해)의 오차를 정량 검증합니다.</p>
     <div class="cover-chips">
       <span class="cover-chip">변곡점(힌지) 가정</span>
       <span class="cover-chip">문형법 (Portal Method)</span>
@@ -170,7 +170,7 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
 <section class="slide" data-title="왜 근사해법이 필요한가 & 변곡점 가정">
   <div class="s-eyebrow">PRELIMINARY DESIGN · APPROXIMATE ANALYSIS</div>
   <h2 class="s-title">부정정 구조물 예비설계의 핵심: 변곡점(힌지) 가정</h2>
-  <p class="s-sub">부정정 구조물은 단면 강성(EI)을 알아야 정밀해석이 가능하지만, 설계 초기에는 단면이 미정입니다. 이때 근사해법으로 초기 단면을 추정합니다!</p>
+  <p class="s-sub">부정정 구조물은 단면 강성(EI)을 알아야 정밀해석이 가능하지만, 설계 초기에는 단면이 미정입니다. 이때 근사해법으로 초기 단면을 추정합니다.</p>
   <div class="grid-3" style="flex:1;">
     <div class="cell"><div class="cell-num">ASSUMPTION 01 · 기둥 중앙 힌지</div><h4>각 기둥 높이의 중앙에 변곡점</h4><p>횡하중(풍·지진)을 받는 다층라멘의 기둥은 S자 휨을 하므로 <strong>기둥 중앙(h/2)에서 휨모멘트 M = 0</strong> (가상 힌지)으로 가정합니다.</p></div>
     <div class="cell"><div class="cell-num">ASSUMPTION 02 · 보 중앙 힌지</div><h4>각 보 경간의 중앙에 변곡점</h4><p>보 역시 양단에서 반대 부호 모멘트를 받으므로 <strong>보 중앙(L/2)에서 M = 0</strong> (가상 힌지)으로 가정합니다.</p></div>
@@ -198,7 +198,7 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
 <section class="slide" data-title="실시간 시뮬레이터 — 3층 2경간 라멘 문형법">
   <div class="s-eyebrow">INTERACTIVE LAB · 3-STORY 2-BAY PORTAL METHOD SOLVER</div>
   <h2 class="s-title">3층 2경간 다층라멘 횡하중 문형법 실시간 시뮬레이터</h2>
-  <p class="s-sub">각 층 지진/풍하중(P3, P2, P1)과 층고(h)를 조절해 외기둥(V)·내기둥(2V) 전단력 분배와 1층 기둥 최대 모멘트를 실시간 확인하세요!</p>
+  <p class="s-sub">각 층 지진/풍하중(P3, P2, P1)과 층고(h)를 조절해 외기둥(V)·내기둥(2V) 전단력 분배와 1층 기둥 최대 모멘트를 실시간 확인하세요.</p>
   <div class="sim-layout">
     <div class="sim-panel">
       <div class="slider-group"><label><span>3층(최상층) 횡하중 P3</span><span id="c8p3V" style="color:var(--accent)">30 kN</span></label><input type="range" id="c8p3" min="10" max="80" step="5" value="30" oninput="drawCh8()"></div>
@@ -230,7 +230,7 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
       </div>
       <div>
         <div class="cell-num">STEP 3 · 손계산 0% 검증 체크리스트</div>
-        <p>① 1층 총 전단력(200 kN)에 대한 문형법 내기둥 전단력(200×2/6 = 66.7 kN)과 모멘트(66.7×2 = 133.3 kN·m) 손계산 오차 0% 확인<br>② 1층(고정단)에서 근사해법과 정밀해의 오차가 큰 이유(변곡점이 h/2보다 위로 이동!) 3줄 서술<br>③ 건물 층수를 2층→10층으로 늘릴 때 문형법 vs 캔틸레버법 정확도 변화 분석!</p>
+        <p>① 1층 총 전단력(200 kN)에 대한 문형법 내기둥 전단력(200×2/6 = 66.7 kN)과 모멘트(66.7×2 = 133.3 kN·m) 손계산 오차 0% 확인<br>② 1층(고정단)에서 근사해법과 정밀해의 오차가 큰 이유(변곡점이 h/2보다 위로 이동) 3줄 서술<br>③ 건물 층수를 2층→10층으로 늘릴 때 문형법 vs 캔틸레버법 정확도 변화 분석.</p>
       </div>
       <div><a class="pill-btn primary" href="https://colab.research.google.com/" target="_blank" rel="noopener">☁️ Google Colab에서 실행하기</a></div>
     </div>
@@ -287,7 +287,7 @@ for st in range(5):
         <button class="quiz-opt" onclick="checkQ(2,2)">③ 보의 휨모멘트가 0이다</button>
         <button class="quiz-opt" onclick="checkQ(2,3)">④ 내기둥의 축력이 항상 0이다</button>
       </div>
-      <div class="quiz-sol" id="q2Sol"><strong>정답: ②</strong> — 캔틸레버법은 건물 전체를 하나의 수직 캔틸레버 보로 보고 기둥 축력이 도심 거리 x에 비례한다고 가정합니다!</div>
+      <div class="quiz-sol" id="q2Sol"><strong>정답: ②</strong> — 캔틸레버법은 건물 전체를 하나의 수직 캔틸레버 보로 보고 기둥 축력이 도심 거리 x에 비례한다고 가정합니다.</div>
     </div>
   </div>
 </section>
@@ -305,13 +305,13 @@ for st in range(5):
       <table class="ref-tbl">
         <thead><tr><th>검토 항목</th><th>문형법 (근사해)</th><th>DSM (정밀해)</th><th>실무 판정</th></tr></thead>
         <tbody>
-          <tr><td>2층 기둥 전단력</td><td>5.00 kN (균등)</td><td>5.29 / 4.71 kN</td><td>오차 ~6% (매우 우수!)</td></tr>
+          <tr><td>2층 기둥 전단력</td><td>5.00 kN (균등)</td><td>5.29 / 4.71 kN</td><td>오차 ~6% (매우 우수)</td></tr>
           <tr><td>1층 좌측 기둥저부 M</td><td>-52.00 kN·m</td><td>-56.03 kN·m</td><td>오차 ~7% (예비설계 충분)</td></tr>
-          <tr><td>1층 보 단부 모멘트</td><td>+40.00 kN·m</td><td>+38.23 kN·m</td><td>오차 ~4.6% (탁월!)</td></tr>
+          <tr><td>1층 보 단부 모멘트</td><td>+40.00 kN·m</td><td>+38.23 kN·m</td><td>오차 ~4.6% (탁월)</td></tr>
         </tbody>
       </table>
       <div class="ref-ans">
-        <b>실무 엔지니어의 황금률:</b> MIDAS 해석 결과를 받으면 먼저 <b>문형법(기둥 반곡점 중앙 가정)</b>으로 10초 암산 검산! 오차가 ±15% 이내면 모델링 정상, 2배 이상 차이 나면 <b>지점조건·부재강성 입력 오류</b>를 즉시 의심하세요!
+        <b>실무 엔지니어의 핵심 검증 원칙:</b> MIDAS 해석 결과를 받으면 먼저 <b>문형법(기둥 반곡점 중앙 가정)</b>으로 간단한 암산 검산. 오차가 ±15% 이내면 모델링 정상, 2배 이상 차이 나면 <b>지점조건·부재강성 입력 오류</b>를 즉시 의심하세요.
       </div>
     </div>
     <div class="ref-card">

@@ -275,10 +275,10 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
   <div class="cover-content">
     <div style="font-size:12px;font-weight:800;letter-spacing:0.18em;color:#FB923C;margin-bottom:12px;" class="rv d1">AJOU UNIVERSITY · STRUCTURAL MECHANICS · CHAPTER 03</div>
     <h1 class="cover-h1 rv d2">평면트러스 (Plane Trusses)</h1>
-    <p class="cover-desc rv d3">절대 헷갈리지 않는 실무 최적 트러스 해법(N1~N13 번호 + 100% 인장가정 + 계산기 STO/RCL), 영부재 탐지 게임, 단면법 가상 절단 시뮬레이터까지 한 번에 마스터합니다.</p>
+    <p class="cover-desc rv d3">절대 헷갈리지 않는 실무 최적 트러스 해법(N1~N13 번호 + 전 부재 인장 가정 + 계산기 STO/RCL), 영부재 탐지 게임, 단면법 가상 절단 시뮬레이터까지 한 번에 학습합니다.</p>
     <div class="cover-chips rv d3">
       <span class="cover-chip">01. I-35W 거셋플레이트 붕괴 교훈</span>
-      <span class="cover-chip">02. N1~N7 + 100% 인장가정 + STO/RCL</span>
+      <span class="cover-chip">02. N1~N7 + 전 부재 인장 가정 + STO/RCL</span>
       <span class="cover-chip">03. 영부재(Zero-Force) 클릭 탐지</span>
       <span class="cover-chip">04. 단면법 가상 절단 · Pratt vs Howe</span>
     </div>
@@ -328,8 +328,8 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
     <div class="cell"><div class="cell-num">ASSUMPTION 04</div><h4>부재 자중 무시/배분</h4><p>부재 자중은 양단 절점에 절반씩 집중하중으로 나누어 재하.</p></div>
   </div>
   <div class="grid-3 rv d4" style="flex:1;">
-    <div class="cell" style="border-top:2px solid var(--red);"><div class="cell-num" style="color:var(--red)">m + r &lt; 2j</div><h4>불안정 (Unstable)</h4><p>부재 또는 반력이 부족해 기구(Mechanism)화 → 구조물 불가!</p></div>
-    <div class="cell" style="border-top:2px solid var(--green);"><div class="cell-num" style="color:var(--green)">m + r = 2j</div><h4>정정 트러스 (Determinate)</h4><p>기하학적으로 안정하다면 절점 평형(ΣF<sub>x</sub>=0, ΣF<sub>y</sub>=0)만으로 모든 부재력 결정!</p></div>
+    <div class="cell" style="border-top:2px solid var(--red);"><div class="cell-num" style="color:var(--red)">m + r &lt; 2j</div><h4>불안정 (Unstable)</h4><p>부재 또는 반력이 부족해 기구(Mechanism)화 → 구조물 불가.</p></div>
+    <div class="cell" style="border-top:2px solid var(--green);"><div class="cell-num" style="color:var(--green)">m + r = 2j</div><h4>정정 트러스 (Determinate)</h4><p>기하학적으로 안정하다면 절점 평형(ΣF<sub>x</sub>=0, ΣF<sub>y</sub>=0)만으로 모든 부재력 결정.</p></div>
     <div class="cell" style="border-top:2px solid var(--blue);"><div class="cell-num" style="color:var(--blue)">m + r &gt; 2j</div><h4>부정정 트러스 (Indeterminate)</h4><p>차수 D<sub>s</sub> = m + r &minus; 2j (예: 사각형 + X자 두 대각선 → 1차 부정정, 11장 해석).</p></div>
   </div>
 </section>
@@ -337,34 +337,34 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
 <!-- SLIDE 04: PROFESSOR'S 3 IRON RULES -->
 <section class="slide" data-title="실무 최적 트러스 해법 · 3대 절대 철칙">
   <div class="s-eyebrow rv d1">PROFESSOR'S OPTIMAL TRUSS WORKFLOW</div>
-  <h2 class="s-title rv d1">절대 헷갈리지 않는 트러스 최적 해법 — 3대 절대 철칙!</h2>
+  <h2 class="s-title rv d1">절대 헷갈리지 않는 트러스 최적 해법 — 3대 절대 철칙</h2>
   <p class="s-sub rv d2">직관적으로 "이건 압축 같고 저건 인장 같다"고 찍다 보면 100% 부호가 꼬입니다. 이 3단계만 따르면 실수가 0%가 됩니다.</p>
   <div class="grid-3 rv d3" style="flex:1;">
     <div class="cell" style="border-top:3px solid var(--blue);">
       <div class="cell-num" style="color:var(--blue)">철칙 ① · NUMBERING</div>
-      <h4>무조건 N<sub>1</sub>, N<sub>2</sub>, N<sub>3</sub> ... 번호 매기기</h4>
+      <h4>항상 N<sub>1</sub>, N<sub>2</sub>, N<sub>3</sub> ... 번호 매기기</h4>
       <p style="margin-top:10px;font-size:13.8px;line-height:1.7;">
-        문제를 받자마자 부재 이름(AB, CD...) 대신 <b>1, 2, 3...</b> 번호를 매기고 평형식에서 <b>N<sub>1</sub>, N<sub>2</sub>, N<sub>3</sub></b>로 통일합니다.<br><br>
-        → 10장 에너지법(Σ n·N·L / EA) 표 작성까지 그대로 연결되는 최고의 습관!
+        문제를 받자마자 부재 이름(AB, CD.) 대신 <b>1, 2, 3.</b> 번호를 매기고 평형식에서 <b>N<sub>1</sub>, N<sub>2</sub>, N<sub>3</sub></b>로 통일합니다.<br><br>
+        → 10장 에너지법(Σ n·N·L / EA) 표 작성까지 그대로 연결되는 우수한 습관.
       </p>
     </div>
     <div class="cell" style="border-top:3px solid var(--accent);">
       <div class="cell-num">철칙 ② · 100% TENSION ASSUMPTION</div>
-      <h4>모든 절점에서 무조건 "인장(외향)" 가정!</h4>
+      <h4>모든 절점에서 항상 "인장(외향)" 가정</h4>
       <p style="margin-top:10px;font-size:13.8px;line-height:1.7;">
         절점 자유물체도(FBD)를 그릴 때 <b>모든 미지 부재력 화살표를 절점에서 바깥쪽으로(인장)</b> 그립니다.<br><br>
         • 계산 결과가 <b>(+) → 인장력 (T)</b><br>
-        • 계산 결과가 <b>(−) → 압축력 (C)</b> 자동 판정!<br>
-        • 다음 절점으로 넘어갈 때 <b>구한 부호 그대로</b> 대입!
+        • 계산 결과가 <b>(−) → 압축력 (C)</b> 자동 판정.<br>
+        • 다음 절점으로 넘어갈 때 <b>구한 부호 그대로</b> 대입.
       </p>
     </div>
     <div class="cell" style="border-top:3px solid var(--green);">
       <div class="cell-num" style="color:var(--green)">철칙 ③ · CALCULATOR STO / RCL</div>
-      <h4>구한 부재력은 즉시 계산기 STO 저장!</h4>
+      <h4>구한 부재력은 즉시 계산기 STO 저장</h4>
       <p style="margin-top:10px;font-size:13.8px;line-height:1.7;">
         절점법은 앞 절점의 답이 다음 절점으로 계속 연쇄 투입됩니다.<br><br>
-        • N<sub>1</sub> 구하면 즉시 <b>[STO A]</b>, N<sub>2</sub>는 <b>[STO B]</b> 저장!<br>
-        • 다음 절점에서 <b>[RCL A]</b>로 호출 → 반올림 누적 오차 &amp; 부호 오기 원천 차단!
+        • N<sub>1</sub> 구하면 즉시 <b>[STO A]</b>, N<sub>2</sub>는 <b>[STO B]</b> 저장.<br>
+        • 다음 절점에서 <b>[RCL A]</b>로 호출 → 반올림 누적 오차 &amp; 부호 오기 원천 차단.
       </p>
     </div>
   </div>
@@ -373,17 +373,17 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
 <!-- SLIDE 05: LIVE ZERO-FORCE MEMBER HUNTER -->
 <section class="slide" data-title="3.2 영부재(Zero-Force Member) 클릭 탐지 실험실">
   <div class="s-eyebrow rv d1">3.2 INTERACTIVE ZERO-FORCE HUNTER</div>
-  <h2 class="s-title rv d1">영부재(Zero-Force Member) 탐지 게임 — 부재를 직접 클릭해 찾아보세요!</h2>
-  <p class="s-sub rv d2">D점에만 하향 60 kN이 작용하는 7부재 트러스입니다. <b>힘이 0인 영부재 2개</b>를 캔버스에서 직접 클릭해 보세요! (토목기사 2022년 2회 빈출 유형)</p>
+  <h2 class="s-title rv d1">영부재(Zero-Force Member) 탐지 게임 — 부재를 직접 클릭해 찾아보세요</h2>
+  <p class="s-sub rv d2">D점에만 하향 60 kN이 작용하는 7부재 트러스입니다. <b>힘이 0인 영부재 2개</b>를 캔버스에서 직접 클릭해 보세요. (토목기사 2022년 2회 빈출 유형)</p>
   <div class="sim-layout rv d3">
     <div class="sim-panel">
       <div class="s-eyebrow">영부재 판별 2대 법칙</div>
       <div style="font-size:12.5px;line-height:1.65;">
         <b>법칙 ① (2부재 절점)</b>: 외력이 없는 절점에 일직선이 아닌 2개 부재만 만나면 둘 다 0!<br><br>
-        <b>법칙 ② (3부재 T자 절점)</b>: 외력이 없는 절점에 3개 부재가 만나고 그중 <b>2개가 일직선</b>이면, 나머지 1개 부재는 무조건 <b>0</b>!
+        <b>법칙 ② (3부재 T자 절점)</b>: 외력이 없는 절점에 3개 부재가 만나고 그중 <b>2개가 일직선</b>이면, 나머지 1개 부재는 항상 <b>0</b>!
       </div>
       <div id="zfFeedback" style="padding:11px;border:1px solid var(--line);font-size:12.5px;line-height:1.55;margin-top:6px;">
-        👆 우측 트러스에서 영부재라고 생각되는 부재를 클릭해 보세요!
+        👆 우측 트러스에서 영부재라고 생각되는 부재를 클릭해 보세요.
       </div>
       <button class="pill-btn" onclick="resetZeroForce()">↺ 초기화 / 다시 찾기</button>
     </div>
@@ -401,13 +401,13 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
 <!-- SLIDE 06: LIVE JOINT-BY-JOINT N1~N7 + STO/RCL SOLVER -->
 <section class="slide" data-title="3.2 교수님 절점법 N1~N5 + STO/RCL 단계별 솔버">
   <div class="s-eyebrow rv d1">3.2 INTERACTIVE JOINT METHOD · N1~N5 + STO/RCL</div>
-  <h2 class="s-title rv d1">절점법 실전: 100% 인장가정 + 계산기 STO/RCL 단계별 시뮬레이터</h2>
+  <h2 class="s-title rv d1">절점법 실전: 전 부재 인장 가정 + 계산기 STO/RCL 단계별 시뮬레이터</h2>
   <p class="s-sub rv d2">A(0,0) 핀, B(4,0), C(8,0) 롤러, D(4,3) | D점 하향 P = 60 kN — 각 단계를 클릭하며 외향 화살표와 STO 메모리를 확인하세요.</p>
   <div class="sim-layout rv d3">
     <div class="sim-panel">
       <div class="mode-tabs" id="jmTabs">
         <button class="mode-tab active" onclick="setJmStep(0,this)">Step 0. 번호 매기기 (N1~N5) &amp; 반력</button>
-        <button class="mode-tab" onclick="setJmStep(1,this)">Step 1. 절점 A (모두 외향 인장 가정!)</button>
+        <button class="mode-tab" onclick="setJmStep(1,this)">Step 1. 절점 A (모두 외향 인장 가정)</button>
         <button class="mode-tab" onclick="setJmStep(2,this)">Step 2. 절점 B (영부재 N5 = 0 &amp; N2)</button>
         <button class="mode-tab" onclick="setJmStep(3,this)">Step 3. 절점 C·D 검산 &amp; 전체 T/C 완성</button>
       </div>
@@ -435,15 +435,15 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
 <!-- NEW SLIDE 07: WARREN TRUSS N1~N7 + STO/RCL INTERACTIVE SOLVER -->
 <section class="slide" data-title="3.2 절점법 예제 ② · 7부재 워렌 트러스 (N1~N7 + STO/RCL)">
   <div class="s-eyebrow rv d1">3.2 WORKED EXAMPLE ② · 7-MEMBER WARREN TRUSS (N1~N7)</div>
-  <h2 class="s-title rv d1">절점법 예제 ②: 7부재 워렌 트러스 (N1~N7 번호 · 100% 인장가정 · STO/RCL)</h2>
-  <p class="s-sub rv d2">경간 8 m(하현 2@4 m), 높이 3 m, 상현 절점 D(2,3)에 40 kN↓, E(6,3)에 20 kN↓ (비대칭!) — 단계별로 누르며 절점법 실전 감각을 익히세요.</p>
+  <h2 class="s-title rv d1">절점법 예제 ②: 7부재 워렌 트러스 (N1~N7 번호 · 전 부재 인장 가정 · STO/RCL)</h2>
+  <p class="s-sub rv d2">경간 8 m(하현 2@4 m), 높이 3 m, 상현 절점 D(2,3)에 40 kN↓, E(6,3)에 20 kN↓ (비대칭) — 단계별로 누르며 절점법 실전 감각을 익히세요.</p>
   <div class="sim-layout rv d3">
     <div class="sim-panel">
       <div class="mode-tabs" id="wTabs">
         <button class="mode-tab active" onclick="setWStep(0,this)">Step 0. 전체 반력 (V_A=35↑, V_C=25↑)</button>
         <button class="mode-tab" onclick="setWStep(1,this)">Step 1. 절점 A → N1(AD), N2(AB) [STO A,B]</button>
         <button class="mode-tab" onclick="setWStep(2,this)">Step 2. 절점 D → N3(BD), N4(DE) [STO C,D]</button>
-        <button class="mode-tab" onclick="setWStep(3,this)">Step 3. 절점 C·E → N5, N6, N7 완성 &amp; 검산!</button>
+        <button class="mode-tab" onclick="setWStep(3,this)">Step 3. 절점 C·E → N5, N6, N7 완성 &amp; 검산</button>
       </div>
       <div class="sto-box" id="wSto">
         [WARREN STO/RCL MEMORY]<br>
@@ -465,7 +465,7 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
 <section class="slide" data-title="3.2 절점법 예제 ③ · 비대칭 9부재 프랫 트러스 완결표">
   <div class="s-eyebrow rv d1">3.2 WORKED EXAMPLE ③ · 9-MEMBER ASYMMETRIC PRATT TRUSS</div>
   <h2 class="s-title rv d1">절점법 예제 ③: 비대칭 하중 9부재 트러스 — 시험장 3분 완성표</h2>
-  <p class="s-sub rv d2">경간 12 m(3@4 m), 높이 3 m(사재 3:4:5 삼각형!), L1에 30 kN↓, L2에 10 kN↓ → 반력 V<sub>A</sub>=25 kN↑, V<sub>D</sub>=15 kN↑</p>
+  <p class="s-sub rv d2">경간 12 m(3@4 m), 높이 3 m(사재 3:4:5 삼각형), L1에 30 kN↓, L2에 10 kN↓ → 반력 V<sub>A</sub>=25 kN↑, V<sub>D</sub>=15 kN↑</p>
   <div class="grid-3 rv d3" style="flex:1;">
     <div class="cell">
       <div class="cell-num">STEP 1 · 좌단 절점 L0 (A)</div>
@@ -500,18 +500,18 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
 <!-- SLIDE 07: LIVE METHOD OF SECTIONS VIRTUAL CUT -->
 <section class="slide" data-title="3.3 단면법(Method of Sections) 가상 절단 시뮬레이터">
   <div class="s-eyebrow rv d1">3.3 INTERACTIVE METHOD OF SECTIONS</div>
-  <h2 class="s-title rv d1">단면법: 단 1번의 가상 절단(✂)으로 원하는 중앙 부재력 10초 완성!</h2>
-  <p class="s-sub rv d2">Pratt 트러스(4@4 m, H = 3 m, 하향 10·20·10 kN)를 Section a–a로 절단한 뒤, 아래 모멘트 중심 버튼을 눌러 <b>1식 1미지수</b> 마법을 확인하세요.</p>
+  <h2 class="s-title rv d1">단면법: 단 1번의 가상 절단(✂)으로 원하는 중앙 부재력 10초 완성</h2>
+  <p class="s-sub rv d2">Pratt 트러스(4@4 m, H = 3 m, 하향 10·20·10 kN)를 Section a–a로 절단한 뒤, 아래 모멘트 중심 버튼을 눌러 <b>1식 1미지수</b> 원리을 확인하세요.</p>
   <div class="sim-layout rv d3">
     <div class="sim-panel">
       <div class="s-eyebrow">모멘트 중심(Moment Center) 선택</div>
       <div class="mode-tabs" id="secTabs">
-        <button class="mode-tab active" onclick="setSecMode(0,this)">① ΣM<sub>L2</sub> = 0 → 상현재 U1U2 즉시 계산!</button>
-        <button class="mode-tab" onclick="setSecMode(1,this)">② ΣM<sub>U1</sub> = 0 → 하현재 L1L2 즉시 계산!</button>
-        <button class="mode-tab" onclick="setSecMode(2,this)">③ ΣF<sub>y</sub> = 0 → 사재 U1L2 즉시 계산!</button>
+        <button class="mode-tab active" onclick="setSecMode(0,this)">① ΣM<sub>L2</sub> = 0 → 상현재 U1U2 즉시 계산</button>
+        <button class="mode-tab" onclick="setSecMode(1,this)">② ΣM<sub>U1</sub> = 0 → 하현재 L1L2 즉시 계산</button>
+        <button class="mode-tab" onclick="setSecMode(2,this)">③ ΣF<sub>y</sub> = 0 → 사재 U1L2 즉시 계산</button>
       </div>
       <div id="secCalc" style="font-size:12.5px;line-height:1.65;border-top:1px solid var(--line);padding-top:10px;">
-        L2점을 모멘트 중심으로 잡으면 L1L2와 U1L2가 L2를 통과해 소거됩니다!<br>
+        L2점을 모멘트 중심으로 잡으면 L1L2와 U1L2가 L2를 통과해 소거됩니다.<br>
         20(8) &minus; 10(4) + N<sub>U1U2</sub>(3) = 0 → <b>N<sub>U1U2</sub> = &minus;40.0 kN (압축)</b>!
       </div>
     </div>
@@ -530,19 +530,19 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
 <section class="slide" data-title="3.4 Pratt vs Howe 트러스 드래그 비교">
   <div class="s-eyebrow rv d1">3.4 BEFORE / AFTER · PRATT VS HOWE TRUSS</div>
   <h2 class="s-title rv d1">왜 강교량은 Pratt 트러스를 선호하는가? — 손잡이를 끌어 비교하세요</h2>
-  <p class="s-sub rv d2">길이가 긴 사재(Diagonal)가 인장을 받느냐 압축(좌굴 위험!)을 받느냐에 따라 강재 물량과 안전성이 크게 달라집니다.</p>
+  <p class="s-sub rv d2">길이가 긴 사재(Diagonal)가 인장을 받느냐 압축(좌굴 위험)을 받느냐에 따라 강재 물량과 안전성이 크게 달라집니다.</p>
   <div class="compare-stage rv d3" id="cmp3Stage">
     <div class="compare-layer compare-before">
-      <div><div class="s-eyebrow" style="color:var(--blue)">◀ PRATT TRUSS (사재가 중앙으로 ↘ ↙ 하향)</div><h3 style="font-size:22px;">긴 사재 = 인장(T, 좌굴 없음!) · 짧은 수직재 = 압축(C)</h3></div>
+      <div><div class="s-eyebrow" style="color:var(--blue)">◀ PRATT TRUSS (사재가 중앙으로 ↘ ↙ 하향)</div><h3 style="font-size:22px;">긴 사재 = 인장(T, 좌굴 없음) · 짧은 수직재 = 압축(C)</h3></div>
       <div style="font-size:14px;line-height:1.8;max-width:650px;">
-        • <b>핵심 원리</b>: 길이가 긴 사재가 순수 인장(+)을 받으므로 <b>좌굴(Buckling) 걱정이 없음</b> → 가늘고 경제적인 단면 사용!<br>
+        • <b>핵심 원리</b>: 길이가 긴 사재가 순수 인장(+)을 받으므로 <b>좌굴(Buckling) 걱정이 없음</b> → 가늘고 경제적인 단면 사용.<br>
         • <b>짧은 수직재</b>만 압축을 받으므로 세장비(KL/r)가 작아 좌굴에 매우 유리.<br>
-        • <b>최적 적용</b>: 현대 강트러스 교량·철도교의 가장 보편적인 형식!
+        • <b>최적 적용</b>: 현대 강트러스 교량·철도교의 가장 보편적인 형식.
       </div>
       <div class="grid-2"><div class="cell"><div class="tel-k">긴 사재 응력</div><b style="color:var(--blue)">인장 (+) · 좌굴 없음</b></div><div class="cell"><div class="tel-k">최적 재료</div><b>강재(Steel) 교량 최적</b></div></div>
     </div>
     <div class="compare-layer compare-after" id="cmp3After">
-      <div style="text-align:right;"><div class="s-eyebrow" style="color:var(--accent)">HOWE TRUSS (사재가 중앙으로 ↗ ↖ 상향) ▶</div><h3 style="font-size:22px;">긴 사재 = 압축(C, 좌굴 주의!) · 수직재 = 인장(T)</h3></div>
+      <div style="text-align:right;"><div class="s-eyebrow" style="color:var(--accent)">HOWE TRUSS (사재가 중앙으로 ↗ ↖ 상향) ▶</div><h3 style="font-size:22px;">긴 사재 = 압축(C, 좌굴 주의) · 수직재 = 인장(T)</h3></div>
       <div style="font-size:14px;line-height:1.8;max-width:650px;margin-left:auto;text-align:right;">
         • <b>핵심 원리</b>: 사재 방향이 반대이므로 중력 하중 시 긴 사재가 <b>압축(−)</b>을 받음.<br>
         • <b>역사적 배경</b>: 과거 목재(압축에 강한 굵은 사재) + 철봉(인장 수직재) 혼합 교량에서 대유행.<br>
@@ -558,20 +558,20 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
 <section class="slide" data-title="절점법 vs 단면법 선택 기준 & 거셋플레이트">
   <div class="s-eyebrow rv d1">METHOD SELECTION &amp; GUSSET PLATE DESIGN</div>
   <h2 class="s-title rv d1">언제 절점법, 언제 단면법? &amp; I-35W 거셋플레이트 교훈</h2>
-  <p class="s-sub rv d2">시험장에서 문제 요구사항을 보고 3초 만에 가장 빠른 해법을 고르는 기준입니다.</p>
+  <p class="s-sub rv d2">시험장에서 문제 요구사항을 보고 신속하게 가장 빠른 해법을 고르는 기준입니다.</p>
   <div class="grid-2 rv d3" style="flex:1;">
     <div class="cell">
       <div class="cell-num">METHOD COMPARISON</div>
       <h4>절점법 vs 단면법 선택 공식</h4>
       <p style="margin-top:10px;line-height:1.8;">
-        • <b>모든 부재력 전부 필요</b> → <b>절점법</b> (N1~Nk 번호 + 100% 인장가정 + STO/RCL)<br>
-        • <b>중앙 1~3개 부재력만 필요</b> → <b>단면법</b> (최대 3부재 절단 + 모멘트 중심 1식 1미지수!)<br>
-        • <b>가장 먼저 할 일 (0단계)</b> → 외력이 없는 절점에서 <b>영부재(Zero-Force)</b>부터 싹 지우고 시작!
+        • <b>모든 부재력 전부 필요</b> → <b>절점법</b> (N1~Nk 번호 + 전 부재 인장 가정 + STO/RCL)<br>
+        • <b>중앙 1~3개 부재력만 필요</b> → <b>단면법</b> (최대 3부재 절단 + 모멘트 중심 1식 1미지수)<br>
+        • <b>가장 먼저 할 일 (0단계)</b> → 외력이 없는 절점에서 <b>영부재(Zero-Force)</b>부터 싹 지우고 시작.
       </p>
     </div>
     <div class="cell" style="border-left:2px solid var(--accent);">
       <div class="cell-num" style="color:var(--red)">I-35W PAYOFF · KDS 14 31 10</div>
-      <h4>접합부(거셋플레이트)가 부재보다 강해야 한다!</h4>
+      <h4>접합부(거셋플레이트)가 부재보다 강해야 한다</h4>
       <p style="margin-top:10px;line-height:1.8;">
         • 이상 트러스 해석에서는 절점을 "점"으로 취급하지만, 실제 현장에서는 수천 kN의 인장·압축력이 한 강판(거셋플레이트)에 집중됩니다.<br>
         • I-35W 사고 이후 미국 FHWA와 한국 KDS는 <b>거셋플레이트 국부좌굴·블록전단 정밀 검토</b>를 의무화했습니다.
@@ -597,7 +597,7 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
 <section class="slide" data-title="모듈 ② · Ch.3 Active AI 코딩 실습 — Pratt · Warren · Howe 3종 트러스 부재력 & 강재 물량 최적화">
   <div class="s-eyebrow rv d1">모듈 ② · Ch.3 Active AI 코딩 실습 · GOOGLE COLAB (초보자 복붙 템플릿)</div>
   <h2 class="s-title rv d2">Pratt · Warren · Howe 3종 트러스 부재력 & 강재 물량 최적화</h2>
-  <p class="s-sub rv d3">교수님 절점법(N1~Nk · 100% 인장가정)을 코드로 구현해, 동일 경간(24m)에서 가장 경제적인 트러스 형식을 데이터로 증명합니다.</p>
+  <p class="s-sub rv d3">교수님 절점법(N1~Nk · 전 부재 인장 가정)을 코드로 구현해, 동일 경간(24m)에서 가장 경제적인 트러스 형식을 데이터로 증명합니다.</p>
   <div class="grid-2 rv d4" style="flex:1;">
     <div class="cell" style="display:flex;flex-direction:column;justify-content:space-between;gap:10px;">
       <div>
@@ -606,7 +606,7 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
       </div>
       <div>
         <div class="cell-num">STEP 3 · 손계산 0% 검증 &amp; 제출 체크리스트</div>
-        <p style="font-size:15.5px;line-height:1.65;">① 중앙 하현재 1개 부재를 단면법(Ritter) 손계산으로 풀어 코드 출력과 오차 0% 확인<br>② 영부재(N=0)가 코드에서도 정확히 0.00 kN으로 나오는지 확인<br>③ 3가지 형식 중 물량지표(∑|N|L)가 가장 작은 형식과 이유 3줄 서술!</p>
+        <p style="font-size:15.5px;line-height:1.65;">① 중앙 하현재 1개 부재를 단면법(Ritter) 손계산으로 풀어 코드 출력과 오차 0% 확인<br>② 영부재(N=0)가 코드에서도 정확히 0.00 kN으로 나오는지 확인<br>③ 3가지 형식 중 물량지표(∑|N|L)가 가장 작은 형식과 이유 3줄 서술.</p>
       </div>
       <div>
         <a class="pill-btn primary" href="https://colab.research.google.com/" target="_blank" rel="noopener">☁️ Google Colab에서 실행하기</a>
@@ -619,7 +619,7 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
 N = np.linalg.solve(A, F)
 steel_index = np.sum(np.abs(N) * lengths)  # 총 강재량 지표
 print(f"최대 인장={N.max():.1f}, 최대 압축={N.min():.1f}, 물량지표={steel_index:.0f}")</div>
-      <p style="font-size:14px;color:var(--fg-muted);">💡 <strong>Tip:</strong> ChatGPT · Claude · Gemini 또는 Antigravity/Claude Code에 위 프롬프트를 입력해 전체 코드를 생성한 뒤 Colab에서 <code>▶</code> 버튼을 눌러 실행하세요!</p>
+      <p style="font-size:14px;color:var(--fg-muted);">💡 <strong>Tip:</strong> ChatGPT · Claude · Gemini 또는 Antigravity/Claude Code에 위 프롬프트를 입력해 전체 코드를 생성한 뒤 Colab에서 <code>▶</code> 버튼을 눌러 실행하세요.</p>
     </div>
   </div>
 </section>
@@ -668,7 +668,7 @@ print(f"최대 인장={N.max():.1f}, 최대 압축={N.min():.1f}, 물량지표={
       <div class="quiz-sol" id="q2Sol">
         <b>정답: ③ 2개 (BE, BD)</b><br>
         • 무하중 절점 E: AE·ED 일직선 → <b>BE = 0</b>.<br>
-        • BE 제거 후 무하중 절점 B: AB·BC 일직선 → <b>BD = 0</b> (연쇄 영부재!).
+        • BE 제거 후 무하중 절점 B: AB·BC 일직선 → <b>BD = 0</b> (연쇄 영부재).
       </div>
     </div>
   </div>
@@ -678,7 +678,7 @@ print(f"최대 인장={N.max():.1f}, 최대 압축={N.min():.1f}, 물량지표={
 <section class="slide" data-title="학생 과제 ①② & 4장 영향선 예고">
   <div class="s-eyebrow rv d1">MISSION BRIEF · HOMEWORK &amp; NEXT CHAPTER</div>
   <h2 class="s-title rv d1">Chapter 3 학생 과제 &amp; 다음 시간 예고 (Ch.4 영향선과 이동하중)</h2>
-  <p class="s-sub rv d2">절점법 과제는 반드시 <b>부재 번호 N1~Nk · 100% 인장가정 · STO/RCL 표기</b>로 작성해 제출합니다.</p>
+  <p class="s-sub rv d2">절점법 과제는 반드시 <b>부재 번호 N1~Nk · 전 부재 인장 가정 · STO/RCL 표기</b>로 작성해 제출합니다.</p>
   <div class="grid-2 rv d3" style="flex:1;">
     <div class="cell" style="display:flex;flex-direction:column;justify-content:space-between;">
       <div>
@@ -686,13 +686,13 @@ print(f"최대 인장={N.max():.1f}, 최대 압축={N.min():.1f}, 물량지표={
         <h4>영부재 · 교수님 절점법 · 단면법 실전</h4>
         <p style="margin-top:10px;line-height:1.75;">
           • <b>3.2</b>: 트러스 정정·부정정·불안정 판별 및 영부재 탐색<br>
-          • <b>3.5</b>: Pratt 트러스 전체 부재력 (N1~N13 + 100% 인장가정 + STO/RCL)<br>
+          • <b>3.5</b>: Pratt 트러스 전체 부재력 (N1~N13 + 전 부재 인장 가정 + STO/RCL)<br>
           • <b>3.9</b>: Warren 트러스 중앙 3개 부재력 단면법 10초 풀이<br>
           • <b>3.13</b>: 비대칭 하중 지붕 트러스 절점법+단면법 혼합 풀이
         </p>
       </div>
       <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:12.5px;color:var(--accent);font-weight:700;">
-        NEXT: Chapter 4 — 차량이 교량을 달릴 때 최대 응력은 어디서? 영향선(Influence Line)!
+        NEXT: Chapter 4 — 차량이 교량을 달릴 때 최대 응력은 어디서? 영향선(Influence Line).
       </div>
     </div>
     <div class="cell" style="display:flex;flex-direction:column;justify-content:space-between;">
@@ -716,7 +716,7 @@ print(f"최대 인장={N.max():.1f}, 최대 압축={N.min():.1f}, 물량지표={
 <section class="slide" data-title="실전 문제모음 (예제 4.9 합성트러스 · 예제 4.11 안정성)">
   <div class="s-eyebrow rv d1">PROBLEM SET · COMPOUND TRUSS &amp; STABILITY</div>
   <h2 class="s-title rv d1">합성트러스 절점법·단면법 (예제 4.9) &amp; 트러스 안정 판별 (예제 4.11)</h2>
-  <p class="s-sub rv d2">부재 번호 N1~Nk · 100% 인장가정(음수=압축) · 계산기 STO/RCL 비법으로 합성트러스까지 막힘없이 풀어냅니다.</p>
+  <p class="s-sub rv d2">부재 번호 N1~Nk · 전 부재 인장 가정(음수=압축) · 계산기 STO/RCL 해법으로 합성트러스까지 체계적으로 풀어냅니다.</p>
   <div class="ref-grid-2 rv d3">
     <div class="ref-card">
       <span class="ref-badge rb-prob">📘 구조역학 문제모음 · 예제 4.9 (p.5)</span>
@@ -753,7 +753,7 @@ print(f"최대 인장={N.max():.1f}, 최대 압축={N.min():.1f}, 물량지표={
         ① 전체 평형: <code>ΣM_A=0 → 10×6 + B_y×12 - 20×18 = 0</code> → <b><code>B_y = 25.0 kN ↑</code>, <code>A_y = 5.0 kN ↑</code></b><br>
         ② 절점 H(좌단): 수직재 <code>N_HG = +10.0 kN (인장)</code>, 수평재 <code>N_HA = 0 (영부재!)</code><br>
         ③ 절점 C(우단): 수직재 <code>N_CD = +20.0 kN (인장)</code>, 수평재 <code>N_CB = 0 (영부재!)</code><br>
-        ④ 중앙 3부재(GD, FB, EA)를 수직 단면으로 절단 → <code>ΣM</code>으로 각 부재력 즉시 산출 후 계산기 <code>STO A, B, C</code> 저장!
+        ④ 중앙 3부재(GD, FB, EA)를 수직 단면으로 절단 → <code>ΣM</code>으로 각 부재력 즉시 산출 후 계산기 <code>STO A, B, C</code> 저장.
       </div>
     </div>
     <div class="ref-card">
@@ -764,7 +764,7 @@ print(f"최대 인장={N.max():.1f}, 최대 압축={N.min():.1f}, 물량지표={
         <tbody>
           <tr><td>(a) 중앙 X브레이싱</td><td><code>m+r &gt; 2j</code></td><td><b>내적 1차 부정정</b> (안정)</td></tr>
           <tr><td>(b) 직사각 3패널 X</td><td><code>m+r = 2j+3</code></td><td><b>내적 3차 부정정</b> (안정)</td></tr>
-          <tr><td>(c) 중앙 무브레이싱 사각패널</td><td><code>m+r = 2j</code></td><td><b>⚠️ 국부 불안정!</b> (사각패널 전단붕괴)</td></tr>
+          <tr><td>(c) 중앙 무브레이싱 사각패널</td><td><code>m+r = 2j</code></td><td><b>⚠️ 국부 불안정.</b> (사각패널 전단붕괴)</td></tr>
           <tr><td>(d) 육각형 복합트러스</td><td><code>m+r = 2j</code></td><td><b>안정·정정 복합트러스</b> (0-하중법 검증)</td></tr>
         </tbody>
       </table>
