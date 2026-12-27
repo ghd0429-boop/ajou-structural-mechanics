@@ -224,6 +224,34 @@ html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.9); }
 }
 
 </style>
+
+<style id="ref-pack-style">
+.ref-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:100%;min-width:0;}
+.ref-card{background:rgba(15,23,42,0.58);border:1px solid rgba(148,163,184,0.28);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;min-width:0;}
+body.light .ref-card{background:#FFFFFF;border-color:#CBD5E1;box-shadow:0 6px 18px rgba(15,23,42,0.06);}
+.ref-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.03em;width:fit-content;}
+.rb-prob{background:rgba(249,115,22,0.18);color:#FB923C;border:1px solid rgba(249,115,22,0.45);}
+.rb-pe{background:rgba(59,130,246,0.18);color:#60A5FA;border:1px solid rgba(59,130,246,0.45);}
+.rb-dsm{background:rgba(16,185,129,0.18);color:#34D399;border:1px solid rgba(16,185,129,0.45);}
+.rb-red{background:rgba(239,68,68,0.20);color:#F87171;border:1px solid rgba(239,68,68,0.55);}
+body.light .rb-prob{color:#C2410C;background:#FFF7ED;}
+body.light .rb-pe{color:#1D4ED8;background:#EFF6FF;}
+body.light .rb-dsm{color:#047857;background:#ECFDF5;}
+body.light .rb-red{color:#B91C1C;background:#FEF2F2;}
+.ref-card h4{font-size:18px;font-weight:800;margin:0;line-height:1.3;}
+.ref-card p,.ref-card li{font-size:14.5px;line-height:1.6;margin:0;}
+.ref-svg{background:#0B1220;border:1px solid rgba(148,163,184,0.22);border-radius:12px;padding:8px;width:100%;}
+body.light .ref-svg{background:#F8FAFC;border-color:#CBD5E1;}
+.ref-svg svg{width:100%;height:auto;max-height:190px;display:block;}
+.ref-ans{background:rgba(16,185,129,0.12);border-left:4px solid #10B981;border-radius:8px;padding:10px 13px;font-size:14px;line-height:1.55;}
+body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
+.ref-code{background:#090E1A;color:#E2E8F0;border:1px solid rgba(148,163,184,0.25);border-radius:10px;padding:12px 14px;font-family:'Consolas','D2Coding',monospace;font-size:12.5px;line-height:1.5;overflow-x:auto;white-space:pre;margin:0;}
+.ref-tbl{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed;}
+.ref-tbl th,.ref-tbl td{border:1px solid rgba(148,163,184,0.28);padding:7px 9px;text-align:center;word-break:keep-all;}
+.ref-tbl th{background:rgba(59,130,246,0.16);font-weight:800;}
+@media(max-width:860px){.ref-grid-2{grid-template-columns:1fr;}}
+</style>
+
 </head>
 <body>
 <header class="hud-top">
@@ -450,6 +478,64 @@ x = sp.Symbol("x")
     </div>
   </div>
 </section>
+
+<!-- === REF-PACK-V1-START === -->
+<!-- ================= REF SLIDE 09: 문제모음 예제 7.5 변단면 보 처짐 & PE 챌린지 ================= -->
+<section class="slide" data-title="실전 문제모음 (예제 7.5 변단면 보 처짐) & 미국 PE 챌린지">
+  <div class="s-eyebrow rv d1">PROBLEM SET · NON-PRISMATIC BEAM DEFLECTION</div>
+  <h2 class="s-title rv d1">변단면 보(2I / I) 모멘트면적·공액보법 (예제 7.5) &amp; PE 챌린지</h2>
+  <p class="s-sub rv d2">실제 교량 거더처럼 중앙부 단면강성이 2I로 커지는 변단면 보의 처짐을 M/EI 도표(공액보 하중)로 명쾌하게 풀어냅니다.</p>
+  <div class="ref-grid-2 rv d3">
+    <div class="ref-card">
+      <span class="ref-badge rb-prob">📘 구조역학 문제모음 · 예제 7.5 (p.9)</span>
+      <h4>변단면 캔틸레버보 (고정단 측 2I, 자유단 측 I) 자유단 처짐</h4>
+      <div class="ref-svg">
+        <svg viewBox="0 0 460 140" xmlns="http://www.w3.org/2000/svg">
+          <rect x="28" y="25" width="12" height="75" fill="#475569"/>
+          <!-- 2I segment (left half) -->
+          <rect x="40" y="42" width="180" height="22" fill="#3B82F6" stroke="#93C5FD" stroke-width="2"/>
+          <text x="112" y="57" fill="#fff" font-size="12" font-weight="bold">2I (L/2)</text>
+          <!-- I segment (right half) -->
+          <rect x="220" y="47" width="180" height="12" fill="#60A5FA" stroke="#BFDBFE" stroke-width="2"/>
+          <text x="295" y="57" fill="#0F172A" font-size="11" font-weight="bold">I (L/2)</text>
+          <!-- Load P at free end -->
+          <line x1="400" y1="12" x2="400" y2="44" stroke="#F87171" stroke-width="3"/>
+          <polygon points="400,48 395,38 405,38" fill="#F87171"/>
+          <text x="380" y="12" fill="#F87171" font-size="12" font-weight="bold">P ↓</text>
+          <!-- M/EI jump diagram -->
+          <line x1="40" y1="95" x2="400" y2="95" stroke="#64748B" stroke-width="1.5"/>
+          <polygon points="40,95 40,126 220,110 220,95" fill="rgba(52,211,153,0.22)" stroke="#34D399" stroke-width="2"/>
+          <polygon points="220,95 220,126 400,95" fill="rgba(251,146,60,0.25)" stroke="#FB923C" stroke-width="2"/>
+          <text x="48" y="136" fill="#34D399" font-size="11">PL/(2EI) → PL/(4EI)</text>
+          <text x="225" y="136" fill="#FB923C" font-size="11">단차 발생! PL/(2EI) → 0</text>
+        </svg>
+      </div>
+      <div class="ref-ans">
+        <b>모멘트면적 제2정리 (A에서 접선 수평):</b><br>
+        • 균일단면(I)이면 <code>δ_C = PL³/(3EI) = 0.3333 PL³/(EI)</code><br>
+        • 고정단 측 절반을 <b>2I로 보강</b>하면: <code>δ_C = [½(L/2)(PL/2EI)(L/3) + (L/2)(PL/4EI)(3L/4) + ½(L/2)(PL/4EI)(5L/6)] = <b>(3/16) PL³/(EI) = 0.1875 PL³/(EI)</b></code>!<br>
+        → <b>모멘트가 큰 고정단 절반만 2I로 키워도 처짐이 무려 43.8% 감소!</b> (교량 헌치 설계 원리)
+      </div>
+    </div>
+    <div class="ref-card">
+      <span class="ref-badge rb-pe">🇺🇸 미국 PE Civil 챌린지 · 공액보 경계조건 치환</span>
+      <h4>내부힌지·내민보 공액보(Conjugate Beam) 실전 함정</h4>
+      <table class="ref-tbl">
+        <thead><tr><th>실제 보 (Real Beam)</th><th>공액보 (Conjugate Beam)</th><th>이유 (기하학적 의미)</th></tr></thead>
+        <tbody>
+          <tr><td>자유단 (Free)</td><td><b>고정단 (Fixed)</b></td><td>θ≠0, δ≠0 → V*≠0, M*≠0</td></tr>
+          <tr><td>고정단 (Fixed)</td><td><b>자유단 (Free)</b></td><td>θ=0, δ=0 → V*=0, M*=0</td></tr>
+          <tr><td>내부 지점 (Roller)</td><td><b>내부 힌지 (Hinge)</b></td><td>δ=0, θ연속 → M*=0, V*연속</td></tr>
+          <tr><td>내부 힌지 (Hinge)</td><td><b>내부 지점 (Roller)</b></td><td>δ연속, θ불연속 → M*연속, V*점프</td></tr>
+        </tbody>
+      </table>
+      <div class="ref-ans" style="border-left-color:#3B82F6;background:rgba(59,130,246,0.12);">
+        <b>PE 최빈출 핵심:</b> 실제 보가 <b>정정(Determinate)</b>이면 공액보도 반드시 <b>정정</b>! 공액보에서 <code>M*</code>는 실제 처짐 <code>δ</code>, <code>V*</code>는 실제 처짐각 <code>θ</code>!
+      </div>
+    </div>
+  </div>
+</section>
+<!-- === REF-PACK-V1-END === -->
 </main>
 <footer class="hud-bottom">
   <span>아주대학교 건설시스템공학과 &nbsp;|&nbsp; Chapter 9. 구조물의 처짐 (기하학적 방법)</span>

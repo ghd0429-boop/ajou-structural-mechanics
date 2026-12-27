@@ -224,6 +224,34 @@ html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.9); }
 }
 
 </style>
+
+<style id="ref-pack-style">
+.ref-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:100%;min-width:0;}
+.ref-card{background:rgba(15,23,42,0.58);border:1px solid rgba(148,163,184,0.28);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;min-width:0;}
+body.light .ref-card{background:#FFFFFF;border-color:#CBD5E1;box-shadow:0 6px 18px rgba(15,23,42,0.06);}
+.ref-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.03em;width:fit-content;}
+.rb-prob{background:rgba(249,115,22,0.18);color:#FB923C;border:1px solid rgba(249,115,22,0.45);}
+.rb-pe{background:rgba(59,130,246,0.18);color:#60A5FA;border:1px solid rgba(59,130,246,0.45);}
+.rb-dsm{background:rgba(16,185,129,0.18);color:#34D399;border:1px solid rgba(16,185,129,0.45);}
+.rb-red{background:rgba(239,68,68,0.20);color:#F87171;border:1px solid rgba(239,68,68,0.55);}
+body.light .rb-prob{color:#C2410C;background:#FFF7ED;}
+body.light .rb-pe{color:#1D4ED8;background:#EFF6FF;}
+body.light .rb-dsm{color:#047857;background:#ECFDF5;}
+body.light .rb-red{color:#B91C1C;background:#FEF2F2;}
+.ref-card h4{font-size:18px;font-weight:800;margin:0;line-height:1.3;}
+.ref-card p,.ref-card li{font-size:14.5px;line-height:1.6;margin:0;}
+.ref-svg{background:#0B1220;border:1px solid rgba(148,163,184,0.22);border-radius:12px;padding:8px;width:100%;}
+body.light .ref-svg{background:#F8FAFC;border-color:#CBD5E1;}
+.ref-svg svg{width:100%;height:auto;max-height:190px;display:block;}
+.ref-ans{background:rgba(16,185,129,0.12);border-left:4px solid #10B981;border-radius:8px;padding:10px 13px;font-size:14px;line-height:1.55;}
+body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
+.ref-code{background:#090E1A;color:#E2E8F0;border:1px solid rgba(148,163,184,0.25);border-radius:10px;padding:12px 14px;font-family:'Consolas','D2Coding',monospace;font-size:12.5px;line-height:1.5;overflow-x:auto;white-space:pre;margin:0;}
+.ref-tbl{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed;}
+.ref-tbl th,.ref-tbl td{border:1px solid rgba(148,163,184,0.28);padding:7px 9px;text-align:center;word-break:keep-all;}
+.ref-tbl th{background:rgba(59,130,246,0.16);font-weight:800;}
+@media(max-width:860px){.ref-grid-2{grid-template-columns:1fr;}}
+</style>
+
 </head>
 <body>
 <header class="hud-top">
@@ -467,6 +495,45 @@ phiPn = phi * Fcr * Ag / 1000.0  # kN</div>
     </div>
   </div>
 </section>
+
+<!-- === REF-PACK-V1-START === -->
+<!-- ================= REF SLIDE 06: 미국 PE Civil 기둥 좌굴 실전 챌린지 ================= -->
+<section class="slide" data-title="글로벌 PE Civil 챌린지 — 유효좌굴길이(K)와 강재기둥 설계">
+  <div class="s-eyebrow rv d1">GLOBAL PE CIVIL CHALLENGE · COLUMN BUCKLING</div>
+  <h2 class="s-title rv d1">미국 토목 PE 실전 챌린지 — H형강 기둥의 약축 좌굴과 K값 지배 조건</h2>
+  <p class="s-sub rv d2">미국 PE Civil Exam Guide(Ch.101 Strength of Materials)의 핵심 함정인 '강축·약축 서로 다른 지점조건'을 정밀 분석합니다.</p>
+  <div class="ref-grid-2 rv d3">
+    <div class="ref-card">
+      <span class="ref-badge rb-pe">🇺🇸 미국 PE Civil 실전 문제 (Strength of Materials)</span>
+      <h4>강축(x)과 약축(y)의 경계조건이 다를 때 임계좌굴하중</h4>
+      <p>길이 <code>L = 6.0 m</code>인 H형강 기둥(<code>E = 200 GPa</code>, <code>A = 8,400 mm²</code>, <code>I_x = 1.20×10⁸ mm⁴</code>, <code>I_y = 2.00×10⁷ mm⁴</code>)이:<br>
+      • <b>강축(x-x)</b>: 양단 힌지 (<code>K_x = 1.0</code>)<br>
+      • <b>약축(y-y)</b>: 양단 고정 + 중간(<code>L/2 = 3.0 m</code>) 횡방향 가새 지지 (<code>K_y = 0.7</code>, <code>L_y = 3.0 m</code>)<br>
+      이 기둥의 <b>지배 오일러 탄성좌굴하중 P<sub>cr</sub></b>는 어느 축에서 발생하는가?</p>
+      <div class="ref-ans">
+        <b>정밀 수치 검산:</b><br>
+        ① 강축 유효길이: <code>(KL)_x = 1.0 × 6,000 = 6,000 mm</code> → <code>P_cr,x = π²(200,000)(1.20×10⁸) / 6000² = <b>6,580 kN</b></code><br>
+        ② 약축 유효길이: <code>(KL)_y = 0.7 × 3,000 = 2,100 mm</code> → <code>P_cr,y = π²(200,000)(2.00×10⁷) / 2100² = <b>8,952 kN</b></code><br>
+        ③ <b>결론:</b> 중간 가새 덕분에 약축이 강해져 <b>강축 좌굴(P<sub>cr</sub> = 6,580 kN)</b>이 지배! (무조건 약축이라고 찍으면 오답!)
+      </div>
+    </div>
+    <div class="ref-card">
+      <span class="ref-badge rb-dsm">💻 실무 설계 체크 · 탄성 vs 비탄성 좌굴 판별</span>
+      <h4>항복응력 σ<sub>y</sub> = 275 MPa 기준 오일러 공식 적용 한계</h4>
+      <table class="ref-tbl">
+        <thead><tr><th>검토 축</th><th>회전반경 r</th><th>세장비 KL/r</th><th>오일러 응력 σ<sub>cr</sub></th><th>좌굴 모드</th></tr></thead>
+        <tbody>
+          <tr><td><b>강축 (x-x)</b></td><td>119.5 mm</td><td>50.2</td><td>783.3 MPa</td><td><b>비탄성 좌굴 (σ<sub>y</sub> 초과!)</b></td></tr>
+          <tr><td><b>약축 (y-y)</b></td><td>48.8 mm</td><td>43.0</td><td>1,065.7 MPa</td><td><b>비탄성 좌굴 (σ<sub>y</sub> 초과!)</b></td></tr>
+        </tbody>
+      </table>
+      <div class="ref-ans" style="border-left-color:#F97316;background:rgba(249,115,22,0.12);">
+        <b>실무 핵심 교훈:</b> 한계세장비 <code>(KL/r)_c = π√(E/σ_y) = 84.7</code>보다 작으므로, 실제 KDS 강구조 설계에서는 오일러 식을 그대로 쓰지 않고 <b>비탄성 좌굴 곡선(KDS 14 31 10)</b>을 적용합니다!
+      </div>
+    </div>
+  </div>
+</section>
+<!-- === REF-PACK-V1-END === -->
 </main>
 <footer class="hud-bottom">
   <span>아주대학교 건설시스템공학과 &nbsp;|&nbsp; Chapter 6. 기둥</span>

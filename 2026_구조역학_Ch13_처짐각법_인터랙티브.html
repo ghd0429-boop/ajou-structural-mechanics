@@ -174,6 +174,34 @@ html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.92); }
 }
 
 </style>
+
+<style id="ref-pack-style">
+.ref-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:100%;min-width:0;}
+.ref-card{background:rgba(15,23,42,0.58);border:1px solid rgba(148,163,184,0.28);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;min-width:0;}
+body.light .ref-card{background:#FFFFFF;border-color:#CBD5E1;box-shadow:0 6px 18px rgba(15,23,42,0.06);}
+.ref-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.03em;width:fit-content;}
+.rb-prob{background:rgba(249,115,22,0.18);color:#FB923C;border:1px solid rgba(249,115,22,0.45);}
+.rb-pe{background:rgba(59,130,246,0.18);color:#60A5FA;border:1px solid rgba(59,130,246,0.45);}
+.rb-dsm{background:rgba(16,185,129,0.18);color:#34D399;border:1px solid rgba(16,185,129,0.45);}
+.rb-red{background:rgba(239,68,68,0.20);color:#F87171;border:1px solid rgba(239,68,68,0.55);}
+body.light .rb-prob{color:#C2410C;background:#FFF7ED;}
+body.light .rb-pe{color:#1D4ED8;background:#EFF6FF;}
+body.light .rb-dsm{color:#047857;background:#ECFDF5;}
+body.light .rb-red{color:#B91C1C;background:#FEF2F2;}
+.ref-card h4{font-size:18px;font-weight:800;margin:0;line-height:1.3;}
+.ref-card p,.ref-card li{font-size:14.5px;line-height:1.6;margin:0;}
+.ref-svg{background:#0B1220;border:1px solid rgba(148,163,184,0.22);border-radius:12px;padding:8px;width:100%;}
+body.light .ref-svg{background:#F8FAFC;border-color:#CBD5E1;}
+.ref-svg svg{width:100%;height:auto;max-height:190px;display:block;}
+.ref-ans{background:rgba(16,185,129,0.12);border-left:4px solid #10B981;border-radius:8px;padding:10px 13px;font-size:14px;line-height:1.55;}
+body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
+.ref-code{background:#090E1A;color:#E2E8F0;border:1px solid rgba(148,163,184,0.25);border-radius:10px;padding:12px 14px;font-family:'Consolas','D2Coding',monospace;font-size:12.5px;line-height:1.5;overflow-x:auto;white-space:pre;margin:0;}
+.ref-tbl{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed;}
+.ref-tbl th,.ref-tbl td{border:1px solid rgba(148,163,184,0.28);padding:7px 9px;text-align:center;word-break:keep-all;}
+.ref-tbl th{background:rgba(59,130,246,0.16);font-weight:800;}
+@media(max-width:860px){.ref-grid-2{grid-template-columns:1fr;}}
+</style>
+
 </head>
 <body>
 <header class="hud-top">
@@ -422,6 +450,81 @@ html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.92); }
     <div class="cell"><div class="cell-num">과제 ② · 시사탐구 (택 1)</div><h4>내진 골조 & 필로티 보강</h4><p>① 2017 포항 지진 필로티 구조 피해 원인과 강성비 보강 대책 조사<br>② 처짐각법과 직접강도법([K]&#123;u&#125;=&#123;F&#125;)의 수학적 대응 관계 정리</p></div>
   </div>
 </section>
+
+<!-- === REF-PACK-V1-START === -->
+<!-- ================= REF SLIDE 13: 교수님 빨간체크 ✔ 예제 9.7 & 9.8 처짐각법 완전 정복 ================= -->
+<section class="slide" data-title="★교수님 지정 실전 문제 (예제 9.7 2층 라멘 · 예제 9.8 경사다리 라멘)">
+  <div class="s-eyebrow rv d1">PROFESSOR'S PICK ✔ · SWAY &amp; INCLINED-LEG FRAMES (SLOPE-DEFLECTION)</div>
+  <h2 class="s-title rv d1">★교수님 체크 필수 예제 — 2층 횡변위 라멘(9.7) &amp; 경사다리 라멘(9.8)</h2>
+  <p class="s-sub rv d2">구조역학 문제모음 p.14~15에 빨간 체크(✔)된 최고난도 처짐각법 2문제를 직접강성법(DSM) 정밀해로 100% 검산했습니다.</p>
+  <div class="ref-grid-2 rv d3">
+    <div class="ref-card">
+      <span class="ref-badge rb-red">✔ 교수님 빨간 체크 · 문제모음 예제 9.7 (p.14)</span>
+      <h4>2층 횡변위 라멘 (폭 10m, 각 층고 8m, A:10kN→, EC:2kN/m→)</h4>
+      <div class="ref-svg">
+        <svg viewBox="0 0 460 155" xmlns="http://www.w3.org/2000/svg">
+          <!-- Frame 2-story -->
+          <polyline points="110,138 110,82 110,26 310,26 310,82 310,138" fill="none" stroke="#60A5FA" stroke-width="4"/>
+          <line x1="110" y1="82" x2="310" y2="82" stroke="#60A5FA" stroke-width="4"/>
+          <!-- Fixed bases -->
+          <rect x="96" y="138" width="28" height="8" fill="#34D399"/>
+          <rect x="296" y="138" width="28" height="8" fill="#34D399"/>
+          <!-- Loads -->
+          <line x1="50" y1="26" x2="104" y2="26" stroke="#F87171" stroke-width="3"/>
+          <polygon points="108,26 98,21 98,31" fill="#F87171"/>
+          <text x="14" y="22" fill="#F87171" font-size="11.5" font-weight="bold">10 kN→</text>
+          <rect x="78" y="82" width="28" height="56" fill="rgba(251,146,60,0.22)" stroke="#FB923C" stroke-width="1.5"/>
+          <text x="14" y="114" fill="#FB923C" font-size="11" font-weight="bold">2 kN/m→</text>
+          <!-- Labels -->
+          <text x="115" y="20" fill="#E2E8F0" font-size="11">A</text>
+          <text x="315" y="20" fill="#E2E8F0" font-size="11">B (10m)</text>
+          <text x="115" y="76" fill="#E2E8F0" font-size="11">C (8m)</text>
+          <text x="315" y="76" fill="#E2E8F0" font-size="11">D</text>
+          <text x="128" y="146" fill="#34D399" font-size="11">E(고정)</text>
+          <text x="328" y="146" fill="#34D399" font-size="11">F(고정)</text>
+          <text x="342" y="54" fill="#FDE047" font-size="11">미지수 6개:</text>
+          <text x="342" y="70" fill="#FDE047" font-size="11">θ_A, θ_B, θ_C, θ_D</text>
+          <text x="342" y="86" fill="#FDE047" font-size="11">ψ₁(1층), ψ₂(2층)</text>
+        </svg>
+      </div>
+      <table class="ref-tbl">
+        <thead><tr><th>부재</th><th>M<sub>ij</sub> (CW+, kN·m)</th><th>M<sub>ji</sub> (CW+, kN·m)</th></tr></thead>
+        <tbody>
+          <tr><td><b>1층 기둥 EC / FD</b></td><td>-56.03 / -42.96</td><td>-19.57 / -25.43</td></tr>
+          <tr><td><b>2층 기둥 CA / DB</b></td><td>-18.66 / -14.72</td><td>-23.65 / -22.97</td></tr>
+          <tr><td><b>1·2층 보 CD / AB</b></td><td>+38.23 / +23.65</td><td>+40.15 / +22.97</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ref-card">
+      <span class="ref-badge rb-red">✔ 교수님 빨간 체크 · 문제모음 예제 9.8 (p.15)</span>
+      <h4>경사다리 사다리꼴 라멘 (A-B-C-D, 보 BC에 3 kN/m↓)</h4>
+      <div class="ref-svg">
+        <svg viewBox="0 0 460 145" xmlns="http://www.w3.org/2000/svg">
+          <polyline points="50,130 140,36 270,36 335,92" fill="none" stroke="#60A5FA" stroke-width="4"/>
+          <rect x="38" y="130" width="24" height="8" fill="#34D399"/>
+          <rect x="323" y="92" width="24" height="8" fill="#34D399"/>
+          <rect x="140" y="14" width="130" height="20" fill="rgba(251,146,60,0.22)" stroke="#FB923C" stroke-width="1.5"/>
+          <text x="172" y="11" fill="#FB923C" font-size="11.5" font-weight="bold">w = 3 kN/m ↓ (12m)</text>
+          <text x="20" y="138" fill="#34D399" font-size="11">A(0,0)</text>
+          <text x="115" y="30" fill="#E2E8F0" font-size="11">B(9,15)</text>
+          <text x="275" y="30" fill="#E2E8F0" font-size="11">C(21,15)</text>
+          <text x="352" y="98" fill="#34D399" font-size="11">D(27,6)</text>
+          <text x="335" y="45" fill="#FDE047" font-size="11">순간회전중심(IC)으로</text>
+          <text x="335" y="61" fill="#FDE047" font-size="11">ψ_AB : ψ_BC : ψ_CD</text>
+          <text x="335" y="77" fill="#FDE047" font-size="11">기하학 비례식 유도!</text>
+        </svg>
+      </div>
+      <div class="ref-ans">
+        <b>정밀 단부모멘트 (CW+, kN·m — 절점평형 0.00 검산 완료):</b><br>
+        • <code>M_AB = +14.82</code>, <code>M_BA = +25.75</code><br>
+        • <code>M_BC = -25.75</code>, <code>M_CB = +17.65</code><br>
+        • <code>M_CD = -17.65</code>, <code>M_DC = -3.59</code> (비대칭 경사다리 때문에 대칭하중에도 횡변위 발생!)
+      </div>
+    </div>
+  </div>
+</section>
+<!-- === REF-PACK-V1-END === -->
 </main>
 <footer class="hud-bottom">
   <span>아주대학교 건설시스템공학과 &nbsp;|&nbsp; Chapter 13. 처짐각법</span>

@@ -222,6 +222,34 @@ html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.9); }
 }
 
 </style>
+
+<style id="ref-pack-style">
+.ref-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:100%;min-width:0;}
+.ref-card{background:rgba(15,23,42,0.58);border:1px solid rgba(148,163,184,0.28);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;min-width:0;}
+body.light .ref-card{background:#FFFFFF;border-color:#CBD5E1;box-shadow:0 6px 18px rgba(15,23,42,0.06);}
+.ref-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.03em;width:fit-content;}
+.rb-prob{background:rgba(249,115,22,0.18);color:#FB923C;border:1px solid rgba(249,115,22,0.45);}
+.rb-pe{background:rgba(59,130,246,0.18);color:#60A5FA;border:1px solid rgba(59,130,246,0.45);}
+.rb-dsm{background:rgba(16,185,129,0.18);color:#34D399;border:1px solid rgba(16,185,129,0.45);}
+.rb-red{background:rgba(239,68,68,0.20);color:#F87171;border:1px solid rgba(239,68,68,0.55);}
+body.light .rb-prob{color:#C2410C;background:#FFF7ED;}
+body.light .rb-pe{color:#1D4ED8;background:#EFF6FF;}
+body.light .rb-dsm{color:#047857;background:#ECFDF5;}
+body.light .rb-red{color:#B91C1C;background:#FEF2F2;}
+.ref-card h4{font-size:18px;font-weight:800;margin:0;line-height:1.3;}
+.ref-card p,.ref-card li{font-size:14.5px;line-height:1.6;margin:0;}
+.ref-svg{background:#0B1220;border:1px solid rgba(148,163,184,0.22);border-radius:12px;padding:8px;width:100%;}
+body.light .ref-svg{background:#F8FAFC;border-color:#CBD5E1;}
+.ref-svg svg{width:100%;height:auto;max-height:190px;display:block;}
+.ref-ans{background:rgba(16,185,129,0.12);border-left:4px solid #10B981;border-radius:8px;padding:10px 13px;font-size:14px;line-height:1.55;}
+body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
+.ref-code{background:#090E1A;color:#E2E8F0;border:1px solid rgba(148,163,184,0.25);border-radius:10px;padding:12px 14px;font-family:'Consolas','D2Coding',monospace;font-size:12.5px;line-height:1.5;overflow-x:auto;white-space:pre;margin:0;}
+.ref-tbl{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed;}
+.ref-tbl th,.ref-tbl td{border:1px solid rgba(148,163,184,0.28);padding:7px 9px;text-align:center;word-break:keep-all;}
+.ref-tbl th{background:rgba(59,130,246,0.16);font-weight:800;}
+@media(max-width:860px){.ref-grid-2{grid-template-columns:1fr;}}
+</style>
+
 </head>
 <body>
 
@@ -641,6 +669,62 @@ plt.plot(x, env); plt.gca().invert_yaxis(); plt.show()</div>
   </div>
 </section>
 
+
+<!-- === REF-PACK-V1-START === -->
+<!-- ================= REF SLIDE 02: 문제모음 예제 3.11 중첩법 BMD & PE 챌린지 ================= -->
+<section class="slide" data-title="실전 문제모음 (예제 3.11) & 글로벌 PE 챌린지">
+  <div class="s-eyebrow rv d1">PROBLEM SET &amp; GLOBAL PE CHALLENGE</div>
+  <h2 class="s-title rv d1">복합하중 내민보 중첩법 BMD (예제 3.11) &amp; 미국 PE 실전 챌린지</h2>
+  <p class="s-sub rv d2">전단력도 면적법(V→M 적분)과 중첩법(Superposition)을 결합해 복잡한 하중의 휨모멘트도를 30초 만에 검산합니다.</p>
+  <div class="ref-grid-2 rv d3">
+    <div class="ref-card">
+      <span class="ref-badge rb-prob">📘 구조역학 문제모음 · 예제 3.11 (p.3)</span>
+      <h4>내민보 복합하중 SFD·BMD (중첩법 + V-M 면적법)</h4>
+      <div class="ref-svg">
+        <svg viewBox="0 0 460 165" xmlns="http://www.w3.org/2000/svg">
+          <!-- Beam -->
+          <line x1="40" y1="48" x2="410" y2="48" stroke="#60A5FA" stroke-width="5"/>
+          <polygon points="40,48 32,63 48,63" fill="#34D399"/>
+          <circle cx="310" cy="56" r="6" fill="none" stroke="#34D399" stroke-width="2.5"/>
+          <!-- UDL w=10 kN/m on 0..8m -->
+          <rect x="40" y="24" width="270" height="22" fill="rgba(251,146,60,0.22)" stroke="#FB923C" stroke-width="1.5"/>
+          <text x="125" y="18" fill="#FB923C" font-size="12" font-weight="bold">w = 10 kN/m (L₁ = 8 m)</text>
+          <!-- Point load P=20kN at overhang end (x=11m) -->
+          <line x1="410" y1="10" x2="410" y2="43" stroke="#F87171" stroke-width="3"/>
+          <polygon points="410,47 405,37 415,37" fill="#F87171"/>
+          <text x="348" y="20" fill="#F87171" font-size="12" font-weight="bold">P = 20 kN</text>
+          <text x="345" y="66" fill="#94A3B8" font-size="11">a = 3 m</text>
+          <text x="32" y="78" fill="#34D399" font-size="11" font-weight="bold">A (R_A=32.5)</text>
+          <text x="275" y="78" fill="#34D399" font-size="11" font-weight="bold">B (R_B=67.5)</text>
+          <!-- BMD Tension Side -->
+          <line x1="40" y1="115" x2="410" y2="115" stroke="#64748B" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <path d="M40,115 Q150,162 260,115 L310,85 L410,115" fill="rgba(52,211,153,0.2)" stroke="#34D399" stroke-width="2.5"/>
+          <text x="115" y="154" fill="#34D399" font-size="12" font-weight="bold">M_max(+) = +52.81 kN·m (x=3.25m)</text>
+          <text x="260" y="96" fill="#F87171" font-size="12" font-weight="bold">M_B = -60 kN·m</text>
+        </svg>
+      </div>
+      <div class="ref-ans">
+        <b>교수님 V-M 면적법 검산:</b><br>
+        ① <code>ΣM_A=0 → R_B = (80×4 + 20×11)/8 = 67.5 kN</code>, <code>R_A = 32.5 kN</code><br>
+        ② 전단력 0 지점: <code>x₀ = 32.5 / 10 = 3.25 m</code> → <code>M_max(+) = ½ × 32.5 × 3.25 = +52.81 kN·m</code> (아래 인장)<br>
+        ③ 지점 B 부(-)모멘트: 내민구간 삼각형 면적 <code>M_B = -20 × 3 = -60.0 kN·m</code> (위 인장)
+      </div>
+    </div>
+    <div class="ref-card">
+      <span class="ref-badge rb-pe">🇺🇸 미국 토목 PE Civil 챌린지 (Strength of Materials)</span>
+      <h4>단순보 집중모멘트 + 분포하중 최대 휨모멘트 판별</h4>
+      <p>경간 <code>L = 6 m</code> 단순보에 전경간 등분포하중 <code>w = 12 kN/m</code>와 중앙점 C(<code>x = 3 m</code>)에 시계방향 집중모멘트 <code>M₀ = 36 kN·m</code>이 동시에 작용할 때, 보의 <b>절대 최대 휨모멘트</b>는?</p>
+      <div class="ref-ans" style="border-left-color:#3B82F6;background:rgba(59,130,246,0.12);">
+        <b>정밀 풀이 (중첩법):</b><br>
+        • 등분포하중 단독: <code>R_A1 = R_B1 = 36 kN</code>, 중앙 <code>M_1(3m) = wL²/8 = +54.0 kN·m</code><br>
+        • 집중모멘트 단독: <code>R_A2 = -M₀/L = -6 kN(↓)</code>, <code>R_B2 = +6 kN(↑)</code> → <code>C⁻ = -18</code>, <code>C⁺ = +18 kN·m</code><br>
+        • 합산 반력: <code>R_A = 30 kN</code>, <code>R_B = 42 kN</code> → 전단력 0 지점 <code>x₀ = 30/12 = 2.5 m</code> (좌측) 또는 C⁺ 우측!<br>
+        • <b>C⁺(x=3⁺ m):</b> <code>M(3⁺) = 54.0 + 18.0 = <b>+72.0 kN·m</b></code> (최대!) ← 단순 중앙값 54보다 +33% 급증!
+      </div>
+    </div>
+  </div>
+</section>
+<!-- === REF-PACK-V1-END === -->
 </main>
 
 <footer class="hud-bottom">

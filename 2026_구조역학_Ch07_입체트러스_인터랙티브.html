@@ -101,6 +101,34 @@ html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.92); }
   .slide { position: static !important; opacity: 1 !important; visibility: visible !important; transform: none !important; page-break-after: always; min-height: 100vh; }
 }
 </style>
+
+<style id="ref-pack-style">
+.ref-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:100%;min-width:0;}
+.ref-card{background:rgba(15,23,42,0.58);border:1px solid rgba(148,163,184,0.28);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;min-width:0;}
+body.light .ref-card{background:#FFFFFF;border-color:#CBD5E1;box-shadow:0 6px 18px rgba(15,23,42,0.06);}
+.ref-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.03em;width:fit-content;}
+.rb-prob{background:rgba(249,115,22,0.18);color:#FB923C;border:1px solid rgba(249,115,22,0.45);}
+.rb-pe{background:rgba(59,130,246,0.18);color:#60A5FA;border:1px solid rgba(59,130,246,0.45);}
+.rb-dsm{background:rgba(16,185,129,0.18);color:#34D399;border:1px solid rgba(16,185,129,0.45);}
+.rb-red{background:rgba(239,68,68,0.20);color:#F87171;border:1px solid rgba(239,68,68,0.55);}
+body.light .rb-prob{color:#C2410C;background:#FFF7ED;}
+body.light .rb-pe{color:#1D4ED8;background:#EFF6FF;}
+body.light .rb-dsm{color:#047857;background:#ECFDF5;}
+body.light .rb-red{color:#B91C1C;background:#FEF2F2;}
+.ref-card h4{font-size:18px;font-weight:800;margin:0;line-height:1.3;}
+.ref-card p,.ref-card li{font-size:14.5px;line-height:1.6;margin:0;}
+.ref-svg{background:#0B1220;border:1px solid rgba(148,163,184,0.22);border-radius:12px;padding:8px;width:100%;}
+body.light .ref-svg{background:#F8FAFC;border-color:#CBD5E1;}
+.ref-svg svg{width:100%;height:auto;max-height:190px;display:block;}
+.ref-ans{background:rgba(16,185,129,0.12);border-left:4px solid #10B981;border-radius:8px;padding:10px 13px;font-size:14px;line-height:1.55;}
+body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
+.ref-code{background:#090E1A;color:#E2E8F0;border:1px solid rgba(148,163,184,0.25);border-radius:10px;padding:12px 14px;font-family:'Consolas','D2Coding',monospace;font-size:12.5px;line-height:1.5;overflow-x:auto;white-space:pre;margin:0;}
+.ref-tbl{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed;}
+.ref-tbl th,.ref-tbl td{border:1px solid rgba(148,163,184,0.28);padding:7px 9px;text-align:center;word-break:keep-all;}
+.ref-tbl th{background:rgba(59,130,246,0.16);font-weight:800;}
+@media(max-width:860px){.ref-grid-2{grid-template-columns:1fr;}}
+</style>
+
 </head>
 <body>
 <header class="hud-top">
@@ -262,6 +290,47 @@ for i, val in enumerate(N, 1):
     </div>
   </div>
 </section>
+
+<!-- === REF-PACK-V1-START === -->
+<!-- ================= REF SLIDE 07: 문제모음 예제 4.12 3D 입체트러스 & Kassimali DSM 코드 ================= -->
+<section class="slide" data-title="실전 문제모음 (예제 4.12) & Kassimali 3D 직접강성법(DSM)">
+  <div class="s-eyebrow rv d1">PROBLEM SET &amp; KASSIMALI MATRIX ANALYSIS (DSM)</div>
+  <h2 class="s-title rv d1">3D 입체트러스 실전 (예제 4.12) &amp; 직접강성법(DSM) Colab 검산</h2>
+  <p class="s-sub rv d2">구조역학 문제모음 p.5 예제 4.12(구지점·슬롯롤러·짧은링크)의 6개 공간 평형식과 Kassimali 매트릭스 원서의 3D 직접강성법을 연결합니다.</p>
+  <div class="ref-grid-2 rv d3">
+    <div class="ref-card">
+      <span class="ref-badge rb-prob">📘 문제모음 예제 4.12 (p.5) · 3D 지점 반력 6개</span>
+      <h4>구지점(D) · 슬롯롤러(B) · 짧은링크(A) 공간 평형 전략</h4>
+      <ul style="padding-left:18px;display:flex;flex-direction:column;gap:6px;">
+        <li><b>D점 (구지점, Ball-and-Socket):</b> 3방향 반력 <code>D_x, D_y, D_z</code></li>
+        <li><b>B점 (홈파진 롤러, Slotted Roller):</b> 2방향 반력 <code>B_x, B_y</code> (z방향 자유)</li>
+        <li><b>A점 (짧은 링크, Short Link):</b> 1방향 반력 <code>A_y</code></li>
+        <li><b>총 반력 수 r = 3 + 2 + 1 = 6개</b> → 3D 강체 평형방정식 6개(<code>ΣF_x,y,z=0, ΣM_x,y,z=0</code>)로 정정 해석!</li>
+      </ul>
+      <div class="ref-ans">
+        <b>영부재(Zero-Force Member) 3D 판별법:</b><br>
+        한 절점에 외력이 없고, 모이는 부재 중 <b>1개만 동일 평면 밖에 존재</b>하면 그 부재는 즉시 <b>영부재(N = 0)</b>!
+      </div>
+    </div>
+    <div class="ref-card">
+      <span class="ref-badge rb-dsm">💻 Kassimali 2nd Ed · 3D 트러스 직접강성법(DSM) Colab</span>
+      <h4>6×6 공간 트러스 요소 강성행렬 <code>k_e = (EA/L) · [λᵀλ]</code></h4>
+      <pre class="ref-code">import numpy as np
+
+def k_truss_3d(p1, p2, EA=1e5):
+    v = np.array(p2, float) - np.array(p1, float)
+    L = np.linalg.norm(v)
+    cx, cy, cz = v / L               # 방향여현 (Kassimali Ch.8)
+    g = np.array([-cx,-cy,-cz, cx,cy,cz]).reshape(6,1)
+    return (EA / L) * (g @ g.T), L   # 6x6 전역 강성행렬
+
+# 예: 3D 삼각대(Tripod) 정점 E(0,0,6)에 하중 [0, 10, -20] kN
+# 모든 부재의 (cx, cy, cz)만 넣으면 3D 변위 u와 전 부재력 N 자동 산출!</pre>
+      <p style="font-size:13px;opacity:.85;">→ 손계산 방향여현(<code>l, m, n</code>)이 그대로 유한요소해석(MIDAS·ABAQUS)의 전역 강성행렬 <b>K</b>가 됩니다!</p>
+    </div>
+  </div>
+</section>
+<!-- === REF-PACK-V1-END === -->
 </main>
 <footer class="hud-bottom">
   <span>아주대학교 건설시스템공학과 &nbsp;|&nbsp; Chapter 7. 입체트러스</span>

@@ -224,6 +224,34 @@ html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.9); }
 }
 
 </style>
+
+<style id="ref-pack-style">
+.ref-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:100%;min-width:0;}
+.ref-card{background:rgba(15,23,42,0.58);border:1px solid rgba(148,163,184,0.28);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;min-width:0;}
+body.light .ref-card{background:#FFFFFF;border-color:#CBD5E1;box-shadow:0 6px 18px rgba(15,23,42,0.06);}
+.ref-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.03em;width:fit-content;}
+.rb-prob{background:rgba(249,115,22,0.18);color:#FB923C;border:1px solid rgba(249,115,22,0.45);}
+.rb-pe{background:rgba(59,130,246,0.18);color:#60A5FA;border:1px solid rgba(59,130,246,0.45);}
+.rb-dsm{background:rgba(16,185,129,0.18);color:#34D399;border:1px solid rgba(16,185,129,0.45);}
+.rb-red{background:rgba(239,68,68,0.20);color:#F87171;border:1px solid rgba(239,68,68,0.55);}
+body.light .rb-prob{color:#C2410C;background:#FFF7ED;}
+body.light .rb-pe{color:#1D4ED8;background:#EFF6FF;}
+body.light .rb-dsm{color:#047857;background:#ECFDF5;}
+body.light .rb-red{color:#B91C1C;background:#FEF2F2;}
+.ref-card h4{font-size:18px;font-weight:800;margin:0;line-height:1.3;}
+.ref-card p,.ref-card li{font-size:14.5px;line-height:1.6;margin:0;}
+.ref-svg{background:#0B1220;border:1px solid rgba(148,163,184,0.22);border-radius:12px;padding:8px;width:100%;}
+body.light .ref-svg{background:#F8FAFC;border-color:#CBD5E1;}
+.ref-svg svg{width:100%;height:auto;max-height:190px;display:block;}
+.ref-ans{background:rgba(16,185,129,0.12);border-left:4px solid #10B981;border-radius:8px;padding:10px 13px;font-size:14px;line-height:1.55;}
+body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
+.ref-code{background:#090E1A;color:#E2E8F0;border:1px solid rgba(148,163,184,0.25);border-radius:10px;padding:12px 14px;font-family:'Consolas','D2Coding',monospace;font-size:12.5px;line-height:1.5;overflow-x:auto;white-space:pre;margin:0;}
+.ref-tbl{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed;}
+.ref-tbl th,.ref-tbl td{border:1px solid rgba(148,163,184,0.28);padding:7px 9px;text-align:center;word-break:keep-all;}
+.ref-tbl th{background:rgba(59,130,246,0.16);font-weight:800;}
+@media(max-width:860px){.ref-grid-2{grid-template-columns:1fr;}}
+</style>
+
 </head>
 <body>
 <header class="hud-top">
@@ -467,6 +495,58 @@ plt.plot(ratios, H, label="H"); plt.plot(ratios, Tmax, label="T_max"); plt.legen
     </div>
   </div>
 </section>
+
+<!-- === REF-PACK-V1-START === -->
+<!-- ================= REF SLIDE 05: 문제모음 예제 5.3 포물선 vs 원호 아치 & 예제 5.5 케이블 ================= -->
+<section class="slide" data-title="실전 문제모음 (예제 5.3 포물선 vs 원호 아치 · 예제 5.5 케이블)">
+  <div class="s-eyebrow rv d1">PROBLEM SET · PARABOLIC VS CIRCULAR ARCH &amp; CABLE</div>
+  <h2 class="s-title rv d1">왜 아치는 포물선이어야 하는가? (예제 5.3) &amp; 파이프 케이블 신장량 (예제 5.5)</h2>
+  <p class="s-sub rv d2">같은 경간(100m)·높이(50m)·하중(2 kN/m)에서 포물선 아치와 원호 아치의 단면력 차이를 정밀 수치로 증명합니다.</p>
+  <div class="ref-grid-2 rv d3">
+    <div class="ref-card">
+      <span class="ref-badge rb-prob">📘 문제모음 예제 5.3 (p.6) · 포물선 vs 원호 아치</span>
+      <h4>L = 100 m, h = 50 m, q = 2 kN/m → x = 25 m (D점) 비교</h4>
+      <div class="ref-svg">
+        <svg viewBox="0 0 460 150" xmlns="http://www.w3.org/2000/svg">
+          <!-- Baseline -->
+          <line x1="30" y1="132" x2="430" y2="132" stroke="#64748B" stroke-width="1.5"/>
+          <!-- Circular Arch (semicircle) -->
+          <path d="M40,132 A190,110 0 0,1 420,132" fill="none" stroke="#F87171" stroke-width="2.5" stroke-dasharray="6,4"/>
+          <!-- Parabolic Arch -->
+          <path d="M40,132 Q230,-88 420,132" fill="none" stroke="#34D399" stroke-width="3.5"/>
+          <!-- Point D at x=25m (svg x=135) -->
+          <circle cx="135" cy="50" r="5" fill="#34D399"/>
+          <circle cx="135" cy="36" r="5" fill="#F87171"/>
+          <text x="144" y="34" fill="#F87171" font-size="11.5" font-weight="bold">원호 D (y=43.30m) → M_D = -290.1 kN·m!</text>
+          <text x="144" y="60" fill="#34D399" font-size="11.5" font-weight="bold">포물선 D (y=37.50m) → M_D = 0.00 kN·m!</text>
+          <text x="34" y="146" fill="#94A3B8" font-size="11">A (V_A=100kN, H=50kN)</text>
+          <text x="345" y="146" fill="#94A3B8" font-size="11">B (L=100m)</text>
+        </svg>
+      </div>
+      <table class="ref-tbl">
+        <thead><tr><th>D점 (x=25m)</th><th>높이 y</th><th>접선각 θ</th><th>휨모멘트 M_D</th><th>전단력 V_D</th><th>축력 N_D</th></tr></thead>
+        <tbody>
+          <tr style="background:rgba(16,185,129,0.12);"><td><b>포물선 아치</b></td><td>37.50 m</td><td>45.0°</td><td><b>0.00 kN·m</b></td><td><b>0.00 kN</b></td><td>-70.71 kN</td></tr>
+          <tr style="background:rgba(239,68,68,0.12);"><td><b>원호 아치</b></td><td>43.30 m</td><td>30.0°</td><td><b>-290.06 kN·m</b></td><td>+18.30 kN</td><td>-68.30 kN</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="ref-card">
+      <span class="ref-badge rb-prob">📘 문제모음 예제 5.5 (p.6) · 온수파이프 지지 케이블</span>
+      <h4>비대칭 지지 케이블 최대장력 &amp; 탄성 신장량 계산</h4>
+      <p>경간 <code>l = 36 m</code>, 지점 높이차 <code>5 m</code>, 저점 처짐 <code>h_A = 5.83 m</code> (<code>h_B = 10.83 m</code>).<br>
+      직경 25 cm 온수파이프(관 60 + 피복 7.5 + 물 481.55 = <b><code>w = 549.05 N/m</code></b>), <code>E = 2.1×10⁷ N/cm²</code>, <code>A = 200 cm²</code>.</p>
+      <div class="ref-ans">
+        <b>정밀 풀이:</b><br>
+        ① 저점 위치: <code>x_A / x_B = √(5.83/10.83) = 0.7337</code> → <b><code>x_A = 15.24 m</code>, <code>x_B = 20.76 m</code></b><br>
+        ② 수평장력: <code>H = w·x_A² / (2h_A) = 549.05 × 15.24² / (2×5.83) = <b>10.93 kN</b></code><br>
+        ③ B점 최대장력: <code>T_max = H·√(1 + (2h_B/x_B)²) = <b>15.79 kN</b></code><br>
+        ④ 케이블 총장 <code>L ≈ 41.25 m</code> → 탄성 신장량 <code>ΔL ≈ H·L / (EA) = <b>0.107 mm</b></code>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- === REF-PACK-V1-END === -->
 </main>
 <footer class="hud-bottom">
   <span>아주대학교 건설시스템공학과 &nbsp;|&nbsp; Chapter 5. 아치와 케이블</span>

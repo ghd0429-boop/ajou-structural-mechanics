@@ -224,6 +224,34 @@ html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.9); }
 }
 
 </style>
+
+<style id="ref-pack-style">
+.ref-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:100%;min-width:0;}
+.ref-card{background:rgba(15,23,42,0.58);border:1px solid rgba(148,163,184,0.28);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;min-width:0;}
+body.light .ref-card{background:#FFFFFF;border-color:#CBD5E1;box-shadow:0 6px 18px rgba(15,23,42,0.06);}
+.ref-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.03em;width:fit-content;}
+.rb-prob{background:rgba(249,115,22,0.18);color:#FB923C;border:1px solid rgba(249,115,22,0.45);}
+.rb-pe{background:rgba(59,130,246,0.18);color:#60A5FA;border:1px solid rgba(59,130,246,0.45);}
+.rb-dsm{background:rgba(16,185,129,0.18);color:#34D399;border:1px solid rgba(16,185,129,0.45);}
+.rb-red{background:rgba(239,68,68,0.20);color:#F87171;border:1px solid rgba(239,68,68,0.55);}
+body.light .rb-prob{color:#C2410C;background:#FFF7ED;}
+body.light .rb-pe{color:#1D4ED8;background:#EFF6FF;}
+body.light .rb-dsm{color:#047857;background:#ECFDF5;}
+body.light .rb-red{color:#B91C1C;background:#FEF2F2;}
+.ref-card h4{font-size:18px;font-weight:800;margin:0;line-height:1.3;}
+.ref-card p,.ref-card li{font-size:14.5px;line-height:1.6;margin:0;}
+.ref-svg{background:#0B1220;border:1px solid rgba(148,163,184,0.22);border-radius:12px;padding:8px;width:100%;}
+body.light .ref-svg{background:#F8FAFC;border-color:#CBD5E1;}
+.ref-svg svg{width:100%;height:auto;max-height:190px;display:block;}
+.ref-ans{background:rgba(16,185,129,0.12);border-left:4px solid #10B981;border-radius:8px;padding:10px 13px;font-size:14px;line-height:1.55;}
+body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
+.ref-code{background:#090E1A;color:#E2E8F0;border:1px solid rgba(148,163,184,0.25);border-radius:10px;padding:12px 14px;font-family:'Consolas','D2Coding',monospace;font-size:12.5px;line-height:1.5;overflow-x:auto;white-space:pre;margin:0;}
+.ref-tbl{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed;}
+.ref-tbl th,.ref-tbl td{border:1px solid rgba(148,163,184,0.28);padding:7px 9px;text-align:center;word-break:keep-all;}
+.ref-tbl th{background:rgba(59,130,246,0.16);font-weight:800;}
+@media(max-width:860px){.ref-grid-2{grid-template-columns:1fr;}}
+</style>
+
 </head>
 <body>
 <header class="hud-top">
@@ -486,6 +514,82 @@ print(f"절대최대모멘트 M_abs = {M_env.max():.2f} kN·m")</div>
     </div>
   </div>
 </section>
+
+<!-- === REF-PACK-V1-START === -->
+<!-- ================= REF SLIDE 04: 문제모음 예제 6.20 & 6.23 트럭 절대최대모멘트 ================= -->
+<section class="slide" data-title="실전 문제모음 (예제 6.20·6.23) 트럭 이동하중 절대최대모멘트">
+  <div class="s-eyebrow rv d1">PROBLEM SET · MOVING TRUCK LOADS &amp; ABSOLUTE MAX MOMENT</div>
+  <h2 class="s-title rv d1">다축 트럭 이동하중 실전 (예제 6.20 · 6.23) — 절대최대모멘트 완전 정복</h2>
+  <p class="s-sub rv d2">구조역학 문제모음 p.8의 3축·4축 트럭 실전 예제를 영향선 및 절대최대모멘트 정리로 100% 수치 검산합니다.</p>
+  <div class="ref-grid-2 rv d3">
+    <div class="ref-card">
+      <span class="ref-badge rb-prob">📘 문제모음 예제 6.20 (p.8) · 내민보 최대(+)전단력</span>
+      <h4>3축 트럭(5-20-15 kN, 간격 3m·9m) → B점 최대(+)전단력</h4>
+      <div class="ref-svg">
+        <svg viewBox="0 0 460 155" xmlns="http://www.w3.org/2000/svg">
+          <!-- Beam A(0)-B(12)-C(20)-End(26) -->
+          <line x1="30" y1="52" x2="420" y2="52" stroke="#60A5FA" stroke-width="4.5"/>
+          <polygon points="30,52 22,66 38,66" fill="#34D399"/>
+          <circle cx="330" cy="59" r="5.5" fill="none" stroke="#34D399" stroke-width="2.5"/>
+          <text x="24" y="80" fill="#34D399" font-size="11">A(0m)</text>
+          <text x="195" y="45" fill="#FDE047" font-size="11" font-weight="bold">B(12m)</text>
+          <text x="320" y="80" fill="#34D399" font-size="11">C(20m)</text>
+          <text x="405" y="72" fill="#94A3B8" font-size="11">26m</text>
+          <!-- Truck loads placed at optimal: 20kN at B+(12+), 15kN at 21m, 5kN at 9m -->
+          <line x1="210" y1="12" x2="210" y2="48" stroke="#F87171" stroke-width="3"/>
+          <text x="196" y="10" fill="#F87171" font-size="11" font-weight="bold">20kN</text>
+          <line x1="165" y1="22" x2="165" y2="48" stroke="#FB923C" stroke-width="2.5"/>
+          <text x="152" y="18" fill="#FB923C" font-size="11">5kN</text>
+          <line x1="345" y1="16" x2="345" y2="48" stroke="#FB923C" stroke-width="2.5"/>
+          <text x="332" y="13" fill="#FB923C" font-size="11">15kN</text>
+          <!-- IL for V_B -->
+          <line x1="30" y1="118" x2="420" y2="118" stroke="#64748B" stroke-width="1.5"/>
+          <polygon points="30,118 210,148 210,118" fill="rgba(248,113,113,0.22)" stroke="#F87171" stroke-width="2"/>
+          <polygon points="210,118 210,94 330,118" fill="rgba(52,211,153,0.25)" stroke="#34D399" stroke-width="2"/>
+          <polygon points="330,118 420,136 420,118" fill="rgba(248,113,113,0.22)" stroke="#F87171" stroke-width="2"/>
+          <text x="215" y="92" fill="#34D399" font-size="11" font-weight="bold">+0.40</text>
+          <text x="172" y="150" fill="#F87171" font-size="11">-0.60</text>
+          <text x="392" y="148" fill="#F87171" font-size="11">-0.30</text>
+        </svg>
+      </div>
+      <div class="ref-ans">
+        <b>최대(+)전단력 배치:</b> 가장 큰 <b>20 kN</b> 차륜을 <code>B⁺(12⁺ m)</code> 정점(<code>+0.40</code>)에 배치!<br>
+        • <code>V_B,max(+) = 20(+0.40) + 15(-0.05) + 5(-0.45) = 8.00 - 0.75 - 2.25 = <b>+5.00 kN</b></code>
+      </div>
+    </div>
+    <div class="ref-card">
+      <span class="ref-badge rb-prob">📘 문제모음 예제 6.23 (p.8) · 절대최대모멘트</span>
+      <h4>4축 트럭(4-6-4-2 kN, 간격 6m-1m-2m), 단순보 L = 20 m</h4>
+      <div class="ref-svg">
+        <svg viewBox="0 0 460 140" xmlns="http://www.w3.org/2000/svg">
+          <line x1="30" y1="88" x2="430" y2="88" stroke="#60A5FA" stroke-width="5"/>
+          <polygon points="30,88 22,102 38,102" fill="#34D399"/>
+          <circle cx="430" cy="95" r="5.5" fill="none" stroke="#34D399" stroke-width="2.5"/>
+          <line x1="230" y1="22" x2="230" y2="112" stroke="#FDE047" stroke-width="1.5" stroke-dasharray="4,3"/>
+          <text x="206" y="126" fill="#FDE047" font-size="11" font-weight="bold">보 중앙 (10m)</text>
+          <!-- Resultant R=16 at 9.5625m, 6kN at 10.4375m -->
+          <line x1="221" y1="34" x2="221" y2="84" stroke="#34D399" stroke-width="3" stroke-dasharray="3,2"/>
+          <text x="172" y="30" fill="#34D399" font-size="11" font-weight="bold">R=16kN</text>
+          <line x1="239" y1="42" x2="239" y2="84" stroke="#F87171" stroke-width="3.5"/>
+          <text x="234" y="36" fill="#F87171" font-size="11" font-weight="bold">6kN ★</text>
+          <line x1="119" y1="54" x2="119" y2="84" stroke="#FB923C" stroke-width="2.5"/>
+          <text x="108" y="48" fill="#FB923C" font-size="11">4kN</text>
+          <line x1="259" y1="54" x2="259" y2="84" stroke="#FB923C" stroke-width="2.5"/>
+          <text x="256" y="48" fill="#FB923C" font-size="11">4kN</text>
+          <line x1="299" y1="62" x2="299" y2="84" stroke="#FB923C" stroke-width="2.5"/>
+          <text x="292" y="56" fill="#FB923C" font-size="11">2kN</text>
+        </svg>
+      </div>
+      <div class="ref-ans">
+        <b>절대최대모멘트 정리 (100% 검산):</b><br>
+        ① 합력 <code>R = 4+6+4+2 = 16 kN</code>, 후륜(4kN) 기준 도심 <code>x̄ = (6×6 + 4×7 + 2×9)/16 = 5.125 m</code><br>
+        ② 합력에 가장 가까운 <b>6 kN 차륜</b>(거리 <code>d = 0.875 m</code>)과 합력 R의 중점을 <b>보 중앙(10 m)</b>에 배치! (6kN 위치 <code>x = 10.4375 m</code>)<br>
+        ③ <b>절대최대모멘트: <code>M_abs,max = 63.15 kN·m</code></b> (4kN 하부 61.70, 2kN 하부 52.00보다 최대!)
+      </div>
+    </div>
+  </div>
+</section>
+<!-- === REF-PACK-V1-END === -->
 </main>
 <footer class="hud-bottom">
   <span>아주대학교 건설시스템공학과 &nbsp;|&nbsp; Chapter 4. 영향선과 이동하중</span>

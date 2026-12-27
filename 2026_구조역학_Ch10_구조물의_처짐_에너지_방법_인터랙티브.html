@@ -229,6 +229,34 @@ html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.9); }
 }
 
 </style>
+
+<style id="ref-pack-style">
+.ref-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:100%;min-width:0;}
+.ref-card{background:rgba(15,23,42,0.58);border:1px solid rgba(148,163,184,0.28);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;min-width:0;}
+body.light .ref-card{background:#FFFFFF;border-color:#CBD5E1;box-shadow:0 6px 18px rgba(15,23,42,0.06);}
+.ref-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.03em;width:fit-content;}
+.rb-prob{background:rgba(249,115,22,0.18);color:#FB923C;border:1px solid rgba(249,115,22,0.45);}
+.rb-pe{background:rgba(59,130,246,0.18);color:#60A5FA;border:1px solid rgba(59,130,246,0.45);}
+.rb-dsm{background:rgba(16,185,129,0.18);color:#34D399;border:1px solid rgba(16,185,129,0.45);}
+.rb-red{background:rgba(239,68,68,0.20);color:#F87171;border:1px solid rgba(239,68,68,0.55);}
+body.light .rb-prob{color:#C2410C;background:#FFF7ED;}
+body.light .rb-pe{color:#1D4ED8;background:#EFF6FF;}
+body.light .rb-dsm{color:#047857;background:#ECFDF5;}
+body.light .rb-red{color:#B91C1C;background:#FEF2F2;}
+.ref-card h4{font-size:18px;font-weight:800;margin:0;line-height:1.3;}
+.ref-card p,.ref-card li{font-size:14.5px;line-height:1.6;margin:0;}
+.ref-svg{background:#0B1220;border:1px solid rgba(148,163,184,0.22);border-radius:12px;padding:8px;width:100%;}
+body.light .ref-svg{background:#F8FAFC;border-color:#CBD5E1;}
+.ref-svg svg{width:100%;height:auto;max-height:190px;display:block;}
+.ref-ans{background:rgba(16,185,129,0.12);border-left:4px solid #10B981;border-radius:8px;padding:10px 13px;font-size:14px;line-height:1.55;}
+body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
+.ref-code{background:#090E1A;color:#E2E8F0;border:1px solid rgba(148,163,184,0.25);border-radius:10px;padding:12px 14px;font-family:'Consolas','D2Coding',monospace;font-size:12.5px;line-height:1.5;overflow-x:auto;white-space:pre;margin:0;}
+.ref-tbl{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed;}
+.ref-tbl th,.ref-tbl td{border:1px solid rgba(148,163,184,0.28);padding:7px 9px;text-align:center;word-break:keep-all;}
+.ref-tbl th{background:rgba(59,130,246,0.16);font-weight:800;}
+@media(max-width:860px){.ref-grid-2{grid-template-columns:1fr;}}
+</style>
+
 </head>
 <body>
 <header class="hud-top">
@@ -553,6 +581,38 @@ html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.9); }
     </div>
   </div>
 </section>
+
+<!-- === REF-PACK-V1-START === -->
+<!-- ================= REF SLIDE 10: 문제모음 예제 7.11·7.12·7.16 제작오차 & 온도변화 가상일법 ================= -->
+<section class="slide" data-title="실전 문제모음 (예제 7.11·7.12·7.16) 제작오차 & 온도변화 가상일법">
+  <div class="s-eyebrow rv d1">PROBLEM SET · FABRICATION ERROR &amp; THERMAL DEFLECTION</div>
+  <h2 class="s-title rv d1">트러스 제작오차·온도변화 (예제 7.11·7.12) &amp; 라멘 상하 온도차 (예제 7.16)</h2>
+  <p class="s-sub rv d2">외력이 0이어도 제작오차(ΔL₀)와 온도구배(ΔT)만으로 구조물은 크게 처집니다! 가상일법 1줄 공식으로 완벽 해결합니다.</p>
+  <div class="ref-grid-2 rv d3">
+    <div class="ref-card">
+      <span class="ref-badge rb-prob">📘 문제모음 예제 7.11~7.12 (p.10) · 트러스 제작오차 &amp; 온도</span>
+      <h4>단위하중법 통합 공식: <code>1·Δ = Σ n·(NL/EA + α·ΔT·L + ΔL₀)</code></h4>
+      <ul style="padding-left:18px;display:flex;flex-direction:column;gap:6px;">
+        <li><b>예제 7.11 (제작오차):</b> 특정 부재가 설계보다 <code>ΔL₀ = +50 mm</code> 길게 제작됨 → 그 부재의 가상단위하중 부재력 <code>n</code>만 구해 곱하면 즉시 처짐 산출! (<code>Δ = n · ΔL₀</code>)</li>
+        <li><b>예제 7.12 (온도변화):</b> 상현재만 여름철 햇빛으로 <code>ΔT = +20°C</code> 상승(<code>α = 1.2×10⁻⁵ /°C</code>) → <code>Δ = Σ n_i · α · ΔT · L_i</code></li>
+      </ul>
+      <div class="ref-ans">
+        <b>교수님 실전 핵심 팁:</b> 정정트러스에 온도·제작오차가 생겨도 <b>부재력(응력)은 0</b>이지만, <b>변위(처짐)는 발생</b>합니다! 반면 <b>부정정 트러스</b>에서는 구속 때문에 막대한 <b>온도응력</b>이 발생합니다!
+      </div>
+    </div>
+    <div class="ref-card">
+      <span class="ref-badge rb-prob">📘 문제모음 예제 7.16 (p.10) · 라멘 상하 온도차 ΔT_G = 10°C</span>
+      <h4>보·라멘 단면 상·하부 온도구배(Thermal Gradient) 가상일법</h4>
+      <p>보의 깊이 <code>h</code>에서 윗면 온도 <code>T_top</code>, 아랫면 온도 <code>T_bot</code>의 차이 <code>ΔT_G = T_bot - T_top = 10°C</code>가 작용하면, 단면은 휨곡률 <code>κ_T = α·ΔT_G / h</code>로 휘어집니다!</p>
+      <div class="ref-ans" style="border-left-color:#F97316;background:rgba(249,115,22,0.12);">
+        <b>온도구배 가상일 공식 (기술사·기사 심화):</b><br>
+        <code>1 · Δ = ∫ m(x) · (α · ΔT_G / h) dx = (α · ΔT_G / h) · (가상모멘트도 면적)</code><br>
+        • 아랫면이 더 뜨거우면(<code>T_bot &gt; T_top</code>) 아래가 늘어나 <b>정(+)모멘트와 같은 방향</b>으로 처집니다!
+      </div>
+    </div>
+  </div>
+</section>
+<!-- === REF-PACK-V1-END === -->
 </main>
 <footer class="hud-bottom">
   <span>아주대학교 건설시스템공학과 &nbsp;|&nbsp; Chapter 10. 구조물의 처짐 (에너지 방법)</span>

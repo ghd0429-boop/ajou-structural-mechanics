@@ -463,6 +463,34 @@ html[data-theme="light"] .hud-top {
 }
 
 </style>
+
+<style id="ref-pack-style">
+.ref-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:100%;min-width:0;}
+.ref-card{background:rgba(15,23,42,0.58);border:1px solid rgba(148,163,184,0.28);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;min-width:0;}
+body.light .ref-card{background:#FFFFFF;border-color:#CBD5E1;box-shadow:0 6px 18px rgba(15,23,42,0.06);}
+.ref-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.03em;width:fit-content;}
+.rb-prob{background:rgba(249,115,22,0.18);color:#FB923C;border:1px solid rgba(249,115,22,0.45);}
+.rb-pe{background:rgba(59,130,246,0.18);color:#60A5FA;border:1px solid rgba(59,130,246,0.45);}
+.rb-dsm{background:rgba(16,185,129,0.18);color:#34D399;border:1px solid rgba(16,185,129,0.45);}
+.rb-red{background:rgba(239,68,68,0.20);color:#F87171;border:1px solid rgba(239,68,68,0.55);}
+body.light .rb-prob{color:#C2410C;background:#FFF7ED;}
+body.light .rb-pe{color:#1D4ED8;background:#EFF6FF;}
+body.light .rb-dsm{color:#047857;background:#ECFDF5;}
+body.light .rb-red{color:#B91C1C;background:#FEF2F2;}
+.ref-card h4{font-size:18px;font-weight:800;margin:0;line-height:1.3;}
+.ref-card p,.ref-card li{font-size:14.5px;line-height:1.6;margin:0;}
+.ref-svg{background:#0B1220;border:1px solid rgba(148,163,184,0.22);border-radius:12px;padding:8px;width:100%;}
+body.light .ref-svg{background:#F8FAFC;border-color:#CBD5E1;}
+.ref-svg svg{width:100%;height:auto;max-height:190px;display:block;}
+.ref-ans{background:rgba(16,185,129,0.12);border-left:4px solid #10B981;border-radius:8px;padding:10px 13px;font-size:14px;line-height:1.55;}
+body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
+.ref-code{background:#090E1A;color:#E2E8F0;border:1px solid rgba(148,163,184,0.25);border-radius:10px;padding:12px 14px;font-family:'Consolas','D2Coding',monospace;font-size:12.5px;line-height:1.5;overflow-x:auto;white-space:pre;margin:0;}
+.ref-tbl{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed;}
+.ref-tbl th,.ref-tbl td{border:1px solid rgba(148,163,184,0.28);padding:7px 9px;text-align:center;word-break:keep-all;}
+.ref-tbl th{background:rgba(59,130,246,0.16);font-weight:800;}
+@media(max-width:860px){.ref-grid-2{grid-template-columns:1fr;}}
+</style>
+
 </head>
 <body>
 
@@ -1080,6 +1108,64 @@ html[data-theme="light"] .hud-top {
   </div>
 </section>
 
+
+<!-- === REF-PACK-V1-START === -->
+<!-- ================= REF SLIDE 01: 문제모음 예제 2.8 & 실무 구조계획 ================= -->
+<section class="slide" data-title="실전 문제모음 (예제 2.8) & 글로벌 실무 구조계획">
+  <div class="s-eyebrow rv d1">PROBLEM SET &amp; PRACTICAL DESIGN GUIDE</div>
+  <h2 class="s-title rv d1">구조물 안정·정정 판별 마스터 (예제 2.8) &amp; 실무 구조계획 5원칙</h2>
+  <p class="s-sub rv d2">구조역학 문제모음 p.2 예제 2.8의 함정 패턴과 호주 구조엔지니어 실무 가이드북의 구조계획 체크리스트를 한눈에 정리합니다.</p>
+  <div class="ref-grid-2 rv d3">
+    <div class="ref-card">
+      <span class="ref-badge rb-prob">📘 구조역학 문제모음 · 예제 2.8 (p.2)</span>
+      <h4>정정 · 부정정 · 기하학적 불안정 판별 핵심 4유형</h4>
+      <div class="ref-svg">
+        <svg viewBox="0 0 460 150" xmlns="http://www.w3.org/2000/svg">
+          <!-- (a) Parallel reactions unstable -->
+          <text x="12" y="18" fill="#F87171" font-size="12" font-weight="bold">(a) 평행 반력 → 외적 불안정</text>
+          <line x1="20" y1="52" x2="195" y2="52" stroke="#60A5FA" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="35" cy="60" r="6" fill="none" stroke="#FB923C" stroke-width="2.5"/>
+          <circle cx="110" cy="60" r="6" fill="none" stroke="#FB923C" stroke-width="2.5"/>
+          <circle cx="180" cy="60" r="6" fill="none" stroke="#FB923C" stroke-width="2.5"/>
+          <line x1="15" y1="67" x2="200" y2="67" stroke="#64748B" stroke-width="2"/>
+          <text x="20" y="84" fill="#94A3B8" font-size="11">r=3이나 모두 수직롤러 → ΣFx=0 불가!</text>
+          <!-- (b) 3 collinear hinges unstable -->
+          <text x="240" y="18" fill="#F87171" font-size="12" font-weight="bold">(b) 3힌지 일직선 → 내적 불안정</text>
+          <line x1="250" y1="52" x2="430" y2="52" stroke="#60A5FA" stroke-width="5"/>
+          <polygon points="250,52 242,67 258,67" fill="#34D399"/>
+          <polygon points="430,52 422,67 438,67" fill="#34D399"/>
+          <circle cx="340" cy="52" r="5" fill="#0B1220" stroke="#F87171" stroke-width="2.5"/>
+          <text x="245" y="84" fill="#94A3B8" font-size="11">r=4, c=1 → r=3+c 만족하나 3힌지 공선!</text>
+          <!-- (c) Gerber beam stable determinate -->
+          <text x="12" y="112" fill="#34D399" font-size="12" font-weight="bold">(c) 거버보 (r=5, c=2) → 안정·정정</text>
+          <line x1="20" y1="132" x2="430" y2="132" stroke="#34D399" stroke-width="5"/>
+          <polygon points="30,132 23,144 37,144" fill="#FB923C"/>
+          <circle cx="155" cy="139" r="5" fill="none" stroke="#FB923C" stroke-width="2"/>
+          <circle cx="295" cy="139" r="5" fill="none" stroke="#FB923C" stroke-width="2"/>
+          <circle cx="420" cy="139" r="5" fill="none" stroke="#FB923C" stroke-width="2"/>
+          <circle cx="105" cy="132" r="4.5" fill="#0B1220" stroke="#FDE047" stroke-width="2.5"/>
+          <circle cx="355" cy="132" r="4.5" fill="#0B1220" stroke="#FDE047" stroke-width="2.5"/>
+        </svg>
+      </div>
+      <div class="ref-ans">
+        <b>핵심 판별 공식:</b> 평면 보·라멘 <code>D = (r + 3m) - (3j + c)</code><br>
+        • <b>주의!</b> 수식상 <code>D ≥ 0</code>이어도 <b>① 반력 작용선 평행 ② 반력 한 점 교차(공점) ③ 내부힌지 3개 일직선</b>이면 즉시 <b>기하학적 불안정</b>!
+      </div>
+    </div>
+    <div class="ref-card">
+      <span class="ref-badge rb-pe">🌏 실무 가이드북 &amp; 지점부 상세 팁</span>
+      <h4>호주 구조엔지니어 가이드북 · 구조계획 5대 체크리스트</h4>
+      <ul style="padding-left:18px;display:flex;flex-direction:column;gap:6px;">
+        <li><b>명확한 하중경로(Load Path):</b> 바닥판 → 보 → 기둥 → 기초 → 지반까지 단절 없는 힘의 흐름 확보</li>
+        <li><b>구조 여유도(Redundancy):</b> 단일 부재 손상 시 연쇄붕괴(Progressive Collapse) 방지 → 부정정 구조의 강점</li>
+        <li><b>사용성(Serviceability) 우선 검토:</b> 강도(극한)보다 처짐·진동·균열이 단면을 지배하는 경우 다수</li>
+        <li><b>시공성 &amp; 단계별 안정성:</b> 완성계뿐 아니라 가설 중(FCM·크레인 인양) 안정성 반드시 확인</li>
+        <li><b>지점부 정착 실무 (콘크리트 앵커):</b> 교량 받침·강재 베이스플레이트 정착 시 <b>선설치 앵커(Cast-in-place)</b>를 원칙으로 하되, 보수·보강 시 <b>기계적 확장앵커</b> 또는 <b>부착식 케미컬 앵커</b>의 콘크리트 콘 파괴·부착파괴를 동시 검토!</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<!-- === REF-PACK-V1-END === -->
 </main>
 
 <!-- BOTTOM HUD -->
