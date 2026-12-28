@@ -3,37 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>건설시공관리학 12챕터 강의자료 포털 — 아주대학교 건설시스템공학과</title>
+<title>건설시공관리학 전 12챕터 강의자료 포털 — 아주대학교 건설시스템공학과</title>
 <style>
   :root { --bg:#0B1120; --card:#111827; --border:rgba(148,163,184,0.25); --fg:#F1F5F9; --muted:#94A3B8; --blue:#38BDF8; --amber:#F59E0B; --green:#34D399; }
   * { box-sizing:border-box; margin:0; padding:0; }
   body { background:var(--bg); color:var(--fg); font-family:"Pretendard","맑은 고딕",sans-serif; min-height:100vh; line-height:1.6; }
-  header { background:linear-gradient(135deg,#0F1D40 0%,#1E3A8A 100%); padding:40px 24px 32px; text-align:center; border-bottom:1px solid var(--border); }
+  header { background:linear-gradient(135deg,#0F1D40 0%,#1E3A8A 100%); padding:38px 24px 30px; text-align:center; border-bottom:1px solid var(--border); }
   .kicker { display:inline-block; background:rgba(245,158,11,0.20); color:#FBBF24; border:1px solid rgba(245,158,11,0.45); padding:4px 14px; border-radius:999px; font-size:12px; font-weight:800; letter-spacing:.08em; margin-bottom:10px; }
-  header h1 { font-size:clamp(26px,4vw,38px); font-weight:900; margin-bottom:8px; }
-  header p { font-size:15px; color:#CBD5E1; max-width:720px; margin:0 auto; }
-  main { max-width:980px; margin:28px auto 56px; padding:0 20px; display:flex; flex-direction:column; gap:20px; }
-  .ch-card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:22px 24px; display:flex; flex-direction:column; gap:14px; box-shadow:0 12px 28px rgba(0,0,0,0.26); }
+  header h1 { font-size:clamp(25px,4vw,38px); font-weight:900; margin-bottom:8px; }
+  header p { font-size:15px; color:#CBD5E1; max-width:760px; margin:0 auto; }
+  .stats { display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-top:16px; }
+  .stat { background:rgba(15,23,42,0.55); border:1px solid rgba(148,163,184,0.30); border-radius:999px; padding:5px 14px; font-size:12.8px; font-weight:700; color:#E2E8F0; }
+  .stat b { color:#38BDF8; }
+  nav.quick { max-width:1020px; margin:20px auto 0; padding:0 20px; display:flex; flex-wrap:wrap; gap:7px; justify-content:center; }
+  nav.quick a { text-decoration:none; background:rgba(30,41,59,0.75); border:1px solid var(--border); color:#E2E8F0; padding:5px 12px; border-radius:999px; font-size:12.5px; font-weight:700; transition:all .15s; }
+  nav.quick a:hover { border-color:var(--blue); color:var(--blue); }
+  main { max-width:1020px; margin:22px auto 56px; padding:0 20px; display:flex; flex-direction:column; gap:18px; }
+  .ch-card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:20px 24px; display:flex; flex-direction:column; gap:12px; box-shadow:0 12px 28px rgba(0,0,0,0.24); }
   .ch-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
   .badge { background:var(--amber); color:#0B1120; font-size:12px; font-weight:900; padding:4px 12px; border-radius:999px; }
   .badge.blue { background:var(--blue); }
-  .ch-card h2 { font-size:22px; font-weight:900; color:#FFFFFF; }
-  .ch-desc { font-size:14.4px; color:var(--muted); }
-  .btn-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:11px; }
+  .badge.green { background:var(--green); }
+  .ch-card h2 { font-size:21px; font-weight:900; color:#FFFFFF; }
+  .ch-desc { font-size:14.2px; color:var(--muted); }
+  .btn-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
   .dl-btn {
-    text-decoration:none; border-radius:13px; padding:14px 16px; display:flex; flex-direction:column; gap:4px;
-    border:1px solid var(--border); background:rgba(30,41,59,0.65); color:var(--fg); transition:transform .18s, border-color .18s;
+    text-decoration:none; border-radius:13px; padding:13px 15px; display:flex; flex-direction:column; gap:4px;
+    border:1px solid var(--border); background:rgba(30,41,59,0.65); color:var(--fg); transition:transform .16s, border-color .16s;
   }
   .dl-btn:hover { transform:translateY(-2px); border-color:var(--blue); }
   .dl-btn.primary { background:linear-gradient(135deg,rgba(29,78,216,0.35),rgba(15,23,42,0.85)); border-color:rgba(56,189,248,0.55); }
-  .dl-btn b { font-size:15px; color:var(--blue); }
+  .dl-btn b { font-size:14.6px; color:var(--blue); }
   .dl-btn.pdf b { color:var(--green); }
   .dl-btn.ppt b { color:var(--amber); }
-  .dl-btn span { font-size:12.4px; color:var(--muted); }
-  .roadmap { background:rgba(17,24,39,0.55); border:1px dashed var(--border); border-radius:16px; padding:18px 22px; }
-  .roadmap h3 { font-size:15px; color:#CBD5E1; margin-bottom:10px; }
-  .chips { display:flex; flex-wrap:wrap; gap:8px; }
-  .chip { background:rgba(148,163,184,0.12); color:var(--muted); padding:5px 12px; border-radius:999px; font-size:12.5px; font-weight:700; }
+  .dl-btn span { font-size:12.2px; color:var(--muted); }
   footer { text-align:center; padding:18px; font-size:12.5px; color:var(--muted); border-top:1px solid var(--border); }
   @media(max-width:760px){ .btn-grid { grid-template-columns:1fr; } }
 </style>
@@ -41,72 +44,163 @@
 <body>
 <header>
   <div class="kicker">AJOU UNIVERSITY · CIVIL SYSTEMS ENGINEERING</div>
-  <h1>건설시공관리학 12챕터 업그레이드 포털</h1>
+  <h1>건설시공관리학 전 12챕터 강의자료 포털</h1>
   <p>인터랙티브 웹 강의안(HTML5) · A4 세로 상세 해설 교재(PDF) · 16:9 강의용 슬라이드(PPTX)</p>
+  <div class="stats">
+    <span class="stat"><b>12 / 12</b> 챕터 완간</span>
+    <span class="stat"><b>36종</b> 배포 파일 (HTML5 · PDF · PPTX)</span>
+    <span class="stat">실시간 공학 시뮬레이터 · 토목기사 기출 · Python 실습</span>
+  </div>
 </header>
+
+<nav class="quick">
+  <a href="#ch01">Ch.01 시공관리</a>
+  <a href="#ch02">Ch.02 토공</a>
+  <a href="#ch03">Ch.03 암석발파공</a>
+  <a href="#ch04">Ch.04 건설기계공</a>
+  <a href="#ch05">Ch.05 기초공</a>
+  <a href="#ch06">Ch.06 터널공</a>
+  <a href="#ch07">Ch.07 콘크리트공</a>
+  <a href="#ch08">Ch.08 교량공</a>
+  <a href="#ch09">Ch.09 옹벽공</a>
+  <a href="#ch10">Ch.10 댐공</a>
+  <a href="#ch11">Ch.11 항만공</a>
+  <a href="#ch12">Ch.12 도로포장공</a>
+</nav>
+
 <main>
-  <section class="ch-card">
-    <div class="ch-head">
-      <span class="badge blue">Ch.01 · 완료 (22슬라이드)</span>
-      <span style="font-size:12.8px;color:var(--muted);font-weight:700;">이해관계자 · CM · 입찰/계약 · PERT/CPM · 품질(QC) · 안전 · EVM</span>
-    </div>
+  <section class="ch-card" id="ch01">
+    <div class="ch-head"><span class="badge blue">Ch.01 · 22슬라이드</span><span style="font-size:12.6px;color:var(--muted);font-weight:700;">이해관계자 · CM · 입찰/계약 · PERT/CPM · 품질(QC) · 안전 · EVM</span></div>
     <h2>Chapter 01. 시공관리 (Construction Management)</h2>
-    <p class="ch-desc">건설사업 이해관계자, CM 계약형태(CM for Fee / CM at Risk), 입찰·도급계약, 실시간 PERT 3점추정 &amp; EVM 성과지표 시뮬레이터, MCX 공기단축, QC 7대 도구, 하인리히·버드 안전이론을 통합 구성했습니다.</p>
+    <p class="ch-desc">건설사업 이해관계자, CM 계약형태, 입찰·도급계약, 실시간 PERT 3점추정 &amp; EVM 성과지표 시뮬레이터, MCX 공기단축, QC 7대 도구, 하인리히·버드 안전이론을 통합 구성했습니다.</p>
     <div class="btn-grid">
-      <a class="dl-btn primary" href="./2026_건설시공관리학_Ch01_시공관리_인터랙티브.html">
-        <b>🌐 인터랙티브 웹 강의안 열기 →</b>
-        <span>HTML5 22슬라이드 · PERT/EVM 시뮬레이터 · 기사 퀴즈</span>
-      </a>
-      <a class="dl-btn pdf" href="./2026_건설시공관리학_Ch01_시공관리_해설교재.pdf" target="_blank">
-        <b>📘 A4 세로 상세 해설 교재 (PDF) →</b>
-        <span>전공 교재판 · CPM/EVM/안전 도해 · 계산 예제</span>
-      </a>
-      <a class="dl-btn ppt" href="./2026_건설시공관리학_Ch01_시공관리.pptx" download>
-        <b>📊 16:9 강의용 PPTX 다운로드 →</b>
-        <span>PowerPoint 원본 · 편집 가능 · 22슬라이드</span>
-      </a>
+      <a class="dl-btn primary" href="./2026_건설시공관리학_Ch01_시공관리_인터랙티브.html"><b>🌐 인터랙티브 웹 강의안 열기 →</b><span>HTML5 22슬라이드 · PERT/EVM 시뮬레이터</span></a>
+      <a class="dl-btn pdf" href="./2026_건설시공관리학_Ch01_시공관리_해설교재.pdf" target="_blank"><b>📘 A4 상세 해설 교재 (PDF) →</b><span>전공 교재판 · 도해 · 계산 예제</span></a>
+      <a class="dl-btn ppt" href="./2026_건설시공관리학_Ch01_시공관리.pptx" download><b>📊 16:9 PPTX 다운로드 →</b><span>PowerPoint 원본 · 편집 가능</span></a>
     </div>
   </section>
 
-  <section class="ch-card">
-    <div class="ch-head">
-      <span class="badge">Ch.02 · 완료 (26슬라이드 확장판)</span>
-      <span style="font-size:12.8px;color:var(--muted);font-weight:700;">토공계획 · 토량환산 · 유토곡선 · 다짐 · 비탈면 · 연약지반 · 흙막이</span>
-    </div>
+  <section class="ch-card" id="ch02">
+    <div class="ch-head"><span class="badge">Ch.02 · 26슬라이드 확장판</span><span style="font-size:12.6px;color:var(--muted);font-weight:700;">토공계획 · 토량환산 · 유토곡선 · 다짐 · 비탈면 · 연약지반 · 흙막이</span></div>
     <h2>Chapter 02. 토공 (Earthwork)</h2>
-    <p class="ch-desc">실시간 토량변화율(L·C) 및 운반거리별 장비 조합 어드바이저, 2026 네팔 토석류 사고 사례(영상 포함), 방재교육 실물 사진 4종, 암반 4대 파괴유형 및 굴착 지반거동(히빙·보일링·파이핑) 벡터 도해를 수록했습니다.</p>
+    <p class="ch-desc">실시간 토량변화율(L·C) 및 운반거리별 장비 조합 어드바이저, 네팔 토석류 사고 사례, 방재교육 현장 사진 4종, 암반 4대 파괴유형 및 굴착 지반거동(3D 단면도+2D 도해)을 수록했습니다.</p>
     <div class="btn-grid">
-      <a class="dl-btn primary" href="./2026_건설시공관리학_Ch02_토공_인터랙티브.html">
-        <b>🌐 인터랙티브 웹 강의안 열기 →</b>
-        <span>HTML5 26슬라이드 확장판 · 실시간 시뮬레이터 · 기사 퀴즈</span>
-      </a>
-      <a class="dl-btn pdf" href="./2026_건설시공관리학_Ch02_토공_해설교재.pdf" target="_blank">
-        <b>📘 A4 세로 상세 해설 교재 (PDF) →</b>
-        <span>10쪽 전공 교재판 · 계산 예제 · 현장 사례 · 인쇄 최적화</span>
-      </a>
-      <a class="dl-btn ppt" href="./2026_건설시공관리학_Ch02_토공.pptx" download>
-        <b>📊 16:9 강의용 PPTX 다운로드 →</b>
-        <span>PowerPoint 원본 · 편집 가능 · 26슬라이드 확장판</span>
-      </a>
+      <a class="dl-btn primary" href="./2026_건설시공관리학_Ch02_토공_인터랙티브.html"><b>🌐 인터랙티브 웹 강의안 열기 →</b><span>HTML5 26슬라이드 · L·C &amp; 장비 시뮬레이터</span></a>
+      <a class="dl-btn pdf" href="./2026_건설시공관리학_Ch02_토공_해설교재.pdf" target="_blank"><b>📘 A4 상세 해설 교재 (PDF) →</b><span>10쪽 전공 교재판 · 계산 예제 · 현장 사례</span></a>
+      <a class="dl-btn ppt" href="./2026_건설시공관리학_Ch02_토공.pptx" download><b>📊 16:9 PPTX 다운로드 →</b><span>PowerPoint 원본 · 편집 가능</span></a>
     </div>
   </section>
 
-  <section class="roadmap">
-    <h3>후속 챕터 순차 업그레이드 예정 (Ch.03 ~ Ch.12 · 총 12챕터 체계)</h3>
-    <div class="chips">
-      <span class="chip">Ch.03 암석발파공</span>
-      <span class="chip">Ch.04 건설기계공</span>
-      <span class="chip">Ch.05 기초공</span>
-      <span class="chip">Ch.06 터널공</span>
-      <span class="chip">Ch.07 콘크리트공</span>
-      <span class="chip">Ch.08 교량공</span>
-      <span class="chip">Ch.09 옹벽공</span>
-      <span class="chip">Ch.10 댐공</span>
-      <span class="chip">Ch.11 항만공</span>
-      <span class="chip">Ch.12 도로포장공</span>
+  <section class="ch-card" id="ch03">
+    <div class="ch-head"><span class="badge green">Ch.03 · 12슬라이드</span><span style="font-size:12.6px;color:var(--muted);font-weight:700;">누두공 · 하우저 공식 · 폭약류 · 계단식발파 · 제어발파 · 발파공해</span></div>
+    <h2>Chapter 03. 암석발파공 (Rock Blasting)</h2>
+    <p class="ch-desc">발파 암반파괴 메커니즘, 누두공 이론과 하우저 공식(L=cW³), 실시간 장약량·발파진동(PPV) 시뮬레이터, 폭약·화공품, 벤치발파, 제어발파(Smooth·Presplitting) 및 발파공해 계측을 다룹니다.</p>
+    <div class="btn-grid">
+      <a class="dl-btn primary" href="./2026_건설시공관리학_Ch03_암석발파공_인터랙티브.html"><b>🌐 인터랙티브 웹 강의안 열기 →</b><span>HTML5 12슬라이드 · 장약량/PPV 시뮬레이터</span></a>
+      <a class="dl-btn pdf" href="./2026_건설시공관리학_Ch03_암석발파공_해설교재.pdf" target="_blank"><b>📘 A4 상세 해설 교재 (PDF) →</b><span>전공 교재판 · 벤치발파 도해 · 예제</span></a>
+      <a class="dl-btn ppt" href="./2026_건설시공관리학_Ch03_암석발파공.pptx" download><b>📊 16:9 PPTX 다운로드 →</b><span>PowerPoint 원본 · 편집 가능</span></a>
+    </div>
+  </section>
+
+  <section class="ch-card" id="ch04">
+    <div class="ch-head"><span class="badge blue">Ch.04 · 8슬라이드</span><span style="font-size:12.6px;color:var(--muted);font-weight:700;">장비선정 · 시간당 작업량(Q) · 조합 최적화 · 다짐·운반장비 · 스마트 건설기계</span></div>
+    <h2>Chapter 04. 건설기계공 (Construction Equipment)</h2>
+    <p class="ch-desc">토공·운반·다짐장비의 특성, 굴삭기·불도저·덤프트럭 시간당 작업량(Q) 산정, 실시간 굴삭기-덤프트럭 조합 시뮬레이터, 주행저항 및 스마트 자동화(MG/MC) 건설장비를 학습합니다.</p>
+    <div class="btn-grid">
+      <a class="dl-btn primary" href="./2026_건설시공관리학_Ch04_건설기계공_인터랙티브.html"><b>🌐 인터랙티브 웹 강의안 열기 →</b><span>HTML5 · 장비 작업량/조합 시뮬레이터</span></a>
+      <a class="dl-btn pdf" href="./2026_건설시공관리학_Ch04_건설기계공_해설교재.pdf" target="_blank"><b>📘 A4 상세 해설 교재 (PDF) →</b><span>전공 교재판 · 조합 곡선 · 작업량 예제</span></a>
+      <a class="dl-btn ppt" href="./2026_건설시공관리학_Ch04_건설기계공.pptx" download><b>📊 16:9 PPTX 다운로드 →</b><span>PowerPoint 원본 · 편집 가능</span></a>
+    </div>
+  </section>
+
+  <section class="ch-card" id="ch05">
+    <div class="ch-head"><span class="badge">Ch.05 · 7슬라이드</span><span style="font-size:12.6px;color:var(--muted);font-weight:700;">Terzaghi 지지력 · 말뚝기초 · 현장타설말뚝(RCD) · 케이슨 · 부주면마찰력</span></div>
+    <h2>Chapter 05. 기초공 (Foundation Engineering)</h2>
+    <p class="ch-desc">얕은기초(Terzaghi 지지력·전반전단파괴), 기성말뚝(PHC·강관)과 현장타설말뚝(RCD·어스드릴), 실시간 지지력·동역학 공식 시뮬레이터, 부주면마찰력 및 재하시험을 다룹니다.</p>
+    <div class="btn-grid">
+      <a class="dl-btn primary" href="./2026_건설시공관리학_Ch05_기초공_인터랙티브.html"><b>🌐 인터랙티브 웹 강의안 열기 →</b><span>HTML5 · 말뚝 지지력 시뮬레이터</span></a>
+      <a class="dl-btn pdf" href="./2026_건설시공관리학_Ch05_기초공_해설교재.pdf" target="_blank"><b>📘 A4 상세 해설 교재 (PDF) →</b><span>전공 교재판 · 전단파괴/부주면마찰력 도해</span></a>
+      <a class="dl-btn ppt" href="./2026_건설시공관리학_Ch05_기초공.pptx" download><b>📊 16:9 PPTX 다운로드 →</b><span>PowerPoint 원본 · 편집 가능</span></a>
+    </div>
+  </section>
+
+  <section class="ch-card" id="ch06">
+    <div class="ch-head"><span class="badge green">Ch.06 · 7슬라이드</span><span style="font-size:12.6px;color:var(--muted);font-weight:700;">암반분류(RMR·Q) · NATM(GRC) · TBM/쉴드 · 보조공법 · 터널 계측</span></div>
+    <h2>Chapter 06. 터널공 (Tunnel Construction)</h2>
+    <p class="ch-desc">암반분류(RMR·Q-System), NATM 지반반응곡선(GRC)과 3대 주지보재(숏크리트·록볼트·강지보재), 실시간 RMR 지보패턴 시뮬레이터, TBM·쉴드TBM 및 보조공법(강관다단그라우팅)을 학습합니다.</p>
+    <div class="btn-grid">
+      <a class="dl-btn primary" href="./2026_건설시공관리학_Ch06_터널공_인터랙티브.html"><b>🌐 인터랙티브 웹 강의안 열기 →</b><span>HTML5 · RMR 지보패턴 시뮬레이터</span></a>
+      <a class="dl-btn pdf" href="./2026_건설시공관리학_Ch06_터널공_해설교재.pdf" target="_blank"><b>📘 A4 상세 해설 교재 (PDF) →</b><span>전공 교재판 · NATM GRC 곡선 · 예제</span></a>
+      <a class="dl-btn ppt" href="./2026_건설시공관리학_Ch06_터널공.pptx" download><b>📊 16:9 PPTX 다운로드 →</b><span>PowerPoint 원본 · 편집 가능</span></a>
+    </div>
+  </section>
+
+  <section class="ch-card" id="ch07">
+    <div class="ch-head"><span class="badge blue">Ch.07 · 13슬라이드</span><span style="font-size:12.6px;color:var(--muted);font-weight:700;">시멘트·혼화재료 · 워커빌리티 · W/B 배합설계 · 양생 · 매스·한중·서중 · NDT</span></div>
+    <h2>Chapter 07. 콘크리트공 (Concrete Construction)</h2>
+    <p class="ch-desc">구성재료, 굳지 않은/경화 콘크리트 성질, 실시간 W/B 배합설계·압축강도 시뮬레이터, 운반·타설·다짐·양생, 거푸집 측압·해체기준, 한중·서중·매스·수중 콘크리트 및 비파괴시험을 학습합니다.</p>
+    <div class="btn-grid">
+      <a class="dl-btn primary" href="./2026_건설시공관리학_Ch07_콘크리트공_인터랙티브.html"><b>🌐 인터랙티브 웹 강의안 열기 →</b><span>HTML5 13슬라이드 · W/B 배합 시뮬레이터</span></a>
+      <a class="dl-btn pdf" href="./2026_건설시공관리학_Ch07_콘크리트공_해설교재.pdf" target="_blank"><b>📘 A4 상세 해설 교재 (PDF) →</b><span>전공 교재판 · 절대용적법 배합 예제</span></a>
+      <a class="dl-btn ppt" href="./2026_건설시공관리학_Ch07_콘크리트공.pptx" download><b>📊 16:9 PPTX 다운로드 →</b><span>PowerPoint 원본 · 편집 가능</span></a>
+    </div>
+  </section>
+
+  <section class="ch-card" id="ch08">
+    <div class="ch-head"><span class="badge">Ch.08 · 13슬라이드</span><span style="font-size:12.6px;color:var(--muted);font-weight:700;">교대·교각 · FSM·MSS·ILM·FCM·PSM · 강교가설 · 사장교·현수교 · 캠버</span></div>
+    <h2>Chapter 08. 교량공 (Bridge Construction)</h2>
+    <p class="ch-desc">교량 하부공(교대 측방유동·고교각 슬립폼), 실시간 지간장·조건별 교량 가설공법 시뮬레이터, FSM·MSS·ILM·FCM·PSM, 강교 가설, 초장대 사장교·현수교 및 받침·신축이음 관리를 다룹니다.</p>
+    <div class="btn-grid">
+      <a class="dl-btn primary" href="./2026_건설시공관리학_Ch08_교량공_인터랙티브.html"><b>🌐 인터랙티브 웹 강의안 열기 →</b><span>HTML5 13슬라이드 · 교량 가설공법 어드바이저</span></a>
+      <a class="dl-btn pdf" href="./2026_건설시공관리학_Ch08_교량공_해설교재.pdf" target="_blank"><b>📘 A4 상세 해설 교재 (PDF) →</b><span>전공 교재판 · 지간장 도표 · 신축량 예제</span></a>
+      <a class="dl-btn ppt" href="./2026_건설시공관리학_Ch08_교량공.pptx" download><b>📊 16:9 PPTX 다운로드 →</b><span>PowerPoint 원본 · 편집 가능</span></a>
+    </div>
+  </section>
+
+  <section class="ch-card" id="ch09">
+    <div class="ch-head"><span class="badge green">Ch.09 · 13슬라이드</span><span style="font-size:12.6px;color:var(--muted);font-weight:700;">Rankine·Coulomb 토압 · 전도/활동/지지력 · 배수·뒤채움 · 보강토(MSE) · 특수옹벽</span></div>
+    <h2>Chapter 09. 옹벽공 (Retaining Wall Construction)</h2>
+    <p class="ch-desc">옹벽 형식 분류, 토압이론, 외적 안정 3대 기준 및 실시간 옹벽 안정성 시뮬레이터, 현장 콘크리트 옹벽 실물 사진, 배수·뒤채움 관리, 보강토(MSE)·개비온·쏘일네일링 및 구조설계 개념을 학습합니다.</p>
+    <div class="btn-grid">
+      <a class="dl-btn primary" href="./2026_건설시공관리학_Ch09_옹벽공_인터랙티브.html"><b>🌐 인터랙티브 웹 강의안 열기 →</b><span>HTML5 13슬라이드 · 옹벽 안정 시뮬레이터</span></a>
+      <a class="dl-btn pdf" href="./2026_건설시공관리학_Ch09_옹벽공_해설교재.pdf" target="_blank"><b>📘 A4 상세 해설 교재 (PDF) →</b><span>전공 교재판 · 토압 도해 · 안정검토 예제</span></a>
+      <a class="dl-btn ppt" href="./2026_건설시공관리학_Ch09_옹벽공.pptx" download><b>📊 16:9 PPTX 다운로드 →</b><span>PowerPoint 원본 · 편집 가능</span></a>
+    </div>
+  </section>
+
+  <section class="ch-card" id="ch10">
+    <div class="ch-head"><span class="badge blue">Ch.10 · 13슬라이드</span><span style="font-size:12.6px;color:var(--muted);font-weight:700;">중력댐 · 필댐(ECFD) · CFRD · RCD · 커튼 그라우팅 · 여수로 · 안전계측</span></div>
+    <h2>Chapter 10. 댐공 (Dam Construction)</h2>
+    <p class="ch-desc">댐 형식 선정, 정수압·양압력·침윤선 도해, 실시간 중력댐 활동·전도 안전율 시뮬레이터, 가배수공·기초 그라우팅, RCD 공법, 필댐 코어·필터(Terzaghi 조건)·CFRD 및 초기담수 계측을 다룹니다.</p>
+    <div class="btn-grid">
+      <a class="dl-btn primary" href="./2026_건설시공관리학_Ch10_댐공_인터랙티브.html"><b>🌐 인터랙티브 웹 강의안 열기 →</b><span>HTML5 13슬라이드 · 중력댐 안정 시뮬레이터</span></a>
+      <a class="dl-btn pdf" href="./2026_건설시공관리학_Ch10_댐공_해설교재.pdf" target="_blank"><b>📘 A4 상세 해설 교재 (PDF) →</b><span>전공 교재판 · Henny 전단마찰 예제</span></a>
+      <a class="dl-btn ppt" href="./2026_건설시공관리학_Ch10_댐공.pptx" download><b>📊 16:9 PPTX 다운로드 →</b><span>PowerPoint 원본 · 편집 가능</span></a>
+    </div>
+  </section>
+
+  <section class="ch-card" id="ch11">
+    <div class="ch-head"><span class="badge">Ch.11 · 13슬라이드</span><span style="font-size:12.6px;color:var(--muted);font-weight:700;">혼성제 방파제 · Goda 파압 · 케이슨 제작/거치 · 안벽 · 준설선 · 내염해 · Hudson</span></div>
+    <h2>Chapter 11. 항만공 (Harbor &amp; Coastal Construction)</h2>
+    <p class="ch-desc">항만 기본시설, 혼성제 방파제 단면과 Goda 파압, 실시간 케이슨 파압 안정 시뮬레이터, 케이슨 제작·침설, 안벽 3대 형식, 준설선 비교, 해상 연약지반 개량·내염해 및 Hudson 소파블록 공식을 학습합니다.</p>
+    <div class="btn-grid">
+      <a class="dl-btn primary" href="./2026_건설시공관리학_Ch11_항만공_인터랙티브.html"><b>🌐 인터랙티브 웹 강의안 열기 →</b><span>HTML5 13슬라이드 · 케이슨 안정 시뮬레이터</span></a>
+      <a class="dl-btn pdf" href="./2026_건설시공관리학_Ch11_항만공_해설교재.pdf" target="_blank"><b>📘 A4 상세 해설 교재 (PDF) →</b><span>전공 교재판 · 혼성제 도해 · Hudson 예제</span></a>
+      <a class="dl-btn ppt" href="./2026_건설시공관리학_Ch11_항만공.pptx" download><b>📊 16:9 PPTX 다운로드 →</b><span>PowerPoint 원본 · 편집 가능</span></a>
+    </div>
+  </section>
+
+  <section class="ch-card" id="ch12">
+    <div class="ch-head"><span class="badge green">Ch.12 · 13슬라이드</span><span style="font-size:12.6px;color:var(--muted);font-weight:700;">아스팔트 vs 콘크리트 · 마샬배합 · 3단계다짐 · 줄눈(다웰/타이바) · 교면포장 · PMS</span></div>
+    <h2>Chapter 12. 도로포장공 (Road Pavement Construction)</h2>
+    <p class="ch-desc">가요성·강성 포장 단면 비교, 동상방지층, 실시간 AASHTO 구조지수(SN) 시뮬레이터, 마샬 배합·3단계 롤러 다짐, 콘크리트 포장(JCP·CRCP) 줄눈, 교면포장, 포장 파손 및 PMS 유지관리를 다룹니다.</p>
+    <div class="btn-grid">
+      <a class="dl-btn primary" href="./2026_건설시공관리학_Ch12_도로포장공_인터랙티브.html"><b>🌐 인터랙티브 웹 강의안 열기 →</b><span>HTML5 13슬라이드 · AASHTO SN 시뮬레이터</span></a>
+      <a class="dl-btn pdf" href="./2026_건설시공관리학_Ch12_도로포장공_해설교재.pdf" target="_blank"><b>📘 A4 상세 해설 교재 (PDF) →</b><span>전공 교재판 · 포장 단면 · SN/동결깊이 예제</span></a>
+      <a class="dl-btn ppt" href="./2026_건설시공관리학_Ch12_도로포장공.pptx" download><b>📊 16:9 PPTX 다운로드 →</b><span>PowerPoint 원본 · 편집 가능</span></a>
     </div>
   </section>
 </main>
-<footer>아주대학교 건설시스템공학과 · 건설시공관리학</footer>
+<footer>아주대학교 건설시스템공학과 · 건설시공관리학 전 12챕터 통합 강의 포털</footer>
 </body>
 </html>
