@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>건설시공관리학 강의자료 포털 — 아주대학교 건설시스템공학과</title>
+<style>
+  :root { --bg:#0B1120; --card:#111827; --border:rgba(148,163,184,0.25); --fg:#F1F5F9; --muted:#94A3B8; --blue:#38BDF8; --amber:#F59E0B; --green:#34D399; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--fg); font-family:"Pretendard","맑은 고딕",sans-serif; min-height:100vh; line-height:1.6; }
+  header { background:linear-gradient(135deg,#0F1D40 0%,#1E3A8A 100%); padding:44px 24px 36px; text-align:center; border-bottom:1px solid var(--border); }
+  .kicker { display:inline-block; background:rgba(245,158,11,0.20); color:#FBBF24; border:1px solid rgba(245,158,11,0.45); padding:4px 14px; border-radius:999px; font-size:12px; font-weight:800; letter-spacing:.08em; margin-bottom:12px; }
+  header h1 { font-size:clamp(26px,4.2vw,40px); font-weight:900; margin-bottom:8px; }
+  header p { font-size:15px; color:#CBD5E1; max-width:680px; margin:0 auto; }
+  main { max-width:960px; margin:32px auto 60px; padding:0 20px; display:flex; flex-direction:column; gap:24px; }
+  .ch-card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:24px 26px; display:flex; flex-direction:column; gap:16px; box-shadow:0 14px 32px rgba(0,0,0,0.28); }
+  .ch-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+  .badge { background:var(--amber); color:#0B1120; font-size:12px; font-weight:900; padding:4px 12px; border-radius:999px; }
+  .ch-card h2 { font-size:23px; font-weight:900; color:#FFFFFF; }
+  .ch-desc { font-size:14.8px; color:var(--muted); }
+  .btn-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .dl-btn {
+    text-decoration:none; border-radius:14px; padding:16px 18px; display:flex; flex-direction:column; gap:5px;
+    border:1px solid var(--border); background:rgba(30,41,59,0.65); color:var(--fg); transition:transform .18s, border-color .18s;
+  }
+  .dl-btn:hover { transform:translateY(-3px); border-color:var(--blue); }
+  .dl-btn.primary { background:linear-gradient(135deg,rgba(29,78,216,0.35),rgba(15,23,42,0.85)); border-color:rgba(56,189,248,0.55); }
+  .dl-btn b { font-size:15.5px; color:var(--blue); }
+  .dl-btn.pdf b { color:var(--green); }
+  .dl-btn.ppt b { color:var(--amber); }
+  .dl-btn span { font-size:12.8px; color:var(--muted); }
+  .roadmap { background:rgba(17,24,39,0.55); border:1px dashed var(--border); border-radius:16px; padding:20px 24px; }
+  .roadmap h3 { font-size:15.5px; color:#CBD5E1; margin-bottom:10px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { background:rgba(148,163,184,0.12); color:var(--muted); padding:5px 12px; border-radius:999px; font-size:12.5px; font-weight:700; }
+  footer { text-align:center; padding:20px; font-size:12.5px; color:var(--muted); border-top:1px solid var(--border); }
+  @media(max-width:760px){ .btn-grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">AJOU UNIVERSITY · CIVIL SYSTEMS ENGINEERING</div>
+  <h1>건설시공관리학 업그레이드 강의자료 포털</h1>
+  <p>인터랙티브 웹 강의안(HTML5) · A4 세로 상세 해설 교재(PDF) · 16:9 강의용 슬라이드(PPTX)</p>
+</header>
+<main>
+  <section class="ch-card">
+    <div class="ch-head">
+      <span class="badge">Ch.01 · 완료</span>
+      <span style="font-size:13px;color:var(--muted);font-weight:700;">토공 계획 · 토량환산 · 유토곡선 · 다짐 · 비탈면 · 연약지반 · 흙막이</span>
+    </div>
+    <h2>Chapter 01. 토공 (Earthwork)</h2>
+    <p class="ch-desc">실시간 토량변화율(L·C) 및 운반거리별 장비 조합 시뮬레이터, 2026 네팔 토석류 사고 사례(영상 포함), 방재교육 실물 사진 4종, 암반 4대 파괴유형 및 굴착 지반거동(히빙·보일링·파이핑) 벡터 도해를 통합 구성했습니다.</p>
+    <div class="btn-grid">
+      <a class="dl-btn primary" href="./2026_건설시공관리학_Ch01_토공_인터랙티브.html">
+        <b>🌐 인터랙티브 웹 강의안 열기 →</b>
+        <span>HTML5 14슬라이드 · 실시간 시뮬레이터 · 기사 퀴즈 · 음성읽기</span>
+      </a>
+      <a class="dl-btn pdf" href="./2026_건설시공관리학_Ch01_토공_해설교재.pdf" target="_blank">
+        <b>📘 A4 세로 상세 해설 교재 (PDF) →</b>
+        <span>10쪽 전공 교재판 · 계산 예제 · 현장 사례 · 인쇄 최적화</span>
+      </a>
+      <a class="dl-btn ppt" href="./2026_건설시공관리학_Ch01_토공.pptx" download>
+        <b>📊 16:9 강의용 PPTX 다운로드 →</b>
+        <span>PowerPoint 원본 · 편집 가능 · 14슬라이드</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="roadmap">
+    <h3>후속 챕터 업그레이드 예정 (Ch.02 ~ Ch.09)</h3>
+    <div class="chips">
+      <span class="chip">Ch.02 건설기계공</span>
+      <span class="chip">Ch.03 발파공</span>
+      <span class="chip">Ch.04 기초공</span>
+      <span class="chip">Ch.05 터널공</span>
+      <span class="chip">Ch.06 콘크리트공</span>
+      <span class="chip">Ch.07 교량공</span>
+      <span class="chip">Ch.08 도로포장공</span>
+      <span class="chip">Ch.09 댐 및 항만공</span>
+    </div>
+  </section>
+</main>
+<footer>아주대학교 건설시스템공학과 · 건설시공관리학</footer>
+</body>
+</html>
