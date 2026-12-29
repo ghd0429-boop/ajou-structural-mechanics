@@ -223,23 +223,23 @@ html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.9); }
 <style id="ref-pack-style">
 .ref-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:100%;min-width:0;}
 .ref-card{background:rgba(15,23,42,0.58);border:1px solid rgba(148,163,184,0.28);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;min-width:0;}
-body.light .ref-card{background:#FFFFFF;border-color:#CBD5E1;box-shadow:0 6px 18px rgba(15,23,42,0.06);}
+html[data-theme="light"] .ref-card{background:#FFFFFF;border-color:#CBD5E1;box-shadow:0 6px 18px rgba(15,23,42,0.06);}
 .ref-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.03em;width:fit-content;}
 .rb-prob{background:rgba(249,115,22,0.18);color:#FB923C;border:1px solid rgba(249,115,22,0.45);}
 .rb-pe{background:rgba(59,130,246,0.18);color:#60A5FA;border:1px solid rgba(59,130,246,0.45);}
 .rb-dsm{background:rgba(16,185,129,0.18);color:#34D399;border:1px solid rgba(16,185,129,0.45);}
 .rb-red{background:rgba(239,68,68,0.20);color:#F87171;border:1px solid rgba(239,68,68,0.55);}
-body.light .rb-prob{color:#C2410C;background:#FFF7ED;}
-body.light .rb-pe{color:#1D4ED8;background:#EFF6FF;}
-body.light .rb-dsm{color:#047857;background:#ECFDF5;}
-body.light .rb-red{color:#B91C1C;background:#FEF2F2;}
+html[data-theme="light"] .rb-prob{color:#C2410C;background:#FFF7ED;}
+html[data-theme="light"] .rb-pe{color:#1D4ED8;background:#EFF6FF;}
+html[data-theme="light"] .rb-dsm{color:#047857;background:#ECFDF5;}
+html[data-theme="light"] .rb-red{color:#B91C1C;background:#FEF2F2;}
 .ref-card h4{font-size:18px;font-weight:800;margin:0;line-height:1.3;}
 .ref-card p,.ref-card li{font-size:14.5px;line-height:1.6;margin:0;}
 .ref-svg{background:#0B1220;border:1px solid rgba(148,163,184,0.22);border-radius:12px;padding:8px;width:100%;}
-body.light .ref-svg{background:#F8FAFC;border-color:#CBD5E1;}
+
 .ref-svg svg{width:100%;height:auto;max-height:190px;display:block;}
 .ref-ans{background:rgba(16,185,129,0.12);border-left:4px solid #10B981;border-radius:8px;padding:10px 13px;font-size:14px;line-height:1.55;}
-body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
+html[data-theme="light"] .ref-ans{background:#ECFDF5;color:#064E3B;}
 .ref-code{background:#090E1A;color:#E2E8F0;border:1px solid rgba(148,163,184,0.25);border-radius:10px;padding:12px 14px;font-family:'Consolas','D2Coding',monospace;font-size:12.5px;line-height:1.5;overflow-x:auto;white-space:pre;margin:0;}
 .ref-tbl{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed;}
 .ref-tbl th,.ref-tbl td{border:1px solid rgba(148,163,184,0.28);padding:7px 9px;text-align:center;word-break:keep-all;}
@@ -344,7 +344,7 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
       <div class="cell-num" style="color:var(--blue)">철칙 ① · NUMBERING</div>
       <h4>항상 N<sub>1</sub>, N<sub>2</sub>, N<sub>3</sub> ... 번호 매기기</h4>
       <p style="margin-top:10px;font-size:13.8px;line-height:1.7;">
-        문제를 받자마자 부재 이름(AB, CD.) 대신 <b>1, 2, 3.</b> 번호를 매기고 평형식에서 <b>N<sub>1</sub>, N<sub>2</sub>, N<sub>3</sub></b>로 통일합니다.<br><br>
+        문제를 받자마자 부재 이름(AB, CD…) 대신 <b>1, 2, 3…</b> 번호를 매기고 평형식에서 <b>N<sub>1</sub>, N<sub>2</sub>, N<sub>3</sub></b>로 통일합니다.<br><br>
         → 10장 에너지법(Σ n·N·L / EA) 표 작성까지 그대로 연결되는 우수한 습관.
       </p>
     </div>
@@ -465,14 +465,14 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
 <section class="slide" data-title="3.2 절점법 예제 ③ · 비대칭 9부재 프랫 트러스 완결표">
   <div class="s-eyebrow rv d1">3.2 WORKED EXAMPLE ③ · 9-MEMBER ASYMMETRIC PRATT TRUSS</div>
   <h2 class="s-title rv d1">절점법 예제 ③: 비대칭 하중 9부재 트러스 — 시험장 3분 완성표</h2>
-  <p class="s-sub rv d2">경간 12 m(3@4 m), 높이 3 m(사재 3:4:5 삼각형), L1에 30 kN↓, L2에 10 kN↓ → 반력 V<sub>A</sub>=25 kN↑, V<sub>D</sub>=15 kN↑</p>
+  <p class="s-sub rv d2">경간 12 m(3@4 m), 높이 3 m(사재 3:4:5 삼각형), L1에 30 kN↓, L2에 10 kN↓ → 반력 V<sub>A</sub>=23.33 kN↑, V<sub>D</sub>=16.67 kN↑</p>
   <div class="grid-3 rv d3" style="flex:1;">
     <div class="cell">
       <div class="cell-num">STEP 1 · 좌단 절점 L0 (A)</div>
       <h4>N<sub>1</sub>(L0U1) &amp; N<sub>2</sub>(L0L1)</h4>
       <p style="margin-top:8px;">
-        • ΣF<sub>y</sub>=0: 25 + (3/5)N<sub>1</sub> = 0<br>→ <b>N<sub>1</sub> = &minus;41.67 kN (압축)</b> [STO A]<br><br>
-        • ΣF<sub>x</sub>=0: N<sub>2</sub> + (4/5)(RCL A) = 0<br>→ <b>N<sub>2</sub> = +33.33 kN (인장)</b> [STO B]
+        • ΣF<sub>y</sub>=0: 23.33 + (3/5)N<sub>1</sub> = 0<br>→ <b>N<sub>1</sub> = &minus;38.89 kN (압축)</b> [STO A]<br><br>
+        • ΣF<sub>x</sub>=0: N<sub>2</sub> + (4/5)(RCL A) = 0<br>→ <b>N<sub>2</sub> = +31.11 kN (인장)</b> [STO B]
       </p>
     </div>
     <div class="cell">
@@ -480,17 +480,17 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
       <h4>N<sub>3</sub>(L1U1), N<sub>4</sub>(U1L2), N<sub>5</sub>(U1U2)</h4>
       <p style="margin-top:8px;">
         • 절점 L1: <b>N<sub>3</sub> = +30.0 kN (인장)</b><br>
-        • 절점 U1 ΣF<sub>y</sub>: &minus;(3/5)(&minus;41.67) &minus; 30 &minus; (3/5)N<sub>4</sub> = 0<br>→ <b>N<sub>4</sub> = &minus;8.33 kN (압축)</b> [STO C]<br>
-        • 절점 U1 ΣF<sub>x</sub>: <b>N<sub>5</sub> = &minus;26.67 kN (압축)</b>
+        • 절점 U1 ΣF<sub>y</sub>: &minus;(3/5)(&minus;38.89) &minus; 30 &minus; (3/5)N<sub>4</sub> = 0<br>→ <b>N<sub>4</sub> = &minus;11.11 kN (압축)</b> [STO C]<br>
+        • 절점 U1 ΣF<sub>x</sub>: <b>N<sub>5</sub> = &minus;22.22 kN (압축)</b>
       </p>
     </div>
     <div class="cell">
       <div class="cell-num">STEP 3 · 우단 절점 L3 (D) 역추적</div>
       <h4>N<sub>6</sub>~N<sub>9</sub> &amp; 절점 L2 최종 검산</h4>
       <p style="margin-top:8px;">
-        • 우단 반력 V<sub>D</sub>=15 kN↑ → <b>N<sub>8</sub>(U2L3) = &minus;25.0 kN (C)</b><br>
-        • 하현재 <b>N<sub>9</sub>(L2L3) = +20.0 kN (T)</b><br>
-        • 수직재 <b>N<sub>7</sub>(U2L2) = +10.0 kN (T)</b><br>
+        • 우단 반력 V<sub>D</sub>=16.67 kN↑ → <b>N<sub>8</sub>(U2L3) = &minus;27.78 kN (C)</b><br>
+        • 하현재 <b>N<sub>9</sub>(L2L3) = +22.22 kN (T)</b>, <b>N<sub>6</sub>(L1L2) = N<sub>2</sub> = +31.11 kN (T)</b><br>
+        • 수직재 <b>N<sub>7</sub>(U2L2) = +16.67 kN (T)</b><br>
         • 마지막 절점 L2에서 ΣF<sub>x</sub>=0 완벽 일치 ✓
       </p>
     </div>
@@ -741,7 +741,7 @@ print(f"최대 인장={N.max():.1f}, 최대 압축={N.min():.1f}, 물량지표={
           <line x1="420" y1="130" x2="420" y2="156" stroke="#F87171" stroke-width="3"/>
           <text x="385" y="156" fill="#F87171" font-size="11" font-weight="bold">20kN↓</text>
           <text x="100" y="158" fill="#34D399" font-size="11" font-weight="bold">A (A_y=5kN)</text>
-          <text x="330" y="158" fill="#34D399" font-size="11" font-weight="bold">B (B_y=25kN)</text>
+          <text x="300" y="158" fill="#34D399" font-size="11" font-weight="bold">B (B_y=25kN)</text>
           <text x="105" y="22" fill="#E2E8F0" font-size="11">F</text>
           <text x="345" y="22" fill="#E2E8F0" font-size="11">E</text>
           <text x="26" y="92" fill="#E2E8F0" font-size="11">G</text>
@@ -1047,7 +1047,7 @@ function drawSecCanvas(){
   if(hi.mx){
     ctx.strokeStyle='#4ADE80'; ctx.lineWidth=3;
     ctx.beginPath(); ctx.arc(hi.mx,hi.my,16,0,Math.PI*2); ctx.stroke();
-    ctx.fillStyle='#4ADE80'; ctx.font='bold 13px Malgun Gothic'; ctx.fillText(hi.ml, hi.mx-45, hi.my+32);
+    ctx.fillStyle='#4ADE80'; ctx.font='bold 13px Malgun Gothic'; ctx.fillText(hi.ml, hi.mx-45, hi.my+(hi.my===yL?46:32));
   }
   ctx.fillStyle=fg; ctx.font='bold 12px Malgun Gothic';
   ctx.fillText('L0 (R=20↑)', xs[0]-25, yL+24); ctx.fillText('L1 (10↓)', xs[1]-20, yL+24);
@@ -1092,7 +1092,7 @@ function drawWarren(){
     {n:'N1', a:'A', b:'D', val:-42.1, step:1},
     {n:'N2', a:'A', b:'B', val:+23.3, step:1},
     {n:'N3', a:'D', b:'B', val:-6.0,  step:2},
-    {n:'N4', a:'D', b:'E', val:-26.7, step:2},
+    {n:'N4', a:'D', b:'E', val:-20.0, step:2},
     {n:'N5', a:'B', b:'E', val:+6.0,  step:3},
     {n:'N6', a:'B', b:'C', val:+16.7, step:3},
     {n:'N7', a:'E', b:'C', val:-30.0, step:3},
@@ -1116,8 +1116,8 @@ function drawWarren(){
     ctx.fillStyle=fg; ctx.font='bold 16px Malgun Gothic'; ctx.fillText(k, x-24, y+6);
   });
   const sto = document.getElementById('wSto');
-  sto.innerHTML = `[WARREN STO/RCL MEMORY]<br>STO A (N1=AD): ${wStep>=1?'-42.1 (C)':'--'}<br>STO B (N2=AB): ${wStep>=1?'+23.3 (T)':'--'}<br>STO C (N3=BD): ${wStep>=2?' -6.0 (C)':'--'}<br>STO D (N4=DE): ${wStep>=2?'-26.7 (C)':'--'}<br>STO E (N5=BE): ${wStep>=3?' +6.0 (T)':'--'}`;
-  const eqs=['ΣM_A=0 → V_C=(40·2+20·6)/8=25','절점 A: 35+sinθ·N1=0 → N1=−42.1','절점 D: N3=−6.0, N4=−26.7 (C)','절점 C: N7=−30.0, N6=+16.7 (T)'];
+  sto.innerHTML = `[WARREN STO/RCL MEMORY]<br>STO A (N1=AD): ${wStep>=1?'-42.1 (C)':'--'}<br>STO B (N2=AB): ${wStep>=1?'+23.3 (T)':'--'}<br>STO C (N3=BD): ${wStep>=2?' -6.0 (C)':'--'}<br>STO D (N4=DE): ${wStep>=2?'-20.0 (C)':'--'}<br>STO E (N5=BE): ${wStep>=3?' +6.0 (T)':'--'}`;
+  const eqs=['ΣM_A=0 → V_C=(40·2+20·6)/8=25','절점 A: 35+sinθ·N1=0 → N1=−42.1','절점 D: N3=−6.0, N4=−20.0 (C)','절점 C: N7=−30.0, N6=+16.7 (T)'];
   document.getElementById('wEq').textContent=eqs[wStep];
   document.getElementById('wChk').textContent=wStep===3?'전 절점 ΣFx=ΣFy=0 일치 ✓':`Step ${wStep}/3`;
 }

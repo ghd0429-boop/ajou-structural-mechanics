@@ -226,23 +226,23 @@ html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.9); }
 <style id="ref-pack-style">
 .ref-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:100%;min-width:0;}
 .ref-card{background:rgba(15,23,42,0.58);border:1px solid rgba(148,163,184,0.28);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;min-width:0;}
-body.light .ref-card{background:#FFFFFF;border-color:#CBD5E1;box-shadow:0 6px 18px rgba(15,23,42,0.06);}
+html[data-theme="light"] .ref-card{background:#FFFFFF;border-color:#CBD5E1;box-shadow:0 6px 18px rgba(15,23,42,0.06);}
 .ref-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.03em;width:fit-content;}
 .rb-prob{background:rgba(249,115,22,0.18);color:#FB923C;border:1px solid rgba(249,115,22,0.45);}
 .rb-pe{background:rgba(59,130,246,0.18);color:#60A5FA;border:1px solid rgba(59,130,246,0.45);}
 .rb-dsm{background:rgba(16,185,129,0.18);color:#34D399;border:1px solid rgba(16,185,129,0.45);}
 .rb-red{background:rgba(239,68,68,0.20);color:#F87171;border:1px solid rgba(239,68,68,0.55);}
-body.light .rb-prob{color:#C2410C;background:#FFF7ED;}
-body.light .rb-pe{color:#1D4ED8;background:#EFF6FF;}
-body.light .rb-dsm{color:#047857;background:#ECFDF5;}
-body.light .rb-red{color:#B91C1C;background:#FEF2F2;}
+html[data-theme="light"] .rb-prob{color:#C2410C;background:#FFF7ED;}
+html[data-theme="light"] .rb-pe{color:#1D4ED8;background:#EFF6FF;}
+html[data-theme="light"] .rb-dsm{color:#047857;background:#ECFDF5;}
+html[data-theme="light"] .rb-red{color:#B91C1C;background:#FEF2F2;}
 .ref-card h4{font-size:18px;font-weight:800;margin:0;line-height:1.3;}
 .ref-card p,.ref-card li{font-size:14.5px;line-height:1.6;margin:0;}
 .ref-svg{background:#0B1220;border:1px solid rgba(148,163,184,0.22);border-radius:12px;padding:8px;width:100%;}
-body.light .ref-svg{background:#F8FAFC;border-color:#CBD5E1;}
+
 .ref-svg svg{width:100%;height:auto;max-height:190px;display:block;}
 .ref-ans{background:rgba(16,185,129,0.12);border-left:4px solid #10B981;border-radius:8px;padding:10px 13px;font-size:14px;line-height:1.55;}
-body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
+html[data-theme="light"] .ref-ans{background:#ECFDF5;color:#064E3B;}
 .ref-code{background:#090E1A;color:#E2E8F0;border:1px solid rgba(148,163,184,0.25);border-radius:10px;padding:12px 14px;font-family:'Consolas','D2Coding',monospace;font-size:12.5px;line-height:1.5;overflow-x:auto;white-space:pre;margin:0;}
 .ref-tbl{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed;}
 .ref-tbl th,.ref-tbl td{border:1px solid rgba(148,163,184,0.28);padding:7px 9px;text-align:center;word-break:keep-all;}
@@ -420,7 +420,7 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
       <div class="slider-group"><label><span>집중하중 P</span><span id="bmPVal" style="color:var(--accent)">16 kN</span></label><input type="range" id="bmP" min="0" max="40" step="2" value="16" oninput="drawBeamSim()"></div>
       <div class="slider-group"><label><span>집중하중 위치 a</span><span id="bmAVal" style="color:var(--blue)">3.0 m</span></label><input type="range" id="bmA" min="1" max="7" step="0.5" value="3" oninput="drawBeamSim()"></div>
       <div style="font-size:12px;color:var(--fg-muted);line-height:1.6;border-top:1px solid var(--line);padding-top:10px;">
-        • 기본값(w=4, P=16, a=3 m)은 <b>Slide 11 토목기사 기출 문항 2</b>와 동일합니다.<br>
+        • 기본값(w=4, P=16, a=3 m)은 <b>Slide 12 토목기사 기출 문항 2</b>와 동일합니다.<br>
         • SFD 면적 = ½(R<sub>A</sub>+V<sub>a-</sub>)·a 로 M<sub>max</sub> = <b>60.0 kN·m</b> 즉시 확인.
       </div>
     </div>
@@ -615,7 +615,7 @@ plt.plot(x, env); plt.gca().invert_yaxis(); plt.show()</div>
       
         <div class="cbt-fig" style="background:var(--bg);border:1px solid var(--line);padding:8px 10px;margin:8px 0 12px;border-radius:6px;">
           <svg viewBox="0 0 500 118" style="width:100%;height:auto;display:block;max-height:132px;">
-<line x1="65" y1="64" x2="435" y2="64" stroke="currentColor" stroke-width="4.5"/><polygon points="65,67 55,82 75,82" fill="none" stroke="#F97316" stroke-width="2.2"/><line x1="50" y1="82" x2="80" y2="82" stroke="#94A3B8" stroke-width="2"/><circle cx="435" cy="74" r="6" fill="none" stroke="#F97316" stroke-width="2.2"/><line x1="421" y1="82" x2="449" y2="82" stroke="#94A3B8" stroke-width="2"/><line x1="65" y1="38" x2="435" y2="38" stroke="#38BDF8" stroke-width="2"/><line x1="65.0" y1="38" x2="65.0" y2="58" stroke="#38BDF8" stroke-width="1.6"/><polygon points="62.0,54 65.0,60 68.0,54" fill="#38BDF8"/><line x1="111.2" y1="38" x2="111.2" y2="58" stroke="#38BDF8" stroke-width="1.6"/><polygon points="108.2,54 111.2,60 114.2,54" fill="#38BDF8"/><line x1="157.5" y1="38" x2="157.5" y2="58" stroke="#38BDF8" stroke-width="1.6"/><polygon points="154.5,54 157.5,60 160.5,54" fill="#38BDF8"/><line x1="203.8" y1="38" x2="203.8" y2="58" stroke="#38BDF8" stroke-width="1.6"/><polygon points="200.8,54 203.8,60 206.8,54" fill="#38BDF8"/><line x1="250.0" y1="38" x2="250.0" y2="58" stroke="#38BDF8" stroke-width="1.6"/><polygon points="247.0,54 250.0,60 253.0,54" fill="#38BDF8"/><line x1="296.2" y1="38" x2="296.2" y2="58" stroke="#38BDF8" stroke-width="1.6"/><polygon points="293.2,54 296.2,60 299.2,54" fill="#38BDF8"/><line x1="342.5" y1="38" x2="342.5" y2="58" stroke="#38BDF8" stroke-width="1.6"/><polygon points="339.5,54 342.5,60 345.5,54" fill="#38BDF8"/><line x1="388.8" y1="38" x2="388.8" y2="58" stroke="#38BDF8" stroke-width="1.6"/><polygon points="385.8,54 388.8,60 391.8,54" fill="#38BDF8"/><line x1="435.0" y1="38" x2="435.0" y2="58" stroke="#38BDF8" stroke-width="1.6"/><polygon points="432.0,54 435.0,60 438.0,54" fill="#38BDF8"/><text x="250.0" y="33" text-anchor="middle" fill="#38BDF8" font-size="12" font-weight="800">w = 4 kN/m (전구간)</text><line x1="204" y1="28" x2="204" y2="58" stroke="#F87171" stroke-width="2.8"/><polygon points="199,52 204,61 209,52" fill="#F87171"/><text x="204" y="24" text-anchor="middle" fill="#F87171" font-size="12" font-weight="800">16 kN</text><line x1="65" y1="96" x2="204" y2="96" stroke="#94A3B8" stroke-width="1.2"/><line x1="65" y1="92" x2="65" y2="100" stroke="#94A3B8" stroke-width="1.2"/><line x1="204" y1="92" x2="204" y2="100" stroke="#94A3B8" stroke-width="1.2"/><text x="134.5" y="109" text-anchor="middle" fill="#94A3B8" font-size="11.5" font-weight="700">3 m</text><line x1="204" y1="96" x2="435" y2="96" stroke="#94A3B8" stroke-width="1.2"/><line x1="204" y1="92" x2="204" y2="100" stroke="#94A3B8" stroke-width="1.2"/><line x1="435" y1="92" x2="435" y2="100" stroke="#94A3B8" stroke-width="1.2"/><text x="319.5" y="109" text-anchor="middle" fill="#94A3B8" font-size="11.5" font-weight="700">5 m</text><text x="52" y="58" fill="currentColor" font-size="12" font-weight="800">A</text><text x="443" y="58" fill="currentColor" font-size="12" font-weight="800">B</text>
+<line x1="65" y1="64" x2="435" y2="64" stroke="currentColor" stroke-width="4.5"/><polygon points="65,67 55,82 75,82" fill="none" stroke="#F97316" stroke-width="2.2"/><line x1="50" y1="82" x2="80" y2="82" stroke="#94A3B8" stroke-width="2"/><circle cx="435" cy="74" r="6" fill="none" stroke="#F97316" stroke-width="2.2"/><line x1="421" y1="82" x2="449" y2="82" stroke="#94A3B8" stroke-width="2"/><line x1="65" y1="38" x2="435" y2="38" stroke="#38BDF8" stroke-width="2"/><line x1="65.0" y1="38" x2="65.0" y2="58" stroke="#38BDF8" stroke-width="1.6"/><polygon points="62.0,54 65.0,60 68.0,54" fill="#38BDF8"/><line x1="111.2" y1="38" x2="111.2" y2="58" stroke="#38BDF8" stroke-width="1.6"/><polygon points="108.2,54 111.2,60 114.2,54" fill="#38BDF8"/><line x1="157.5" y1="38" x2="157.5" y2="58" stroke="#38BDF8" stroke-width="1.6"/><polygon points="154.5,54 157.5,60 160.5,54" fill="#38BDF8"/><line x1="203.8" y1="38" x2="203.8" y2="58" stroke="#38BDF8" stroke-width="1.6"/><polygon points="200.8,54 203.8,60 206.8,54" fill="#38BDF8"/><line x1="250.0" y1="38" x2="250.0" y2="58" stroke="#38BDF8" stroke-width="1.6"/><polygon points="247.0,54 250.0,60 253.0,54" fill="#38BDF8"/><line x1="296.2" y1="38" x2="296.2" y2="58" stroke="#38BDF8" stroke-width="1.6"/><polygon points="293.2,54 296.2,60 299.2,54" fill="#38BDF8"/><line x1="342.5" y1="38" x2="342.5" y2="58" stroke="#38BDF8" stroke-width="1.6"/><polygon points="339.5,54 342.5,60 345.5,54" fill="#38BDF8"/><line x1="388.8" y1="38" x2="388.8" y2="58" stroke="#38BDF8" stroke-width="1.6"/><polygon points="385.8,54 388.8,60 391.8,54" fill="#38BDF8"/><line x1="435.0" y1="38" x2="435.0" y2="58" stroke="#38BDF8" stroke-width="1.6"/><polygon points="432.0,54 435.0,60 438.0,54" fill="#38BDF8"/><text x="330" y="33" text-anchor="middle" fill="#38BDF8" font-size="12" font-weight="800">w = 4 kN/m (전구간)</text><line x1="204" y1="28" x2="204" y2="58" stroke="#F87171" stroke-width="2.8"/><polygon points="199,52 204,61 209,52" fill="#F87171"/><text x="204" y="24" text-anchor="middle" fill="#F87171" font-size="12" font-weight="800">16 kN</text><line x1="65" y1="96" x2="204" y2="96" stroke="#94A3B8" stroke-width="1.2"/><line x1="65" y1="92" x2="65" y2="100" stroke="#94A3B8" stroke-width="1.2"/><line x1="204" y1="92" x2="204" y2="100" stroke="#94A3B8" stroke-width="1.2"/><text x="134.5" y="109" text-anchor="middle" fill="#94A3B8" font-size="11.5" font-weight="700">3 m</text><line x1="204" y1="96" x2="435" y2="96" stroke="#94A3B8" stroke-width="1.2"/><line x1="204" y1="92" x2="204" y2="100" stroke="#94A3B8" stroke-width="1.2"/><line x1="435" y1="92" x2="435" y2="100" stroke="#94A3B8" stroke-width="1.2"/><text x="319.5" y="109" text-anchor="middle" fill="#94A3B8" font-size="11.5" font-weight="700">5 m</text><text x="52" y="58" fill="currentColor" font-size="12" font-weight="800">A</text><text x="443" y="58" fill="currentColor" font-size="12" font-weight="800">B</text>
           </svg>
         </div>
         <div class="quiz-opts" id="q2Opts">
@@ -994,7 +994,7 @@ function drawUnfoldFrame(){
     ctx.fillStyle = 'rgba(45,212,191,0.18)'; ctx.beginPath();
     ctx.moveTo(Bx,By); ctx.lineTo(Bx,By-30); ctx.lineTo(Bx+1.667*sc,By); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.fillStyle = 'rgba(248,113,113,0.18)'; ctx.strokeStyle = '#F87171'; ctx.beginPath();
-    ctx.moveTo(Bx+1.667*sc,By); ctx.lineTo(Cx,By+56); ctx.lineTo(Cx,By); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.moveTo(Bx+1.667*sc,By); ctx.lineTo(Cx,By+78); ctx.lineTo(Cx,By); ctx.closePath(); ctx.fill(); ctx.stroke();
     ctx.fillStyle = '#2DD4BF'; ctx.font = 'bold 12px Malgun Gothic';
     ctx.fillText('SFD 면적 +80', (Ax+Bx)/2-35, By-46); ctx.fillText('+13.89', Bx+12, By-36);
     ctx.fillStyle = '#F87171'; ctx.fillText('SFD 면적 −93.89', Bx+3.2*sc, By-12);
@@ -1007,7 +1007,7 @@ function drawUnfoldFrame(){
   ctx.fillStyle = fg; ctx.font = 'bold 13px Malgun Gothic';
   ctx.fillText('A (M=0)', Ax-25, Ay+22); ctx.fillText('B (+80)', Bx-24, By-12);
   ctx.fillText('C (M=0)', Cx-10, Cy-12); ctx.fillText('D (M=0)', Dx-18, Dy+22);
-  ctx.fillStyle = '#F97316'; ctx.fillText('M_max = +93.89 kN·m', Bx + 1.67*sc - 50, By + 93.89*mSc + 20);
+  ctx.fillStyle = '#F97316'; ctx.fillText('M_max = +93.89 kN·m', Bx + 1.67*sc - 8, By + 93.89*mSc + 20);
 }
 
 // SLIDE 9: CANTILEVER L-FRAME STEPPER (EX 2)
@@ -1035,7 +1035,7 @@ function drawLFrame(){
   // Step 1: Beam CB BMD (top tension 0 -> 90)
   ctx.fillStyle = 'rgba(249,115,22,0.24)'; ctx.strokeStyle = '#F97316'; ctx.lineWidth = 3;
   ctx.beginPath(); ctx.moveTo(Cx,Cy); ctx.lineTo(Bx,By-68); ctx.lineTo(Bx,By); ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#F97316'; ctx.font = 'bold 13px Malgun Gothic'; ctx.fillText('보 윗면 인장 90 kN·m', Bx+24, By-42);
+  ctx.fillStyle = '#F97316'; ctx.font = 'bold 13px Malgun Gothic'; ctx.fillText('보 윗면 인장 90 kN·m', Bx+34, By-64);
   if(lStep >= 2){
     ctx.strokeStyle = '#38BDF8'; ctx.lineWidth = 3; ctx.setLineDash([5,4]);
     ctx.beginPath(); ctx.arc(Bx, By, 68, -Math.PI/2, Math.PI, true); ctx.stroke(); ctx.setLineDash([]);
@@ -1057,7 +1057,7 @@ function drawLFrame(){
   ctx.beginPath(); ctx.moveTo(Bx-65,By); ctx.lineTo(Bx-8,By); ctx.stroke();
   ctx.fillText('P₂=15 kN →', Bx-155, By+22);
   ctx.fillStyle = fg; ctx.font = 'bold 13px Malgun Gothic';
-  ctx.fillText('A (고정단)', Ax+14, Ay+6); ctx.fillText('B', Bx+10, By+20); ctx.fillText('C (자유단)', Cx+10, Cy+18);
+  ctx.fillText('A (고정단)', Ax+34, Ay+5); ctx.fillText('B', Bx+10, By+20); ctx.fillText('C (자유단)', Cx+10, Cy+18);
 }
 
 // SLIDE 11: CBT QUIZ

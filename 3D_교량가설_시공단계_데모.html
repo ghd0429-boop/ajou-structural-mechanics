@@ -488,6 +488,28 @@ vParts.truck.position.set(-11, 8.56, 0.9);
 grpValley.add(vParts.truck); vParts.st4.push(vParts.truck);
 
 // ==================== LIVE STAGE BMD MINI-CHART ====================
+// Exact BMD helpers (uniform EI). UDL w and one moving load P; +M = sagging.
+function contBmd(w, P, a) {           // 3-span continuous beam on -13.8, -6.5, 6.5, 13.8 (three-moment equation)
+  const X = [-13.8, -6.5, 6.5, 13.8], L = [7.3, 13, 7.3], RL = [0,0,0], RR = [0,0,0];
+  for (let k = 0; k < 3; k++) {
+    RL[k] = RR[k] = w * L[k]**3 / 4;
+    const s = a - X[k], b = L[k] - s;
+    if (s >= 0 && b > 0) { RR[k] += P*s*(L[k]**2 - s*s)/L[k]; RL[k] += P*b*(L[k]**2 - b*b)/L[k]; }
+  }
+  const A = 2*(L[0]+L[1]), B = L[1], c1 = -(RR[0]+RL[1]), c2 = -(RR[1]+RL[2]), D = A*A - B*B;
+  const S = [0, (c1*A - c2*B)/D, (c2*A - c1*B)/D, 0];
+  return x => {
+    const k = x < X[1] ? 0 : (x < X[2] ? 1 : 2), s = x - X[k], t = s/L[k], p = a - X[k];
+    let m = w*s*(L[k]-s)/2 + S[k]*(1-t) + S[k+1]*t;
+    if (p >= 0 && p < L[k]) m += s <= p ? P*(L[k]-p)*s/L[k] : P*p*(L[k]-s)/L[k];
+    return m;
+  };
+}
+function archBmd(P, a) {              // 3-hinged parabolic arch, hinges at x = -12, 0, 12, rise 6.8
+  const m0 = x => Math.abs(a) >= 12 ? 0 : (x <= a ? P*(12-a)*(x+12)/24 : P*(a+12)*(12-x)/24);
+  const Hr = m0(0) / 6.8;
+  return x => m0(x) - Hr * 6.8 * (1 - (x/12)**2);
+}
 function drawMiniBmd(sc, st, tx) {
   const cv = document.getElementById('bmdCv'); if (!cv) return;
   const ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
@@ -520,17 +542,10 @@ function drawMiniBmd(sc, st, tx) {
     ctx.fillText('M⁻ = −wL²/2 (교각 상단 최대 부모멘트)', 52, 16);
   } else if (sc === 1 && st === 4) {
     tag.textContent = '3경간 연속교 + KL-510';
-    const truckNorm = (tx + 12) / 24; // 0..1
-    const txPx = 20 + truckNorm * (W - 40);
+    const txPx = 20 + (tx + 13.8) / 27.6 * (W - 40);
+    const fM = contBmd(1, 6, tx);
     ctx.beginPath(); ctx.moveTo(20, y0);
-    for (let x = 20; x <= W - 20; x += 4) {
-      const u = (x - 20) / (W - 40);
-      // Base continuous BMD + live truck bump
-      let M = 18 * Math.sin(u * Math.PI * 3) - 10 * Math.pow(Math.cos(u * Math.PI * 3), 2);
-      const dist = Math.abs(x - txPx);
-      M += Math.max(0, 22 - dist * 0.45);
-      ctx.lineTo(x, y0 + M);
-    }
+    for (let x = 20; x <= W - 20; x += 2) ctx.lineTo(x, y0 + 1.35 * fM(-13.8 + (x - 20) / (W - 40) * 27.6));
     ctx.lineTo(W - 20, y0); ctx.closePath();
     ctx.fillStyle = 'rgba(249,115,22,0.28)'; ctx.fill();
     ctx.strokeStyle = '#F97316'; ctx.lineWidth = 2.2; ctx.stroke();
@@ -543,14 +558,9 @@ function drawMiniBmd(sc, st, tx) {
     ctx.fillText('포물선 아치 + 등분포자중 ⇒ M(x) ≈ 0 (H 상쇄!)', 24, y0 - 14);
   } else {
     tag.textContent = '3힌지 아치 + KL-510 편재활하중';
-    const truckNorm = (tx + 12) / 24;
-    const txPx = 20 + truckNorm * (W - 40);
+    const fM = archBmd(10, tx);
     ctx.beginPath(); ctx.moveTo(20, y0);
-    for (let x = 20; x <= W - 20; x += 4) {
-      const dist = x - txPx;
-      const M = Math.exp(-(dist*dist)/900) * 26 - Math.exp(-((x - (W - txPx))**2)/1400) * 16;
-      ctx.lineTo(x, y0 + M);
-    }
+    for (let x = 20; x <= W - 20; x += 2) ctx.lineTo(x, y0 + 1.7 * fM(-12 + (x - 20) / (W - 40) * 24));
     ctx.lineTo(W - 20, y0); ctx.closePath();
     ctx.fillStyle = 'rgba(56,189,248,0.28)'; ctx.fill();
     ctx.strokeStyle = '#38BDF8'; ctx.lineWidth = 2.2; ctx.stroke();

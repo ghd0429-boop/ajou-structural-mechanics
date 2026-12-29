@@ -178,23 +178,23 @@ html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.92); }
 <style id="ref-pack-style">
 .ref-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:100%;min-width:0;}
 .ref-card{background:rgba(15,23,42,0.58);border:1px solid rgba(148,163,184,0.28);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;min-width:0;}
-body.light .ref-card{background:#FFFFFF;border-color:#CBD5E1;box-shadow:0 6px 18px rgba(15,23,42,0.06);}
+html[data-theme="light"] .ref-card{background:#FFFFFF;border-color:#CBD5E1;box-shadow:0 6px 18px rgba(15,23,42,0.06);}
 .ref-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.03em;width:fit-content;}
 .rb-prob{background:rgba(249,115,22,0.18);color:#FB923C;border:1px solid rgba(249,115,22,0.45);}
 .rb-pe{background:rgba(59,130,246,0.18);color:#60A5FA;border:1px solid rgba(59,130,246,0.45);}
 .rb-dsm{background:rgba(16,185,129,0.18);color:#34D399;border:1px solid rgba(16,185,129,0.45);}
 .rb-red{background:rgba(239,68,68,0.20);color:#F87171;border:1px solid rgba(239,68,68,0.55);}
-body.light .rb-prob{color:#C2410C;background:#FFF7ED;}
-body.light .rb-pe{color:#1D4ED8;background:#EFF6FF;}
-body.light .rb-dsm{color:#047857;background:#ECFDF5;}
-body.light .rb-red{color:#B91C1C;background:#FEF2F2;}
+html[data-theme="light"] .rb-prob{color:#C2410C;background:#FFF7ED;}
+html[data-theme="light"] .rb-pe{color:#1D4ED8;background:#EFF6FF;}
+html[data-theme="light"] .rb-dsm{color:#047857;background:#ECFDF5;}
+html[data-theme="light"] .rb-red{color:#B91C1C;background:#FEF2F2;}
 .ref-card h4{font-size:18px;font-weight:800;margin:0;line-height:1.3;}
 .ref-card p,.ref-card li{font-size:14.5px;line-height:1.6;margin:0;}
 .ref-svg{background:#0B1220;border:1px solid rgba(148,163,184,0.22);border-radius:12px;padding:8px;width:100%;}
-body.light .ref-svg{background:#F8FAFC;border-color:#CBD5E1;}
+
 .ref-svg svg{width:100%;height:auto;max-height:190px;display:block;}
 .ref-ans{background:rgba(16,185,129,0.12);border-left:4px solid #10B981;border-radius:8px;padding:10px 13px;font-size:14px;line-height:1.55;}
-body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
+html[data-theme="light"] .ref-ans{background:#ECFDF5;color:#064E3B;}
 .ref-code{background:#090E1A;color:#E2E8F0;border:1px solid rgba(148,163,184,0.25);border-radius:10px;padding:12px 14px;font-family:'Consolas','D2Coding',monospace;font-size:12.5px;line-height:1.5;overflow-x:auto;white-space:pre;margin:0;}
 .ref-tbl{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed;}
 .ref-tbl th,.ref-tbl td{border:1px solid rgba(148,163,184,0.28);padding:7px 9px;text-align:center;word-break:keep-all;}
@@ -332,7 +332,7 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
         <tr><td><strong>전 구간 등분포하중 w</strong></td><td><strong>− w₁ L₁³ / 4</strong></td><td><strong>− w₂ L₂³ / 4</strong></td><td>가장 빈출 (대칭)</td></tr>
         <tr><td><strong>경간 중앙 집중하중 P</strong></td><td><strong>− (3/8) P₁ L₁²</strong></td><td><strong>− (3/8) P₂ L₂²</strong></td><td>a = b = L/2</td></tr>
         <tr><td><strong>임의 위치 집중하중 P (좌측 a, 우측 b)</strong></td><td>− P₁ a₁ (L₁² − a₁²) / L₁</td><td>− P₂ b₂ (L₂² − b₂²) / L₂</td><td>일반식</td></tr>
-        <tr><td><strong>삼각형 분포하중 (우측 끝 w₀)</strong></td><td>− (7/60) w₀ L₁³</td><td>− (8/60) w₀ L₂³</td><td>수압·토압</td></tr>
+        <tr><td><strong>삼각형 분포하중 (우측 끝 w₀)</strong></td><td>− (8/60) w₀ L₁³</td><td>− (7/60) w₀ L₂³</td><td>수압·토압</td></tr>
       </tbody>
     </table>
     <div class="grid-2" style="margin-top:16px;">
@@ -386,7 +386,7 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
 <section class="slide" data-title="직관 비교 — 힘법 적분 vs 3연모멘트 방정식">
   <div class="s-eyebrow rv d1">INTERACTIVE COMPARISON · DRAG THE CURTAIN</div>
   <h2 class="s-title rv d2">일반 힘법(적분) vs 3연모멘트 방정식 — 핸들을 드래그하세요</h2>
-  <p class="s-sub rv d3">다경간 연속보에서 왜 3연모멘트 방정식이 현저한인 속도를 자랑하는지 비교해 보세요.</p>
+  <p class="s-sub rv d3">다경간 연속보에서 왜 3연모멘트 방정식이 현저한 속도를 자랑하는지 비교해 보세요.</p>
   <div class="compare-stage rv d4" id="c12Stage">
     <div class="compare-layer compare-before">
       <div><div class="s-eyebrow" style="color:var(--red);">GENERAL FORCE METHOD · 일반 힘법</div><h3 style="font-size:30px;margin:6px 0;">반력을 여분력으로 선택 시</h3><p style="font-size:18px;color:var(--fg-muted);max-width:540px;">3경간(2차 부정정)만 되어도 유연도 행렬이 꽉 찬 밀집행렬(Full Matrix)이 되고, 매 경간 처짐 적분을 반복해야 해 계산 실수가 잦습니다.</p></div>
@@ -445,7 +445,7 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
         <p style="margin-bottom:14px;">구조기술사 준비생들이 가장 많이 참고하는 공식 매뉴얼 및 실전 계산기 강의 링크입니다.</p>
         <div style="display:flex;flex-direction:column;gap:10px;">
           <a class="pill-btn primary" href="https://education.ti.com/" target="_blank" rel="noopener">📘 Texas Instruments 공식 가이드북 포털 (education.ti.com)</a>
-          <a class="pill-btn" href="https://www.youtube.com/results?search_query=%EC%9B%90%EA%B5%AC%EC%A1%B0%EA%B8%B0%EC%88%A0%EA%B5%90%EC%9C%A1%EC%9B%90+TI-nSpire+CAS" target="_blank" rel="noopener">🎥 원구조기술교육원 — 구조기술사 TI-Nspire CAS 기초 강의 (YouTube)</a>
+          <a class="pill-btn" href="https://www.youtube.com/results?search_query=TI-Nspire+CX+II+CAS+%EA%B0%95%EC%9D%98" target="_blank" rel="noopener">🎥 TI-Nspire CX II CAS 기초 강의 검색 (YouTube)</a>
           <a class="pill-btn" href="https://www.youtube.com/results?search_query=TI-Nspire+CX+II+CAS+%EB%AF%B8%EB%B6%84+%EC%A0%81%EB%B6%84+solve+%EC%82%AC%EC%9A%A9%EB%B2%95" target="_blank" rel="noopener">🎥 TI-Nspire CX II CAS 미분·적분·연립방정식·| 연산자 사용법 (YouTube)</a>
           <a class="pill-btn" href="https://live.sympy.org/" target="_blank" rel="noopener">🐍 무료 온라인 CAS 대안 — Python SymPy Live (live.sympy.org)</a>
         </div>
@@ -465,7 +465,7 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
       
         <div class="cbt-fig" style="background:var(--bg);border:1px solid var(--line);padding:8px 10px;margin:8px 0 12px;border-radius:6px;">
           <svg viewBox="0 0 500 114" style="width:100%;height:auto;display:block;max-height:132px;">
-<line x1="55" y1="60" x2="445" y2="60" stroke="currentColor" stroke-width="4.5"/><polygon points="55,63 45,78 65,78" fill="none" stroke="#F97316" stroke-width="2.2"/><line x1="40" y1="78" x2="70" y2="78" stroke="#94A3B8" stroke-width="2"/><circle cx="185" cy="70" r="6" fill="none" stroke="#F97316" stroke-width="2.2"/><line x1="171" y1="78" x2="199" y2="78" stroke="#94A3B8" stroke-width="2"/><circle cx="315" cy="70" r="6" fill="none" stroke="#F97316" stroke-width="2.2"/><line x1="301" y1="78" x2="329" y2="78" stroke="#94A3B8" stroke-width="2"/><circle cx="445" cy="70" r="6" fill="none" stroke="#F97316" stroke-width="2.2"/><line x1="431" y1="78" x2="459" y2="78" stroke="#94A3B8" stroke-width="2"/><line x1="55" y1="34" x2="445" y2="34" stroke="#38BDF8" stroke-width="2"/><line x1="55.0" y1="34" x2="55.0" y2="54" stroke="#38BDF8" stroke-width="1.6"/><polygon points="52.0,50 55.0,56 58.0,50" fill="#38BDF8"/><line x1="98.3" y1="34" x2="98.3" y2="54" stroke="#38BDF8" stroke-width="1.6"/><polygon points="95.3,50 98.3,56 101.3,50" fill="#38BDF8"/><line x1="141.7" y1="34" x2="141.7" y2="54" stroke="#38BDF8" stroke-width="1.6"/><polygon points="138.7,50 141.7,56 144.7,50" fill="#38BDF8"/><line x1="185.0" y1="34" x2="185.0" y2="54" stroke="#38BDF8" stroke-width="1.6"/><polygon points="182.0,50 185.0,56 188.0,50" fill="#38BDF8"/><line x1="228.3" y1="34" x2="228.3" y2="54" stroke="#38BDF8" stroke-width="1.6"/><polygon points="225.3,50 228.3,56 231.3,50" fill="#38BDF8"/><line x1="271.7" y1="34" x2="271.7" y2="54" stroke="#38BDF8" stroke-width="1.6"/><polygon points="268.7,50 271.7,56 274.7,50" fill="#38BDF8"/><line x1="315.0" y1="34" x2="315.0" y2="54" stroke="#38BDF8" stroke-width="1.6"/><polygon points="312.0,50 315.0,56 318.0,50" fill="#38BDF8"/><line x1="358.3" y1="34" x2="358.3" y2="54" stroke="#38BDF8" stroke-width="1.6"/><polygon points="355.3,50 358.3,56 361.3,50" fill="#38BDF8"/><line x1="401.7" y1="34" x2="401.7" y2="54" stroke="#38BDF8" stroke-width="1.6"/><polygon points="398.7,50 401.7,56 404.7,50" fill="#38BDF8"/><line x1="445.0" y1="34" x2="445.0" y2="54" stroke="#38BDF8" stroke-width="1.6"/><polygon points="442.0,50 445.0,56 448.0,50" fill="#38BDF8"/><text x="250.0" y="29" text-anchor="middle" fill="#38BDF8" font-size="12" font-weight="800">w (전구간 등분포)</text><line x1="55" y1="94" x2="185" y2="94" stroke="#94A3B8" stroke-width="1.2"/><line x1="55" y1="90" x2="55" y2="98" stroke="#94A3B8" stroke-width="1.2"/><line x1="185" y1="90" x2="185" y2="98" stroke="#94A3B8" stroke-width="1.2"/><text x="120.0" y="107" text-anchor="middle" fill="#94A3B8" font-size="11.5" font-weight="700">L</text><line x1="185" y1="94" x2="315" y2="94" stroke="#94A3B8" stroke-width="1.2"/><line x1="185" y1="90" x2="185" y2="98" stroke="#94A3B8" stroke-width="1.2"/><line x1="315" y1="90" x2="315" y2="98" stroke="#94A3B8" stroke-width="1.2"/><text x="250.0" y="107" text-anchor="middle" fill="#94A3B8" font-size="11.5" font-weight="700">L</text><line x1="315" y1="94" x2="445" y2="94" stroke="#94A3B8" stroke-width="1.2"/><line x1="315" y1="90" x2="315" y2="98" stroke="#94A3B8" stroke-width="1.2"/><line x1="445" y1="90" x2="445" y2="98" stroke="#94A3B8" stroke-width="1.2"/><text x="380.0" y="107" text-anchor="middle" fill="#94A3B8" font-size="11.5" font-weight="700">L</text><text x="185" y="52" text-anchor="middle" fill="#F97316" font-size="12" font-weight="800">B (M_B=?)</text>
+<line x1="55" y1="60" x2="445" y2="60" stroke="currentColor" stroke-width="4.5"/><polygon points="55,63 45,78 65,78" fill="none" stroke="#F97316" stroke-width="2.2"/><line x1="40" y1="78" x2="70" y2="78" stroke="#94A3B8" stroke-width="2"/><circle cx="185" cy="70" r="6" fill="none" stroke="#F97316" stroke-width="2.2"/><line x1="171" y1="78" x2="199" y2="78" stroke="#94A3B8" stroke-width="2"/><circle cx="315" cy="70" r="6" fill="none" stroke="#F97316" stroke-width="2.2"/><line x1="301" y1="78" x2="329" y2="78" stroke="#94A3B8" stroke-width="2"/><circle cx="445" cy="70" r="6" fill="none" stroke="#F97316" stroke-width="2.2"/><line x1="431" y1="78" x2="459" y2="78" stroke="#94A3B8" stroke-width="2"/><line x1="55" y1="34" x2="445" y2="34" stroke="#38BDF8" stroke-width="2"/><line x1="55.0" y1="34" x2="55.0" y2="54" stroke="#38BDF8" stroke-width="1.6"/><polygon points="52.0,50 55.0,56 58.0,50" fill="#38BDF8"/><line x1="98.3" y1="34" x2="98.3" y2="54" stroke="#38BDF8" stroke-width="1.6"/><polygon points="95.3,50 98.3,56 101.3,50" fill="#38BDF8"/><line x1="141.7" y1="34" x2="141.7" y2="54" stroke="#38BDF8" stroke-width="1.6"/><polygon points="138.7,50 141.7,56 144.7,50" fill="#38BDF8"/><line x1="185.0" y1="34" x2="185.0" y2="54" stroke="#38BDF8" stroke-width="1.6"/><polygon points="182.0,50 185.0,56 188.0,50" fill="#38BDF8"/><line x1="228.3" y1="34" x2="228.3" y2="54" stroke="#38BDF8" stroke-width="1.6"/><polygon points="225.3,50 228.3,56 231.3,50" fill="#38BDF8"/><line x1="271.7" y1="34" x2="271.7" y2="54" stroke="#38BDF8" stroke-width="1.6"/><polygon points="268.7,50 271.7,56 274.7,50" fill="#38BDF8"/><line x1="315.0" y1="34" x2="315.0" y2="54" stroke="#38BDF8" stroke-width="1.6"/><polygon points="312.0,50 315.0,56 318.0,50" fill="#38BDF8"/><line x1="358.3" y1="34" x2="358.3" y2="54" stroke="#38BDF8" stroke-width="1.6"/><polygon points="355.3,50 358.3,56 361.3,50" fill="#38BDF8"/><line x1="401.7" y1="34" x2="401.7" y2="54" stroke="#38BDF8" stroke-width="1.6"/><polygon points="398.7,50 401.7,56 404.7,50" fill="#38BDF8"/><line x1="445.0" y1="34" x2="445.0" y2="54" stroke="#38BDF8" stroke-width="1.6"/><polygon points="442.0,50 445.0,56 448.0,50" fill="#38BDF8"/><text x="250.0" y="29" text-anchor="middle" fill="#38BDF8" font-size="12" font-weight="800">w (전구간 등분포)</text><line x1="55" y1="94" x2="185" y2="94" stroke="#94A3B8" stroke-width="1.2"/><line x1="55" y1="90" x2="55" y2="98" stroke="#94A3B8" stroke-width="1.2"/><line x1="185" y1="90" x2="185" y2="98" stroke="#94A3B8" stroke-width="1.2"/><text x="120.0" y="107" text-anchor="middle" fill="#94A3B8" font-size="11.5" font-weight="700">L</text><line x1="185" y1="94" x2="315" y2="94" stroke="#94A3B8" stroke-width="1.2"/><line x1="185" y1="90" x2="185" y2="98" stroke="#94A3B8" stroke-width="1.2"/><line x1="315" y1="90" x2="315" y2="98" stroke="#94A3B8" stroke-width="1.2"/><text x="250.0" y="107" text-anchor="middle" fill="#94A3B8" font-size="11.5" font-weight="700">L</text><line x1="315" y1="94" x2="445" y2="94" stroke="#94A3B8" stroke-width="1.2"/><line x1="315" y1="90" x2="315" y2="98" stroke="#94A3B8" stroke-width="1.2"/><line x1="445" y1="90" x2="445" y2="98" stroke="#94A3B8" stroke-width="1.2"/><text x="380.0" y="107" text-anchor="middle" fill="#94A3B8" font-size="11.5" font-weight="700">L</text><text x="238" y="77" text-anchor="middle" fill="#F97316" font-size="12" font-weight="800">B (M_B=?)</text>
           </svg>
         </div>
         <div class="quiz-opts" id="q1Opts">
@@ -503,7 +503,7 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
   <div class="grid-3 rv d4" style="flex:1;">
     <div class="cell"><div class="cell-num">2026 TREND</div><h4>삼대각 솔버 & 연속교 받침 교체</h4><p>Thomas 알고리즘(O(n))은 3연모멘트 삼대각 행렬을 밀리초 단위로 풉니다. 실무에서는 노후 연속교 받침 교체 시 침하 허용한계 계산에 필수입니다.</p></div>
     <div class="cell"><div class="cell-num">과제 ① · 연습문제</div><h4>최소일 & 3연모멘트 실전</h4><p>① 양단고정 보(길이 L, 중앙 P)를 최소일의 방법으로 풀어 M_A = −PL/8 유도<br>② 2경간 연속보(L₁=6m, L₂=8m, w=20kN/m) 3연모멘트 풀이 및 BMD 작도</p></div>
-    <div class="cell"><div class="cell-num">과제 ② · 시사탐구 (택 1)</div><h4>초장대 연속교 사례 조사</h4><p>① 프랑스 미요 대교(Millau Viaduct)의 7경간 연속 강박스거더 구조 특징<br>② 국내 고속도로 연속교 교각 받침 교체 시 구조 안전성 검토 사례</p></div>
+    <div class="cell"><div class="cell-num">과제 ② · 시사탐구 (택 1)</div><h4>초장대 연속교 사례 조사</h4><p>① 프랑스 미요 대교(Millau Viaduct)의 8경간 연속 강박스거더 구조 특징<br>② 국내 고속도로 연속교 교각 받침 교체 시 구조 안전성 검토 사례</p></div>
   </div>
 </section>
 
@@ -512,13 +512,13 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
 <section class="slide" data-title="실전 문제모음 (예제 8.11) 내부힌지 연속보 & 카스틸리아노 검산">
   <div class="s-eyebrow rv d1">PROBLEM SET · THREE-MOMENT EQ &amp; CASTIGLIANO CROSS-CHECK</div>
   <h2 class="s-title rv d1">내부힌지 연속보 3연모멘트 방정식 (예제 8.11) &amp; 최소일법 크로스 검산</h2>
-  <p class="s-sub rv d2">3연모멘트 방정식과 교수님 핵심 해법(카스틸리아노 최소일법)를 교차 적용해 오차를 최소화하는 검산 체계를 완성합니다.</p>
+  <p class="s-sub rv d2">3연모멘트 방정식과 교수님 핵심 해법(카스틸리아노 최소일법)을 교차 적용해 오차를 최소화하는 검산 체계를 완성합니다.</p>
   <div class="ref-grid-2 rv d3">
     <div class="ref-card">
       <span class="ref-badge rb-prob">📘 구조역학 문제모음 · 예제 8.11~8.13 (p.13)</span>
       <h4>고정단·내민보·내부힌지 포함 연속보의 3연모멘트 처리 요령</h4>
       <ul style="padding-left:18px;display:flex;flex-direction:column;gap:6px;">
-        <li><b>고정단 처리:</b> 고정단 A 바깥에 <b>길이 <code>L₀ = 0</code>인 가상 경간</b>을 추가하여 <code>2M_A L₁ + M_B L₁ = -6 A₁ ā₁ / L₁</code> 적용.</li>
+        <li><b>고정단 처리:</b> 고정단 A 바깥에 <b>길이 <code>L₀ = 0</code>인 가상 경간</b>을 추가하여 <code>2M_A L₁ + M_B L₁ = -6 A₁ b̄₁ / L₁</code> 적용.</li>
         <li><b>내민단(Overhang):</b> 지점 모멘트 <code>M_C = -P·a</code> (정정으로 즉시 결정) → 미지수 1개 즉시 소거.</li>
         <li><b>내부 힌지(Internal Hinge):</b> 힌지 위치에서 <code>M = 0</code>이므로 구조물을 힌지에서 분리해 <b>정정 반력 전달</b> 후 나머지 부정정 경간만 풀이.</li>
       </ul>
@@ -568,7 +568,7 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
 const DRAWERS = {
   millau: {
     eyebrow: 'MILLAU VIADUCT · FRANCE',
-    title: '프랑스 미요 대교 — 7경간 연속 초장대 사장교',
+    title: '프랑스 미요 대교 — 8경간 연속 초장대 사장교',
     facts: [['총 연장','2,460 m'],['주경간','342 m × 6경간'],['최고 주탑','343 m (에펠탑 초과)'],['구조 형식','다경간 연속 강박스거더']],
     body: '프랑스 남부 타른 계곡을 가로지르는 미요 대교는 7개의 거대한 교각 위를 하나의 연속 강박스거더가 관통하는 대표적 다경간 부정정 구조물입니다.',
     list: ['경간 간 연속성으로 활하중 처짐과 단면 높이를 극소화','각 교각 위 부모멘트와 경간 중앙 정모멘트가 균형을 이루도록 설계','시공 중 압출공법(ILM) 단계마다 3연모멘트 원리로 임시 모멘트 검토'],
@@ -652,7 +652,7 @@ function drawCh12(){
   ctx.strokeStyle = muted; ctx.lineWidth = 1.5;
   ctx.beginPath(); ctx.moveTo(xL, yBmd); ctx.lineTo(xR, yBmd); ctx.stroke();
   ctx.fillStyle = fg; ctx.font = 'bold 15px Pretendard, sans-serif';
-  ctx.fillText('실시간 연속보 BMD (인장측: +M 아래, −M 위)', xL, yBmd - 75);
+  ctx.fillText('실시간 연속보 BMD (인장측: +M 아래, −M 위)', xL, yBmd - 94);
 
   const Mref = Math.max(Math.abs(Mb), Mp1, 30);
   const sc = 72 / Mref;
@@ -670,7 +670,7 @@ function drawCh12(){
   ctx.strokeStyle = '#F97316'; ctx.lineWidth = 3; ctx.stroke();
 
   ctx.fillStyle = '#F87171'; ctx.font='bold 15px Pretendard, sans-serif';
-  ctx.fillText(`M_B = ${Mb.toFixed(1)}`, xB - 46, yBmd + Mb*sc - 10);
+  ctx.fillText(`M_B = ${Mb.toFixed(1)}`, xB - 22, yBmd + Mb*sc - 10);
 }
 
 function onSlideChange(i){ if(i===3) drawCh12(); }

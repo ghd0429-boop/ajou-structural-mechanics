@@ -233,23 +233,23 @@ html[data-theme="light"] .hud-top { background: rgba(255,255,255,0.9); }
 <style id="ref-pack-style">
 .ref-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px;width:100%;min-width:0;}
 .ref-card{background:rgba(15,23,42,0.58);border:1px solid rgba(148,163,184,0.28);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;min-width:0;}
-body.light .ref-card{background:#FFFFFF;border-color:#CBD5E1;box-shadow:0 6px 18px rgba(15,23,42,0.06);}
+html[data-theme="light"] .ref-card{background:#FFFFFF;border-color:#CBD5E1;box-shadow:0 6px 18px rgba(15,23,42,0.06);}
 .ref-badge{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.03em;width:fit-content;}
 .rb-prob{background:rgba(249,115,22,0.18);color:#FB923C;border:1px solid rgba(249,115,22,0.45);}
 .rb-pe{background:rgba(59,130,246,0.18);color:#60A5FA;border:1px solid rgba(59,130,246,0.45);}
 .rb-dsm{background:rgba(16,185,129,0.18);color:#34D399;border:1px solid rgba(16,185,129,0.45);}
 .rb-red{background:rgba(239,68,68,0.20);color:#F87171;border:1px solid rgba(239,68,68,0.55);}
-body.light .rb-prob{color:#C2410C;background:#FFF7ED;}
-body.light .rb-pe{color:#1D4ED8;background:#EFF6FF;}
-body.light .rb-dsm{color:#047857;background:#ECFDF5;}
-body.light .rb-red{color:#B91C1C;background:#FEF2F2;}
+html[data-theme="light"] .rb-prob{color:#C2410C;background:#FFF7ED;}
+html[data-theme="light"] .rb-pe{color:#1D4ED8;background:#EFF6FF;}
+html[data-theme="light"] .rb-dsm{color:#047857;background:#ECFDF5;}
+html[data-theme="light"] .rb-red{color:#B91C1C;background:#FEF2F2;}
 .ref-card h4{font-size:18px;font-weight:800;margin:0;line-height:1.3;}
 .ref-card p,.ref-card li{font-size:14.5px;line-height:1.6;margin:0;}
 .ref-svg{background:#0B1220;border:1px solid rgba(148,163,184,0.22);border-radius:12px;padding:8px;width:100%;}
-body.light .ref-svg{background:#F8FAFC;border-color:#CBD5E1;}
+
 .ref-svg svg{width:100%;height:auto;max-height:190px;display:block;}
 .ref-ans{background:rgba(16,185,129,0.12);border-left:4px solid #10B981;border-radius:8px;padding:10px 13px;font-size:14px;line-height:1.55;}
-body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
+html[data-theme="light"] .ref-ans{background:#ECFDF5;color:#064E3B;}
 .ref-code{background:#090E1A;color:#E2E8F0;border:1px solid rgba(148,163,184,0.25);border-radius:10px;padding:12px 14px;font-family:'Consolas','D2Coding',monospace;font-size:12.5px;line-height:1.5;overflow-x:auto;white-space:pre;margin:0;}
 .ref-tbl{width:100%;border-collapse:collapse;font-size:13.5px;table-layout:fixed;}
 .ref-tbl th,.ref-tbl td{border:1px solid rgba(148,163,184,0.28);padding:7px 9px;text-align:center;word-break:keep-all;}
@@ -498,7 +498,7 @@ body.light .ref-ans{background:#ECFDF5;color:#064E3B;}
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;">
         <a class="pill-btn primary" href="https://education.ti.com/" target="_blank" rel="noopener">📘 TI 공식 가이드북 포털</a>
-        <a class="pill-btn" href="https://www.youtube.com/results?search_query=%EC%9B%90%EA%B5%AC%EC%A1%B0%EA%B8%B0%EC%88%A0%EA%B5%90%EC%9C%A1%EC%9B%90+TI-nSpire+CAS" target="_blank" rel="noopener">🎥 원구조기술교육원 TI-CAS 강의</a>
+        <a class="pill-btn" href="https://www.youtube.com/results?search_query=TI-Nspire+CX+II+CAS+%EA%B0%95%EC%9D%98" target="_blank" rel="noopener">🎥 TI-Nspire CAS 강의 검색</a>
         <a class="pill-btn" href="https://www.youtube.com/results?search_query=TI-Nspire+CX+II+CAS+%EB%AF%B8%EB%B6%84+%EC%A0%81%EB%B6%84+solve+%EC%82%AC%EC%9A%A9%EB%B2%95" target="_blank" rel="noopener">🎥 TI-CAS 미적분·solve 팁</a>
         <a class="pill-btn" href="https://live.sympy.org/" target="_blank" rel="noopener">🐍 무료 웹 SymPy Live</a>
       </div>
@@ -710,7 +710,7 @@ function drawImpSim(){
   ctx.fillStyle='#F97316'; ctx.fillRect(395, wy, 50, 28);
   ctx.fillStyle='#fff'; ctx.font='bold 12px Malgun Gothic'; ctx.fillText('W', 414, wy+19);
   ctx.strokeStyle='#F97316'; ctx.setLineDash([4,4]); ctx.lineWidth=2; ctx.beginPath(); ctx.moveTo(420,wy+28); ctx.lineTo(420,y0); ctx.stroke(); ctx.setLineDash([]);
-  ctx.fillStyle='#38BDF8'; ctx.fillText('정적 처짐 δ_st = 5.0 mm', 540, y0+36);
+  ctx.fillStyle='#38BDF8'; ctx.fillText('정적 처짐 δ_st = 5.0 mm', 560, y0-14);
   ctx.fillStyle='#F87171'; ctx.font='bold 14px Malgun Gothic'; ctx.fillText(`동적 충격 처짐 δ_dyn = ${ddyn.toFixed(1)} mm (${n.toFixed(2)}배!)`, 290, y0+dPx+26);
 }
 function onSlideChange(i){ if(i===3) drawVwSim(); if(i===4) drawImpSim(); }

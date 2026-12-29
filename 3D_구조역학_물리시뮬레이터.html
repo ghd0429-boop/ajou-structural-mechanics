@@ -176,6 +176,9 @@ const edges = [
   [0,5],[1,6],[2,7],[3,4], // tier 1 diagonals
   [4,8],[5,8],[6,8],[7,8]  // tier 2 pyramid legs
 ];
+// Member force per 1 kN of apex load (3D direct stiffness method, pinned bars, equal EA), same order as edges
+const PZ_COEF = [-0.2701,-0.2701,-0.2701,-0.2701, 0.0232,0.0232,0.0232,0.0232, 0,0,0,0, -0.2842,-0.2842,-0.2842,-0.2842];
+const PX_COEF = [0.7065,-0.8104,-0.7065,0.8104, -0.0607,0.0607,0.0607,-0.0607, 0.1371,0,-0.1371,0, 0.7433,-0.7433,-0.7433,0.7433];
 const trussBars = [], trussJoints = [];
 const cylGeo = new THREE.CylinderGeometry(1, 1, 1, 12);
 const sphGeo = new THREE.SphereGeometry(0.18, 16, 16);
@@ -208,7 +211,7 @@ window.updateTruss = function() {
   document.getElementById('tPxV').textContent = px + ' kN';
   document.getElementById('tExV').textContent = ex.toFixed(1) + '×';
 
-  // Approximate realistic 3D forces & elastic sway for interactive visual
+  // Exaggerated elastic sway for display only; member forces come from the DSM coefficients above
   const disp = baseNodes.map((p, idx) => {
     const q = p.clone();
     if (idx >= 4 && idx <= 7) { q.x += (px / 100) * 0.42 * ex; q.y -= (pz / 160) * 0.14 * ex; }
@@ -220,17 +223,7 @@ window.updateTruss = function() {
   let maxT = 0, maxC = 0;
   edges.forEach(([i, j], k) => {
     const p1 = disp[i], p2 = disp[j];
-    const midX = (baseNodes[i].x + baseNodes[j].x) * 0.5;
-    // Windward legs (midX < 0 when px > 0) go into tension; leeward go into compression
-    const isLeg = (k < 4 || k >= 12);
-    let force = 0;
-    if (isLeg) {
-      force = -pz * 0.31 + (midX < 0 ? 1 : -1) * px * 0.85;
-    } else if (k >= 8 && k < 12) {
-      force = (k % 2 === 0 ? 1 : -1) * px * 0.45;
-    } else {
-      force = pz * 0.12;
-    }
+    const force = PZ_COEF[k] * pz + PX_COEF[k] * px; // +tension, -compression
     if (force > maxT) maxT = force;
     if (force < maxC) maxC = force;
     const rad = Math.min(0.16, 0.045 + Math.abs(force) * 0.00075);
@@ -242,7 +235,7 @@ window.updateTruss = function() {
     `부재 수: 16개 | 절점 수: 9개<br>` +
     `최대 인장력: <span style="color:#38BDF8">+${maxT.toFixed(1)} kN</span><br>` +
     `최대 압축력: <span style="color:#F87171">${maxC.toFixed(1)} kN</span><br>` +
-    `꼭짓점 횡변위: ${(Math.abs(px)*0.19).toFixed(1)} mm`;
+    `꼭짓점 횡변위: ${(Math.abs(px)*0.19).toFixed(1)} mm (전 부재 EA = 96,000 kN 가정)`;
 };
 
 // ==================== MODE 2: 2016 GYEONGJU EARTHQUAKE ASYMMETRIC FRAME ====================
